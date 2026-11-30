@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 19:40+0000\n"
+"POT-Creation-Date: 2026-11-30 20:40+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -264,8 +264,11 @@ msgstr "Actualitzeu el vostre compte"
 #: executeActionsBody
 msgid ""
 "Your administrator has just requested that you update your {2} account by "
-"performing the following action(s): {3}. Click on the link below to start "
-"this process.\n"
+"performing the following action(s):\n"
+"\n"
+"{3}\n"
+"\n"
+"Click on the link below to start this process.\n"
 "\n"
 "{0}\n"
 "\n"
@@ -288,9 +291,9 @@ msgstr ""
 #: executeActionsBodyHtml
 msgid ""
 "<p>Your administrator has just requested that you update your {2} account by "
-"performing the following action(s): {3}. Click on the link below to start "
-"this process.</p><p><a href=\"{0}\">Link to account update</a></p><p>This "
-"link will expire within {4}.</p><p>If you are unaware that your "
+"performing the following action(s):</p>{3}<p>Click on the link below to "
+"start this process.</p><p><a href=\"{0}\">Link to account update</a></p><p>"
+"This link will expire within {4}.</p><p>If you are unaware that your "
 "administrator has requested this, just ignore this message and nothing will "
 "be changed.</p>"
 msgstr ""
@@ -302,6 +305,7 @@ msgstr ""
 "missatge i no es realitzarà cap canvi.</p>"
 
 #: verifiableCredentialOfferSubject
+msgctxt "verifiableCredentialOfferSubject"
 msgid "Verifiable Credential Offer"
 msgstr "Oferta de credencial verificable"
 
@@ -590,6 +594,43 @@ msgstr "Verifica el correu electrònic"
 #: requiredAction.CONFIGURE_RECOVERY_AUTHN_CODES
 msgid "Generate Recovery Codes"
 msgstr "Genera codis de recuperació"
+
+#: requiredAction.UPDATE_EMAIL
+msgid "Update Email"
+msgstr ""
+
+#: requiredAction.VERIFY_PROFILE
+msgid "Verify Profile"
+msgstr ""
+
+#: requiredAction.delete_account
+msgid "Delete Account"
+msgstr ""
+
+#: requiredAction.delete_credential
+msgid "Delete Credential"
+msgstr ""
+
+#: requiredAction.idp_link
+msgid "Linking Identity Provider"
+msgstr ""
+
+#: requiredAction.update_user_locale
+msgid "Update User Locale"
+msgstr ""
+
+#: requiredAction.webauthn-register
+msgid "WebAuthn Register"
+msgstr ""
+
+#: requiredAction.webauthn-register-passwordless
+msgid "WebAuthn Register Passwordless"
+msgstr ""
+
+#: requiredAction.verifiable_credential_offer
+msgctxt "requiredAction.verifiable_credential_offer"
+msgid "Verifiable Credential Offer"
+msgstr ""
 
 #.
 #. units for link expiration timeout formatting
