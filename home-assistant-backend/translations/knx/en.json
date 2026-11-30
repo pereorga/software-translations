@@ -45,10 +45,10 @@
                     "host": "IP address or hostname of the KNX/IP tunneling device.",
                     "local_ip": "Local IP or interface name used for the connection from Home Assistant. Leave blank to use auto-discovery.",
                     "port": "Port used by the KNX/IP tunneling device.",
-                    "route_back": "Enable if your KNXnet/IP tunneling server is behind NAT. Only applies for UDP connections.",
+                    "route_back": "Enable if your KNXnet/IP tunneling server is behind NAT.",
                     "tunneling_type": "Select the tunneling type of your KNX/IP tunneling device. Older interfaces may only support `UDP`."
                 },
-                "description": "Please enter the connection information of your tunneling device.",
+                "description": "Please enter the connection information of your tunneling device.\n\nKeys for KNX Data Secure can be added later with 'Import KNX keyring file' in the connection settings.",
                 "title": "Tunnel settings"
             },
             "reconfigure": {
