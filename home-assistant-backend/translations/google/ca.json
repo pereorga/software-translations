@@ -48,43 +48,6 @@
         }
     },
     "services": {
-        "add_event": {
-            "description": "Afegeix un nou esdeveniment al calendari.",
-            "fields": {
-                "calendar_id": {
-                    "description": "Identificador del calendari que escullis.",
-                    "name": "ID del calendari"
-                },
-                "description": {
-                    "description": "Descripci\u00f3 de l'esdeveniment. Opcional.",
-                    "name": "Descripci\u00f3"
-                },
-                "end_date": {
-                    "description": "Data en qu\u00e8 ha de finalitzar l'esdeveniment de tot el dia.",
-                    "name": "Data final"
-                },
-                "end_date_time": {
-                    "description": "Data i hora en qu\u00e8 ha de finalitzar l'esdeveniment.",
-                    "name": "Data i hora final"
-                },
-                "in": {
-                    "description": "Dies o setmanes en qu\u00e8 crear l'esdeveniment.",
-                    "name": "En"
-                },
-                "start_date": {
-                    "description": "Data en qu\u00e8 ha de comen\u00e7ar l'esdeveniment de tot el dia.",
-                    "name": "Data d'inici"
-                },
-                "start_date_time": {
-                    "name": "Data i hora d'inici"
-                },
-                "summary": {
-                    "description": "Actua com a t\u00edtol de l'esdeveniment.",
-                    "name": "Resum"
-                }
-            },
-            "name": "Afegeix esdeveniment"
-        },
         "create_event": {
             "fields": {
                 "description": {

@@ -26,6 +26,9 @@
             "reconfigure_successful": "Reconfiguration was successful",
             "single_instance_allowed": "Already configured. Only a single configuration is possible.",
             "user_rejected_authorize": "Account linking rejected: {error}"
+        },
+        "progress": {
+            "wait_for_device": "Open [{url}]({url_complete}) and enter the code below to authorize Home Assistant:\n\n```\n{code}\n```"
         }
     },
     "exceptions": {
@@ -131,6 +134,12 @@
         "service_config_entry_wrong_domain": {
             "message": "Config entry {entry_title} does not belong to integration {domain}."
         },
+        "service_data_template_error": {
+            "message": "Error rendering data template: {error}"
+        },
+        "service_data_template_not_dict": {
+            "message": "Error rendering data template: Result is not a Dictionary"
+        },
         "service_device_not_found": {
             "message": "Device with ID {device_id} was not found."
         },
@@ -163,6 +172,12 @@
         },
         "unload_platforms_failed": {
             "message": "Failed to unload one or more platforms."
+        },
+        "update_failed": {
+            "message": "Failed to fetch the data"
+        },
+        "update_failed_timeout": {
+            "message": "Timed out while fetching the data"
         }
     },
     "integration_category": {

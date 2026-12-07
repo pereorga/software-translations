@@ -1,7 +1,8 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Account is already configured"
+            "already_configured": "Account is already configured",
+            "unique_id_mismatch": "The provided credentials belong to a different PAJ GPS account."
         },
         "error": {
             "cannot_connect": "Failed to connect",
@@ -9,6 +10,16 @@
             "unknown": "Unexpected error"
         },
         "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "Password"
+                },
+                "data_description": {
+                    "password": "Password used to log in to Finder Portal (finder-portal.com)"
+                },
+                "description": "The password for {email} is no longer valid. Please enter the current password.",
+                "title": "Authentication expired for {name}"
+            },
             "user": {
                 "data": {
                     "email": "Email",
@@ -21,6 +32,11 @@
                 "description": "Set credentials for your PAJ GPS account (finder-portal.com).",
                 "title": "PAJ GPS configuration"
             }
+        }
+    },
+    "exceptions": {
+        "invalid_auth": {
+            "message": "Authentication with the PAJ GPS account failed. Please reauthenticate."
         }
     }
 }

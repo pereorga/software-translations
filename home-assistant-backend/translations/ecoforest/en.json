@@ -1,7 +1,8 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Device is already configured"
+            "already_configured": "Device is already configured",
+            "wrong_device": "The credentials belong to a different Ecoforest device than the one this entry is set up for."
         },
         "error": {
             "cannot_connect": "Failed to connect",
@@ -9,6 +10,18 @@
             "unknown": "Unexpected error"
         },
         "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "Password",
+                    "username": "Username"
+                },
+                "data_description": {
+                    "password": "The password of your Ecoforest device.",
+                    "username": "The username of your Ecoforest device."
+                },
+                "description": "Authentication on the Ecoforest device at {host} failed. Enter the credentials again.",
+                "title": "Authentication expired for {name}"
+            },
             "user": {
                 "data": {
                     "host": "Host",
@@ -16,7 +29,9 @@
                     "username": "Username"
                 },
                 "data_description": {
-                    "host": "The hostname or IP address of your Ecoforest device."
+                    "host": "The hostname or IP address of your Ecoforest device.",
+                    "password": "The password of your Ecoforest device.",
+                    "username": "The username of your Ecoforest device."
                 }
             }
         }

@@ -28,32 +28,6 @@
             "description": "You do not have a connection to Home Assistant Link. Check your network.",
             "title": "No connection"
         },
-        "deprecated_gender": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "description": "The `{deprecated_option}` option for text-to-speech in the {integration_name} integration is deprecated and will be removed.\nPlease update your automations and scripts to replace the `{deprecated_option}` option with an option for a supported `{replacement_option}` instead.",
-                        "title": "The {deprecated_option} text-to-speech option is deprecated"
-                    }
-                }
-            },
-            "title": "The {deprecated_option} text-to-speech option is deprecated"
-        },
-        "deprecated_tts_platform_config": {
-            "description": "The whole `platform: cloud` entry under the `tts:` section in configuration.yaml is deprecated and should be removed. You can use the UI to change settings for the Cloud text-to-speech platform. Please adjust your configuration.yaml and restart Home Assistant to fix this issue.",
-            "title": "The Cloud text-to-speech platform configuration is deprecated"
-        },
-        "deprecated_voice": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "description": "The `{deprecated_voice}`voice is deprecated and will be removed.\nPlease update your automations and scripts to replace the `{deprecated_voice}` with another voice like eg. `{replacement_voice}`.",
-                        "title": "A deprecated voice was used"
-                    }
-                }
-            },
-            "title": "A deprecated voice was used"
-        },
         "legacy_subscription": {
             "fix_flow": {
                 "abort": {
@@ -70,6 +44,10 @@
         "no_subscription": {
             "description": "You do not have a Home Assistant Link subscription. Subscribe at {account_url}.",
             "title": "No subscription detected"
+        },
+        "remote_client_certificate_error": {
+            "description": "Remote access through Home Assistant Link is off because the client certificate authority file ({ca_file}) could not be loaded. Fix the file or update the SSL peer certificate in the network settings, then restart Home Assistant.",
+            "title": "Remote access client certificate authority could not be loaded"
         },
         "reset_bad_custom_domain_configuration": {
             "description": "The DNS configuration for your custom domain ({custom_domains}) is not correct. This domain has now been ignored and will not be used for Home Assistant Link. If you want to use this domain, please fix the DNS configuration and restart Home Assistant. If you do not need this anymore, you can remove it from the account page.",
@@ -114,6 +92,7 @@
             "logged_in": "Logged In",
             "relayer_connected": "Relayer connected",
             "relayer_region": "Relayer region",
+            "remote_client_certificate_required": "Remote client certificate required",
             "remote_connected": "Remote connected",
             "remote_enabled": "Remote enabled",
             "remote_server": "Remote server",

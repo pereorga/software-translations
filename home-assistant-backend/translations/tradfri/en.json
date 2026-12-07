@@ -1,7 +1,8 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Device is already configured"
+            "already_configured": "Device is already configured",
+            "wrong_gateway": "The gateway at this address is not the gateway that was configured."
         },
         "error": {
             "cannot_authenticate": "Cannot authenticate, is your gateway paired with another server like e.g. HomeKit?",
@@ -20,6 +21,14 @@
                 },
                 "description": "You can find the security code on the back of your gateway.",
                 "title": "Enter security code"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Host"
+                },
+                "data_description": {
+                    "host": "Hostname or IP address of your Tr\u00e5dfri gateway."
+                }
             }
         }
     },

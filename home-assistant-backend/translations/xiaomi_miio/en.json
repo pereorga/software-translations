@@ -4,6 +4,7 @@
             "already_configured": "Device is already configured",
             "incomplete_info": "Incomplete information to set up device, no host or token supplied.",
             "not_xiaomi_miio": "Device is not (yet) supported by Xiaomi Home integration.",
+            "unique_id_mismatch": "The device at this address is not the device that was originally set up.",
             "unknown": "Unexpected error"
         },
         "error": {
@@ -11,6 +12,7 @@
             "cloud_credentials_incomplete": "Credentials incomplete, please fill in username, password and server region",
             "cloud_login_error": "Could not log in to Xiaomi Home, check the credentials.",
             "cloud_no_devices": "No devices found in this Xiaomi Home account.",
+            "unknown": "Unexpected error",
             "unknown_device": "The device model is not known, not able to set up the device using config flow.",
             "wrong_token": "Checksum error, wrong token"
         },
@@ -40,6 +42,13 @@
             "reauth_confirm": {
                 "description": "The Xiaomi Home integration needs to re-authenticate your account in order to update the tokens or add missing credentials.",
                 "title": "Authentication expired for {name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "IP address",
+                    "token": "API token"
+                },
+                "description": "You will need the 32 character API token, see {retrieving_token_url} for instructions. Please note that this API token is different from the key used by the Xiaomi Aqara integration."
             },
             "select": {
                 "data": {
@@ -428,9 +437,9 @@
         "switch_set_power_price": {
             "description": "Sets the power price.",
             "fields": {
-                "mode": {
+                "price": {
                     "description": "Power price.",
-                    "name": "Mode"
+                    "name": "Price"
                 }
             },
             "name": "Switch set power price"

@@ -2,14 +2,19 @@
     "config": {
         "abort": {
             "already_configured": "Account is already configured",
-            "cloud_not_enabled": "Please make sure you run Home Assistant with `{default_config}` enabled in your configuration.yaml.",
+            "entitlement_required": "SmartThings API Plan required. Please subscribe to a plan before setting up this integration and ensure your Personal Access token has 'application' scopes enabled.",
             "missing_configuration": "The component is not configured. Please follow the documentation.",
             "missing_scopes": "Authentication failed. Please make sure you have granted all required permissions.",
+            "quota_exceeded": "SmartThings API quota exceeded. SmartThings requires an active API plan with remaining API usage quotas to access the SmartThings APIs. Visit the SmartThings Developer Center to manage your plans: {manage_plans_url}",
             "reauth_account_mismatch": "Authenticated account does not match the account to be reauthenticated. Please log in with the correct account and pick the right location.",
             "reauth_location_mismatch": "Authenticated location does not match the location to be reauthenticated. Please log in with the correct account and pick the right location."
         },
         "error": {
-            "already_configured": "Account is already configured"
+            "already_configured": "Account is already configured",
+            "cannot_connect": "Failed to connect",
+            "entitlement_required": "SmartThings API Plan required. Please subscribe to a plan before setting up this integration and ensure your Personal Access token has 'application' scopes enabled.",
+            "invalid_pat": "Invalid Personal Access Token. Please make sure you have entered it correctly and that it has not expired.",
+            "quota_exceeded": "SmartThings API quota exceeded. SmartThings requires an active API plan with remaining API usage quotas to access the SmartThings APIs. Visit the SmartThings Developer Center to manage your plans: {manage_plans_url}"
         },
         "initiate_flow": {
             "user": "Add account"
@@ -18,17 +23,26 @@
             "oauth_discovery": {
                 "description": "Home Assistant has found a SmartThings device on your network. Press **Submit** to continue setting up SmartThings."
             },
-            "pick_implementation": {
+            "pat": {
                 "data": {
-                    "implementation": "Application credentials"
+                    "pat_token": "Personal Access Token"
                 },
                 "data_description": {
-                    "implementation": "The credentials you want to use to authenticate."
+                    "pat_token": "A Personal Access Token used to create your own SmartThings app."
                 },
-                "title": "Pick authentication method"
+                "description": "Enter a Personal Access Token to set up your own SmartThings app. Generate one on the [SmartThings tokens page]({token_url}), making sure the 'application' scopes are selected. This requires an active [SmartThings API subscription]({manage_plans_url}).",
+                "title": "Connect SmartThings"
             },
             "reauth_confirm": {
                 "description": "The SmartThings integration needs to re-authenticate your account",
+                "title": "Authentication expired for {name}"
+            },
+            "reauth_method": {
+                "description": "Reconnect with the SmartThings app Home Assistant created for you, or enter a new Personal Access Token to create a replacement app, for example after the app was deleted.",
+                "menu_options": {
+                    "auth": "Reconnect with the existing app",
+                    "new_app": "Create a new app"
+                },
                 "title": "Authentication expired for {name}"
             }
         }
@@ -637,45 +651,6 @@
             "manual_level": {
                 "name": "Burner {burner_id} level"
             },
-            "media_input_source": {
-                "name": "Media input source",
-                "state": {
-                    "am": "AM",
-                    "analog1": "Analog 1",
-                    "analog2": "Analog 2",
-                    "analog3": "Analog 3",
-                    "aux": "AUX",
-                    "bluetooth": "Bluetooth",
-                    "cd": "CD",
-                    "coaxial": "Coaxial",
-                    "digital": "Digital",
-                    "digitaltv": "Digital TV",
-                    "fm": "FM",
-                    "hdmi": "HDMI",
-                    "hdmi1": "HDMI 1",
-                    "hdmi2": "HDMI 2",
-                    "hdmi3": "HDMI 3",
-                    "hdmi4": "HDMI 4",
-                    "hdmi5": "HDMI 5",
-                    "hdmi6": "HDMI 6",
-                    "melon": "Melon",
-                    "network": "Network",
-                    "optical": "Optical",
-                    "phono": "Phono",
-                    "usb": "USB",
-                    "wifi": "Wi-Fi",
-                    "youtube": "YouTube"
-                }
-            },
-            "media_playback_repeat": {
-                "name": "Media playback repeat"
-            },
-            "media_playback_shuffle": {
-                "name": "Media playback shuffle"
-            },
-            "media_playback_status": {
-                "name": "Media playback status"
-            },
             "microfiber_filter_job_state": {
                 "name": "Job state",
                 "state": {
@@ -1187,56 +1162,23 @@
         "dishwasher_machine_state": {
             "message": "Can only be changed when the dishwasher machine state is {machine_state}"
         },
+        "entitlement_required": {
+            "message": "SmartThings subscription required. Reconnect your SmartThings account to restore access."
+        },
         "missing_token": {
             "message": "The configuration entry is missing a token, please reauthenticate"
+        },
+        "oauth2_implementation_unavailable": {
+            "message": "OAuth2 implementation unavailable, will retry"
         },
         "option_not_supported": {
             "message": "Option is not supported by the selected cycle"
         },
+        "quota_exceeded": {
+            "message": "SmartThings API quota exceeded. SmartThings requires an active API plan with remaining API usage quotas to access the SmartThings APIs. Visit the SmartThings Developer Center to manage your plans: {manage_plans_url}"
+        },
         "remote_control_status": {
             "message": "Can only be changed when remote control is enabled"
-        }
-    },
-    "issues": {
-        "deprecated_dhw": {
-            "description": "The sensor {entity_name} (`{entity_id}`) is deprecated because it has been replaced with a water heater entity.\n\nPlease update your dashboards and templates to use the new water heater entity and disable the sensor to fix this issue.",
-            "title": "Water heater sensors deprecated"
-        },
-        "deprecated_dhw_scripts": {
-            "description": "The sensor {entity_name} (`{entity_id}`) is deprecated because it has been replaced with a water heater entity.\n\nThe sensor was used in the following automations or scripts:\n{items}\n\nPlease update the above automations or scripts to use the new water heater entity and disable the sensor to fix this issue.",
-            "title": "Water heater sensors deprecated"
-        },
-        "deprecated_media_player": {
-            "description": "The sensor {entity_name} (`{entity_id}`) is deprecated because it has been replaced with a media player entity.\n\nPlease update your dashboards and templates to use the new media player entity and disable the sensor to fix this issue.",
-            "title": "Media player sensors deprecated"
-        },
-        "deprecated_media_player_scripts": {
-            "description": "The sensor {entity_name} (`{entity_id}`) is deprecated because it has been replaced with a media player entity.\n\nThe sensor was used in the following automations or scripts:\n{items}\n\nPlease update the above automations or scripts to use the new media player entity and disable the sensor to fix this issue.",
-            "title": "Deprecated sensor detected in some automations or scripts"
-        },
-        "deprecated_switch_appliance": {
-            "description": "The switch `{entity_id}` is deprecated because the actions did not work, so it has been replaced with a binary sensor instead.\n\nPlease update your dashboards, templates accordingly and disable the entity to fix this issue.",
-            "title": "Appliance switch deprecated"
-        },
-        "deprecated_switch_appliance_scripts": {
-            "description": "The switch `{entity_id}` is deprecated because the actions did not work, so it has been replaced with a binary sensor instead.\n\nThe switch was used in the following automations or scripts:\n{items}\n\nPlease use the new binary sensor in the above automations or scripts and disable the switch to fix this issue.",
-            "title": "Appliance switch deprecated"
-        },
-        "deprecated_switch_dhw": {
-            "description": "The switch `{entity_id}` is deprecated and a water heater entity has been added to replace it.\n\nPlease update your dashboards and templates accordingly and disable the switch to fix this issue.",
-            "title": "Heat pump switch deprecated"
-        },
-        "deprecated_switch_dhw_scripts": {
-            "description": "The switch `{entity_id}` is deprecated and a water heater entity has been added to replace it.\n\nThe switch was used in the following automations or scripts:\n{items}\n\nPlease use the new water heater entity in the above automations or scripts and disable the switch to fix this issue.",
-            "title": "Heat pump switch deprecated"
-        },
-        "deprecated_switch_media_player": {
-            "description": "The switch `{entity_id}` is deprecated and a media player entity has been added to replace it.\n\nPlease update your dashboards and templates accordingly and disable the switch to fix this issue.",
-            "title": "Appliance switch deprecated"
-        },
-        "deprecated_switch_media_player_scripts": {
-            "description": "The switch `{entity_id}` is deprecated and a media player entity has been added to replace it.\n\nThe switch was used in the following automations or scripts:\n{items}\n\nPlease use the new media player entity in the above automations or scripts and disable the switch to fix this issue.",
-            "title": "Appliance switch deprecated"
         }
     }
 }

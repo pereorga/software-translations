@@ -1,0 +1,125 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Device is already configured",
+            "unload_failed": "The gateway could not be stopped to try the new settings. Restart Home Assistant and reconfigure the gateway again.",
+            "unsupported_brand": "This is a {brand} gateway. Its code and error tables are not written yet, so it cannot be set up. See the intesis-gw-modbus library for how to contribute them."
+        },
+        "error": {
+            "cannot_connect": "Failed to connect",
+            "device_in_use": "This connection is already in use with other link settings. All devices on one line must use the same framing and link settings. On a serial port, this gateway always uses 8 data bits, no parity and 2 stop bits.",
+            "gateway_starting": "The gateway is still starting up and does not report its values yet. Wait a few minutes and try again.",
+            "unsupported_device": "The device at this unit ID did not identify itself as a supported Intesis gateway. Check the Modbus unit ID."
+        },
+        "step": {
+            "features": {
+                "data": {
+                    "has_vane": "Unit has a swing vane"
+                },
+                "data_description": {
+                    "has_vane": "The gateway cannot tell whether the indoor unit has a motorised vane, so this is pre-filled from what it last reported. Turn it off for a unit without one and the climate entity will not offer swing modes."
+                },
+                "description": "Confirm what the indoor unit behind the gateway can do."
+            },
+            "reconfigure": {
+                "data": {
+                    "baudrate": "Baud rate",
+                    "device": "Serial port",
+                    "unit_id": "Modbus unit ID"
+                },
+                "data_description": {
+                    "baudrate": "The speed set on the gateway's SW3/SW4 DIP switches. The Intesis default is 9600.",
+                    "device": "Select a local serial port or a port shared over the network by a serial proxy.",
+                    "unit_id": "The gateway's Modbus slave address, set on its SW3 DIP switches. The Intesis default is 1."
+                },
+                "description": "Update how this gateway is reached, for example after it moved to another serial port or bridge, or its DIP switches changed. Moving it between a serial and a network connection keeps this entry and its history."
+            },
+            "user": {
+                "data": {
+                    "baudrate": "Baud rate",
+                    "device": "Serial port",
+                    "unit_id": "Modbus unit ID"
+                },
+                "data_description": {
+                    "baudrate": "The speed set on the gateway's SW3/SW4 DIP switches. The Intesis default is 9600.",
+                    "device": "Select a local serial port or a port shared over the network by a serial proxy.",
+                    "unit_id": "The gateway's Modbus slave address, set on its SW3 DIP switches. The Intesis default is 1."
+                },
+                "description": "An Intesis gateway speaks Modbus RTU over RS-485.\n\nYou can reach it over a serial port its RS-485 terminals are wired to, which covers ports shared over the network by a serial proxy, or through a bridge that speaks Modbus TCP."
+            }
+        }
+    },
+    "device": {
+        "air_conditioner": {
+            "name": "{gateway} air conditioner"
+        }
+    },
+    "entity": {
+        "climate": {
+            "air_conditioner": {
+                "state_attributes": {
+                    "fan_mode": {
+                        "state": {
+                            "powerful": "Powerful"
+                        }
+                    },
+                    "swing_mode": {
+                        "state": {
+                            "position_1": "Position 1",
+                            "position_2": "Position 2",
+                            "position_3": "Position 3",
+                            "position_4": "Position 4",
+                            "swing": "Swing"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "error": {
+                "name": "Error",
+                "state": {
+                    "communication_error": "Communication error with the unit",
+                    "initialising": "Initializing",
+                    "none": "No error",
+                    "unit_error": "Unit error"
+                }
+            },
+            "error_code": {
+                "name": "Error code"
+            },
+            "operation_hours": {
+                "name": "Operation time"
+            },
+            "outdoor_intake_temperature": {
+                "name": "Outdoor intake temperature"
+            },
+            "return_path_temperature": {
+                "name": "Return path temperature"
+            },
+            "undervoltage_hours": {
+                "name": "Undervoltage time"
+            }
+        }
+    },
+    "exceptions": {
+        "gateway_unavailable": {
+            "message": "The gateway does not answer."
+        },
+        "modbus_error": {
+            "message": "Could not read the gateway."
+        },
+        "no_component_answered": {
+            "message": "The gateway answered none of the register blocks."
+        },
+        "unit_unreachable": {
+            "message": "The gateway cannot reach the air conditioner."
+        },
+        "write_failed": {
+            "message": "The gateway did not accept the command."
+        },
+        "wrong_model": {
+            "message": "The gateway on this port reports another device ID than the model this entry was set up as. Remove the entry and set the gateway up again."
+        }
+    }
+}

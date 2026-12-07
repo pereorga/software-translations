@@ -87,8 +87,25 @@
                         "station": "The station you want to create sensors for"
                     },
                     "description": "Select station to show prices for"
+                },
+                "user": {
+                    "description": "Try again to load the list of fuel companies."
                 }
             }
+        }
+    },
+    "exceptions": {
+        "cannot_connect": {
+            "message": "Failed to connect"
+        },
+        "rate_limit_exceeded": {
+            "message": "Too many requests to the API. Please try again later."
+        },
+        "request_timeout": {
+            "message": "Timeout while establishing a connection"
+        },
+        "server_error": {
+            "message": "Fuelprices.dk returned a server error."
         }
     }
 }

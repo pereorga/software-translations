@@ -1,0 +1,46 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Device is already configured",
+            "http_api_disabled": "Enable HTTP API access in the Network settings of the BUSY Bar web interface, then try again."
+        },
+        "error": {
+            "cannot_connect": "Failed to connect",
+            "invalid_auth": "Invalid authentication"
+        },
+        "step": {
+            "key": {
+                "data": {
+                    "api_key": "API key"
+                },
+                "data_description": {
+                    "api_key": "Enter the password configured under Network > HTTP API in the BUSY Bar web interface."
+                }
+            },
+            "user": {
+                "data": {
+                    "host": "Host"
+                },
+                "data_description": {
+                    "host": "The local hostname or IP address of your BUSY Bar."
+                },
+                "title": "Connect to BUSY Bar"
+            },
+            "zeroconf_confirm": {
+                "description": "Do you want to add {name}?"
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "wifi_signal": {
+                "name": "Wi-Fi signal"
+            }
+        }
+    },
+    "exceptions": {
+        "invalid_auth": {
+            "message": "BUSY Bar rejected the access token. Remove and add the integration again."
+        }
+    }
+}

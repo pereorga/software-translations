@@ -5,6 +5,7 @@
             "auth_failed": "Failed to retrieve API key",
             "cannot_connect": "Failed to connect",
             "reauth_successful": "Re-authentication was successful",
+            "unique_id_mismatch": "The OctoPrint instance at this address is not the one that was originally set up.",
             "unknown": "Unexpected error"
         },
         "error": {
@@ -19,6 +20,18 @@
             "reauth_confirm": {
                 "data": {
                     "username": "Username"
+                }
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Host",
+                    "path": "Application path",
+                    "port": "Port",
+                    "ssl": "Uses an SSL certificate",
+                    "verify_ssl": "Verify SSL certificate"
+                },
+                "data_description": {
+                    "host": "The hostname or IP address of your printer."
                 }
             },
             "user": {
@@ -81,6 +94,16 @@
     "exceptions": {
         "error_setting_temperature": {
             "message": "Error setting target {tool} temperature"
+        }
+    },
+    "issues": {
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "Configuring {integration_title} using YAML is being removed, but the printer could not be reached while importing your YAML configuration. Make sure the printer is running and restart Home Assistant to try the import again, or remove the `{domain}` configuration from your `configuration.yaml` file and set up the integration from the UI.",
+            "title": "The {integration_title} YAML configuration import failed"
+        },
+        "deprecated_yaml_import_issue_unknown": {
+            "description": "Configuring {integration_title} using YAML is being removed, but an unknown error occurred while importing your YAML configuration. Restart Home Assistant to try the import again, or remove the `{domain}` configuration from your `configuration.yaml` file and set up the integration from the UI.",
+            "title": "The {integration_title} YAML configuration import failed"
         }
     },
     "services": {

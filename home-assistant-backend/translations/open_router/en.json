@@ -46,6 +46,9 @@
                 "unknown": "Unexpected error"
             },
             "entry_type": "Conversation agent",
+            "error": {
+                "reasoning_not_supported": "The selected model does not support this reasoning setting"
+            },
             "initiate_flow": {
                 "reconfigure": "Reconfigure conversation agent",
                 "user": "Add conversation agent"
@@ -56,12 +59,14 @@
                         "llm_hass_api": "AI tools",
                         "model": "Model",
                         "prompt": "Instructions",
+                        "reasoning": "Reasoning",
                         "web_search": "Enable web search"
                     },
                     "data_description": {
                         "llm_hass_api": "**Device control** only accesses the entities you expose to voice assistants. **Home Assistant** accesses everything and only works for administrators, not voice assistant devices.",
                         "model": "The model to use for the conversation agent",
                         "prompt": "Instruct how the LLM should respond. This can be a template.",
+                        "reasoning": "Whether the model reasons before answering, and how much. Auto uses the model default.",
                         "web_search": "Allow the model to search the web for answers"
                     },
                     "description": "Configure the conversation agent"
@@ -114,6 +119,19 @@
         }
     },
     "selector": {
+        "reasoning": {
+            "options": {
+                "auto": "Auto",
+                "high": "High",
+                "low": "Low",
+                "max": "Max",
+                "medium": "Medium",
+                "minimal": "Minimal",
+                "off": "Off",
+                "on": "On",
+                "xhigh": "X-High"
+            }
+        },
         "web_search_modes": {
             "options": {
                 "off": "Off",

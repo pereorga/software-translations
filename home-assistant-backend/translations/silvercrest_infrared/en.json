@@ -8,14 +8,27 @@
             "missing_infrared_entity": "Select an infrared emitter or receiver."
         },
         "step": {
+            "reconfigure": {
+                "data": {
+                    "infrared_entity_id": "Infrared emitter",
+                    "infrared_receiver_entity_id": "Infrared receiver"
+                },
+                "data_description": {
+                    "infrared_entity_id": "The infrared emitter entity to use for sending commands.",
+                    "infrared_receiver_entity_id": "The infrared receiver entity to use for receiving signals."
+                },
+                "title": "Reconfigure SilverCrest Infrared device"
+            },
             "user": {
                 "data": {
                     "device_type": "Device type",
-                    "infrared_entity_id": "Infrared emitter"
+                    "infrared_entity_id": "Infrared emitter",
+                    "infrared_receiver_entity_id": "Infrared receiver"
                 },
                 "data_description": {
                     "device_type": "The type of device to control.",
-                    "infrared_entity_id": "The infrared emitter entity to use for sending commands."
+                    "infrared_entity_id": "The infrared emitter entity to use for sending commands.",
+                    "infrared_receiver_entity_id": "The infrared receiver entity to use for receiving signals."
                 },
                 "description": "Select the device type and an infrared emitter.",
                 "title": "Set up SilverCrest infrared device"
@@ -79,6 +92,22 @@
             },
             "timer": {
                 "name": "Timer"
+            }
+        },
+        "event": {
+            "received_command": {
+                "name": "Received command",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "mode": "Mode",
+                            "osc": "Oscillation",
+                            "power": "Power",
+                            "speed": "Speed",
+                            "timer": "Timer"
+                        }
+                    }
+                }
             }
         }
     },

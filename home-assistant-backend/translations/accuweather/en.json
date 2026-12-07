@@ -20,13 +20,22 @@
                     "api_key": "API key generated in the AccuWeather APIs portal."
                 }
             },
+            "reconfigure": {
+                "data": {
+                    "api_key": "API key"
+                },
+                "data_description": {
+                    "api_key": "API key generated in the AccuWeather APIs portal."
+                }
+            },
             "user": {
                 "data": {
                     "api_key": "API key",
                     "location": "Location"
                 },
                 "data_description": {
-                    "api_key": "API key generated in the AccuWeather APIs portal."
+                    "api_key": "API key generated in the AccuWeather APIs portal.",
+                    "location": "The location to get the weather data for. Defaults to the home location configured in Home Assistant."
                 }
             }
         }
@@ -112,7 +121,18 @@
                 }
             },
             "precipitation": {
-                "name": "Precipitation"
+                "name": "Precipitation",
+                "state_attributes": {
+                    "type": {
+                        "name": "Precipitation type",
+                        "state": {
+                            "ice": "Ice",
+                            "mixed": "Mixed",
+                            "rain": "Rain",
+                            "snow": "Snow"
+                        }
+                    }
+                }
             },
             "pressure_tendency": {
                 "name": "Pressure tendency",
@@ -231,16 +251,108 @@
                 "name": "Wind gust speed"
             },
             "wind_gust_speed_day": {
-                "name": "Wind gust speed day {forecast_day}"
+                "name": "Wind gust speed day {forecast_day}",
+                "state_attributes": {
+                    "direction": {
+                        "name": "Direction",
+                        "state": {
+                            "e": "E",
+                            "ene": "ENE",
+                            "ese": "ESE",
+                            "n": "N",
+                            "ne": "NE",
+                            "nne": "NNE",
+                            "nnw": "NNW",
+                            "nw": "NW",
+                            "s": "S",
+                            "se": "SE",
+                            "sse": "SSE",
+                            "ssw": "SSW",
+                            "sw": "SW",
+                            "w": "W",
+                            "wnw": "WNW",
+                            "wsw": "WSW"
+                        }
+                    }
+                }
             },
             "wind_gust_speed_night": {
-                "name": "Wind gust speed night {forecast_day}"
+                "name": "Wind gust speed night {forecast_day}",
+                "state_attributes": {
+                    "direction": {
+                        "name": "Direction",
+                        "state": {
+                            "e": "E",
+                            "ene": "ENE",
+                            "ese": "ESE",
+                            "n": "N",
+                            "ne": "NE",
+                            "nne": "NNE",
+                            "nnw": "NNW",
+                            "nw": "NW",
+                            "s": "S",
+                            "se": "SE",
+                            "sse": "SSE",
+                            "ssw": "SSW",
+                            "sw": "SW",
+                            "w": "W",
+                            "wnw": "WNW",
+                            "wsw": "WSW"
+                        }
+                    }
+                }
             },
             "wind_speed_day": {
-                "name": "Wind speed day {forecast_day}"
+                "name": "Wind speed day {forecast_day}",
+                "state_attributes": {
+                    "direction": {
+                        "name": "Direction",
+                        "state": {
+                            "e": "E",
+                            "ene": "ENE",
+                            "ese": "ESE",
+                            "n": "N",
+                            "ne": "NE",
+                            "nne": "NNE",
+                            "nnw": "NNW",
+                            "nw": "NW",
+                            "s": "S",
+                            "se": "SE",
+                            "sse": "SSE",
+                            "ssw": "SSW",
+                            "sw": "SW",
+                            "w": "W",
+                            "wnw": "WNW",
+                            "wsw": "WSW"
+                        }
+                    }
+                }
             },
             "wind_speed_night": {
-                "name": "Wind speed night {forecast_day}"
+                "name": "Wind speed night {forecast_day}",
+                "state_attributes": {
+                    "direction": {
+                        "name": "Direction",
+                        "state": {
+                            "e": "E",
+                            "ene": "ENE",
+                            "ese": "ESE",
+                            "n": "N",
+                            "ne": "NE",
+                            "nne": "NNE",
+                            "nnw": "NNW",
+                            "nw": "NW",
+                            "s": "S",
+                            "se": "SE",
+                            "sse": "SSE",
+                            "ssw": "SSW",
+                            "sw": "SW",
+                            "w": "W",
+                            "wnw": "WNW",
+                            "wsw": "WSW"
+                        }
+                    }
+                }
             }
         }
     },

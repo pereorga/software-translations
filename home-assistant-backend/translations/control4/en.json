@@ -1,7 +1,8 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Device is already configured"
+            "already_configured": "Device is already configured",
+            "wrong_account": "The new credentials belong to a different Control4 controller"
         },
         "error": {
             "cannot_connect": "Failed to connect to the Control4 director at {host}",
@@ -11,6 +12,16 @@
             "unknown": "Unexpected error"
         },
         "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "Password"
+                },
+                "data_description": {
+                    "password": "The password of your Control4 account."
+                },
+                "description": "Enter the new password for the Control4 account {username}.",
+                "title": "Authentication expired for {name}"
+            },
             "user": {
                 "data": {
                     "host": "IP address",

@@ -8,6 +8,18 @@
             "unsupported_location": "Apple WeatherKit does not provide data for this location."
         },
         "step": {
+            "reauth_confirm": {
+                "data": {
+                    "key_id": "Key ID",
+                    "key_pem": "Private key (.p8)"
+                },
+                "data_description": {
+                    "key_id": "The ID of the new WeatherKit key.",
+                    "key_pem": "The contents of the new private key file (.p8)."
+                },
+                "description": "Your WeatherKit key is no longer valid. Enter a new key ID and private key.",
+                "title": "Authentication expired for {name}"
+            },
             "user": {
                 "data": {
                     "key_id": "Key ID",

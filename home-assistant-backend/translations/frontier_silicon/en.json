@@ -4,6 +4,7 @@
             "already_configured": "Device is already configured",
             "cannot_connect": "Failed to connect",
             "invalid_auth": "Invalid authentication",
+            "unique_id_mismatch": "Please ensure you reconfigure against the same device.",
             "unknown": "Unexpected error"
         },
         "error": {
@@ -21,6 +22,15 @@
                 },
                 "description": "The PIN can be found via 'MENU button > Main Menu > System setting > Network > NetRemote PIN setup'",
                 "title": "Device configuration"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Host",
+                    "port": "Port"
+                },
+                "data_description": {
+                    "host": "The hostname or IP address of your Frontier Silicon device."
+                }
             },
             "user": {
                 "data": {

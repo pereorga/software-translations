@@ -2,6 +2,7 @@
     "config": {
         "abort": {
             "already_configured": "Device is already configured",
+            "unique_id_mismatch": "Please ensure you reconfigure against the same device.",
             "wrong_device": "The access token belongs to a different Bond device than the one configured."
         },
         "error": {
@@ -24,6 +25,15 @@
                 },
                 "description": "The access token for the Bond device at {host} is no longer valid. Please enter the new access token.",
                 "title": "Authentication expired for {name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "access_token": "Access token",
+                    "host": "Host"
+                },
+                "data_description": {
+                    "host": "The IP address of your Bond hub."
+                }
             },
             "user": {
                 "data": {

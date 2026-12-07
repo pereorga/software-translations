@@ -1,7 +1,8 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Service is already configured"
+            "already_configured": "Service is already configured",
+            "wrong_account": "You must sign in with the same AnyList account that was originally configured."
         },
         "error": {
             "cannot_connect": "Failed to connect",
@@ -9,6 +10,16 @@
             "unknown": "Unexpected error"
         },
         "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "Password"
+                },
+                "data_description": {
+                    "password": "The password used to sign in to your AnyList account."
+                },
+                "description": "Enter your AnyList account email address and password. If the email address has changed from {email}, enter the new one.",
+                "title": "Authentication expired for {name}"
+            },
             "user": {
                 "data": {
                     "email": "Email",

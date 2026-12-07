@@ -1,12 +1,17 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Device is already configured"
+            "already_configured": "Device is already configured",
+            "cannot_connect": "Failed to connect"
         },
         "error": {
             "cannot_connect": "Failed to connect"
         },
         "step": {
+            "hassio_confirm": {
+                "description": "Do you want to configure Home Assistant to connect to the Agent DVR server provided by the app: {addon}?",
+                "title": "Agent DVR via Home Assistant app"
+            },
             "user": {
                 "data": {
                     "host": "Host",

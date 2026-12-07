@@ -9,6 +9,18 @@
             "unknown": "Unexpected error"
         },
         "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "Password",
+                    "username": "Username"
+                },
+                "data_description": {
+                    "password": "The API password.",
+                    "username": "The API username."
+                },
+                "description": "The RainbowMiner API of {name} rejected the credentials. Enter the API username and password.",
+                "title": "Authentication expired for {name}"
+            },
             "user": {
                 "data": {
                     "host": "Host",

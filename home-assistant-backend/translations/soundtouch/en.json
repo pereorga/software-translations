@@ -1,12 +1,21 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Device is already configured"
+            "already_configured": "Device is already configured",
+            "unique_id_mismatch": "Please ensure you reconfigure against the same device."
         },
         "error": {
             "cannot_connect": "Failed to connect"
         },
         "step": {
+            "reconfigure": {
+                "data": {
+                    "host": "Host"
+                },
+                "data_description": {
+                    "host": "The hostname or IP address of your Bose SoundTouch device."
+                }
+            },
             "user": {
                 "data": {
                     "host": "Host"

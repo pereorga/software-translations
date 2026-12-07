@@ -24,6 +24,16 @@
                 "description": "Select an infrared emitter and the modes your LG AC supports.",
                 "title": "Set up LG AC"
             },
+            "home_theater": {
+                "data": {
+                    "infrared_entity_id": "Infrared emitter"
+                },
+                "data_description": {
+                    "infrared_entity_id": "The infrared emitter entity to use for sending commands."
+                },
+                "description": "Select an infrared emitter to use with your LG Home Theater.",
+                "title": "Set up LG Home Theater"
+            },
             "reconfigure": {
                 "data": {
                     "hvac_modes": "Supported modes",
@@ -54,6 +64,7 @@
                 "description": "Select the type of LG device to set up.",
                 "menu_options": {
                     "ac": "Air conditioner",
+                    "home_theater": "Home theater",
                     "tv": "TV"
                 },
                 "title": "Set up LG IR Remote"
@@ -65,14 +76,47 @@
             "ai_convertible": {
                 "name": "AI mode"
             },
+            "app": {
+                "name": "App"
+            },
+            "asterisk": {
+                "name": "Asterisk"
+            },
             "audio": {
                 "name": "Toggle beep"
+            },
+            "audio_description": {
+                "name": "Audio description"
+            },
+            "audio_track": {
+                "name": "Audio track"
+            },
+            "auto_config": {
+                "name": "Auto config"
+            },
+            "av_mode": {
+                "name": "AV mode"
             },
             "back": {
                 "name": "Back"
             },
+            "blue": {
+                "name": "Blue"
+            },
+            "channel_list": {
+                "name": "Channel list"
+            },
+            "clear": {
+                "name": "Clear"
+            },
+            "dash": {
+                "name": "Dash"
+            },
             "diagnose": {
                 "name": "Diagnose"
+            },
+            "disc_menu": {
+                "name": "Disc menu"
             },
             "down": {
                 "name": "Down"
@@ -82,6 +126,18 @@
             },
             "exit": {
                 "name": "Exit"
+            },
+            "fast_forward": {
+                "name": "Fast forward"
+            },
+            "favorite": {
+                "name": "Favorite"
+            },
+            "flashback": {
+                "name": "Flashback"
+            },
+            "green": {
+                "name": "Green"
             },
             "guide": {
                 "name": "Guide"
@@ -116,8 +172,14 @@
             "light": {
                 "name": "Toggle light"
             },
+            "live_menu": {
+                "name": "Live menu"
+            },
             "menu": {
                 "name": "Menu"
+            },
+            "my_apps": {
+                "name": "My apps"
             },
             "num_0": {
                 "name": "Number 0"
@@ -152,6 +214,18 @@
             "ok": {
                 "name": "OK"
             },
+            "open_close": {
+                "name": "Open/close"
+            },
+            "optical_tv_sound": {
+                "name": "Optical/TV sound"
+            },
+            "picture_mode": {
+                "name": "Picture mode"
+            },
+            "pip": {
+                "name": "Picture-in-picture"
+            },
             "power": {
                 "name": "Power"
             },
@@ -161,20 +235,77 @@
             "power_on": {
                 "name": "Power on"
             },
+            "program_guide": {
+                "name": "Program guide"
+            },
+            "recent": {
+                "name": "Recent"
+            },
+            "record": {
+                "name": "Record"
+            },
+            "red": {
+                "name": "Red"
+            },
+            "repeat": {
+                "name": "Repeat"
+            },
+            "rewind": {
+                "name": "Rewind"
+            },
             "right": {
                 "name": "Right"
+            },
+            "simplink": {
+                "name": "SIMPLINK"
+            },
+            "sleep": {
+                "name": "Sleep"
+            },
+            "sound_effect": {
+                "name": "Sound effect"
+            },
+            "sound_mode": {
+                "name": "Sound mode"
+            },
+            "speaker_level": {
+                "name": "Speaker level"
+            },
+            "subtitle": {
+                "name": "Subtitle"
             },
             "swing_v_toggle": {
                 "name": "Toggle vertical swing"
             },
+            "text_option": {
+                "name": "Teletext option"
+            },
+            "three_d": {
+                "name": "3D"
+            },
+            "title_popup": {
+                "name": "Title/popup"
+            },
+            "tv": {
+                "name": "TV"
+            },
+            "tv_pc": {
+                "name": "TV/PC"
+            },
             "up": {
                 "name": "Up"
+            },
+            "user_guide": {
+                "name": "User guide"
             },
             "viraat": {
                 "name": "Viraat mode"
             },
             "wifi": {
                 "name": "Start Wi-Fi pairing"
+            },
+            "yellow": {
+                "name": "Yellow"
             }
         },
         "climate": {
@@ -221,15 +352,23 @@
                 "state_attributes": {
                     "event_type": {
                         "state": {
+                            "app": "App",
                             "aspect": "Aspect",
+                            "audio_description": "Audio description",
+                            "auto_config": "Auto config",
+                            "av_mode": "AV mode",
                             "back": "Back",
                             "blue": "Blue",
                             "channel_down": "Channel down",
+                            "channel_list": "Channel list",
                             "channel_up": "Channel up",
+                            "dash": "Dash",
                             "down": "Down",
                             "exit": "Exit",
                             "ez_adjust": "EZ adjust",
                             "fast_forward": "Fast forward",
+                            "favorite": "Favorite",
+                            "flashback": "Flashback",
                             "green": "Green",
                             "guide": "Guide",
                             "hdmi_1": "HDMI 1",
@@ -242,8 +381,10 @@
                             "input": "Input",
                             "left": "Left",
                             "list": "List",
+                            "live_menu": "Live menu",
                             "menu": "Menu",
                             "mute": "Mute",
+                            "my_apps": "My apps",
                             "num_0": "Number 0",
                             "num_1": "Number 1",
                             "num_2": "Number 2",
@@ -256,20 +397,33 @@
                             "num_9": "Number 9",
                             "ok": "OK",
                             "pause": "Pause",
+                            "picture_mode": "Picture mode",
+                            "pip": "Picture-in-picture",
                             "play": "Play",
                             "power": "Power",
                             "power_off": "Power off",
                             "power_on": "Power on",
+                            "program_guide": "Program guide",
+                            "recent": "Recent",
+                            "record": "Record",
                             "red": "Red",
                             "rewind": "Rewind",
                             "right": "Right",
                             "sap": "SAP",
                             "settings": "Settings",
+                            "simplink": "SIMPLINK",
+                            "sleep": "Sleep",
+                            "sound_mode": "Sound mode",
                             "stop": "Stop",
                             "subtitle": "Subtitle",
                             "text": "Text",
+                            "text_option": "Teletext option",
+                            "three_d": "3D",
+                            "tv": "TV",
+                            "tv_pc": "TV/PC",
                             "unknown": "Unknown",
                             "up": "Up",
+                            "user_guide": "User guide",
                             "volume_down": "Volume down",
                             "volume_up": "Volume up",
                             "yellow": "Yellow"

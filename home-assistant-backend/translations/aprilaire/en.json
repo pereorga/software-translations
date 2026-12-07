@@ -1,12 +1,22 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Device is already configured"
+            "already_configured": "Device is already configured",
+            "wrong_device": "The thermostat at this host is not the one that was originally configured."
         },
         "error": {
             "connection_failed": "Connection failed. Please check that the host and port is correct."
         },
         "step": {
+            "reconfigure": {
+                "data": {
+                    "host": "Host",
+                    "port": "Port"
+                },
+                "data_description": {
+                    "port": "Usually 7000 or 8000"
+                }
+            },
             "user": {
                 "data": {
                     "host": "Host",

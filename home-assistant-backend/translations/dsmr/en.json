@@ -3,7 +3,8 @@
         "abort": {
             "already_configured": "Device is already configured",
             "cannot_communicate": "Failed to communicate",
-            "cannot_connect": "Failed to connect"
+            "cannot_connect": "Failed to connect",
+            "unique_id_mismatch": "The connected meter is not the meter that was configured."
         },
         "error": {
             "already_configured": "Device is already configured",
@@ -21,6 +22,17 @@
                 },
                 "title": "Encryption key"
             },
+            "reconfigure": {
+                "data": {
+                    "encryption_key": "Encryption key",
+                    "port": "Select device"
+                },
+                "data_description": {
+                    "encryption_key": "The encryption key of your meter, provided by your grid operator (32 hexadecimal characters)",
+                    "port": "Select a serial device, or enter a network address such as socket://host:port"
+                },
+                "title": "Device"
+            },
             "user": {
                 "data": {
                     "dsmr_version": "Select DSMR version",
@@ -37,6 +49,30 @@
         "sensor": {
             "actual_threshold_electricity": {
                 "name": "Actual threshold electricity"
+            },
+            "belgium_equipment_identifier": {
+                "name": "Electricity meter identifier"
+            },
+            "belgium_gas_device_type": {
+                "name": "Gas meter device type"
+            },
+            "belgium_gas_equipment_identifier": {
+                "name": "Gas meter identifier"
+            },
+            "belgium_gas_valve_position": {
+                "name": "Gas valve position"
+            },
+            "belgium_maximum_demand_history": {
+                "name": "Historical monthly maximum demand"
+            },
+            "belgium_switch_position": {
+                "name": "Electricity switch position"
+            },
+            "belgium_text_message": {
+                "name": "Meter text message"
+            },
+            "belgium_version_information": {
+                "name": "Belgian P1 version"
             },
             "current_average_demand": {
                 "name": "Current average demand"

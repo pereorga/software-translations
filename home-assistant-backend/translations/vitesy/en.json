@@ -2,6 +2,7 @@
     "config": {
         "abort": {
             "already_configured": "Account is already configured",
+            "reconfigure_account_mismatch": "The credentials belong to a different Vitesy Hub account than the one originally configured.",
             "unique_id_mismatch": "The credentials belong to a different Vitesy Hub account. Please reauthenticate with the account originally configured."
         },
         "error": {
@@ -18,6 +19,17 @@
                 },
                 "description": "The password for {email} is no longer valid. Enter the current password of your Vitesy Hub account.",
                 "title": "Authentication expired for {name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "email": "Email",
+                    "password": "Password"
+                },
+                "data_description": {
+                    "email": "The email address of your Vitesy Hub account.",
+                    "password": "The password of your Vitesy Hub account."
+                },
+                "description": "Update the credentials of your Vitesy Hub account."
             },
             "user": {
                 "data": {

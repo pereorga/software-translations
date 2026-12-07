@@ -1,0 +1,52 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Account is already configured",
+            "cannot_connect": "Failed to connect",
+            "invalid_auth": "Invalid authentication",
+            "unique_id_mismatch": "This password belongs to a different EPH Ember account. Log in with the account that was originally set up.",
+            "unknown": "Unexpected error"
+        },
+        "error": {
+            "cannot_connect": "Failed to connect",
+            "invalid_auth": "Invalid authentication",
+            "unknown": "Unexpected error"
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "Password"
+                },
+                "data_description": {
+                    "password": "The password you use in the EPH Ember app."
+                },
+                "description": "The EPH Ember password for {username} was rejected. Enter the password you now use in the EPH Ember app.",
+                "title": "Authentication expired for {name}"
+            },
+            "user": {
+                "data": {
+                    "password": "Password",
+                    "username": "Email"
+                },
+                "data_description": {
+                    "password": "The password you use in the EPH Ember app.",
+                    "username": "The email address you use to sign in to the EPH Ember app."
+                }
+            }
+        }
+    },
+    "issues": {
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "Configuring {integration_title} using YAML is being removed but there was a connection error importing your YAML configuration.\n\nEnsure the EPH Ember cloud is reachable and restart Home Assistant to try again, or remove the `{domain}` climate platform from your `configuration.yaml` and set up the integration through the UI.",
+            "title": "The {integration_title} YAML configuration import failed"
+        },
+        "deprecated_yaml_import_issue_invalid_auth": {
+            "description": "Configuring {integration_title} using YAML is being removed but the username or password in your YAML configuration was rejected.\n\nCorrect them and restart Home Assistant to try again, or remove the `{domain}` climate platform from your `configuration.yaml` and set up the integration through the UI.",
+            "title": "The {integration_title} YAML configuration import failed"
+        },
+        "deprecated_yaml_import_issue_unknown": {
+            "description": "Configuring {integration_title} using YAML is being removed but there was an unknown error importing your YAML configuration.\n\nRemove the `{domain}` climate platform from your `configuration.yaml` and set up the integration through the UI.",
+            "title": "The {integration_title} YAML configuration import failed"
+        }
+    }
+}

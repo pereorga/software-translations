@@ -1,19 +1,44 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Location is already configured"
+            "already_configured": "Location is already configured",
+            "unique_id_mismatch": "The location of this entry does not match its identifier. Remove the integration and add it again."
         },
         "error": {
-            "invalid_api_key": "Invalid API key"
+            "cannot_connect": "Failed to connect",
+            "invalid_api_key": "Invalid API key",
+            "town_not_found": "No AEMET town found near this location. AEMET OpenData only covers Spain."
         },
         "step": {
+            "reauth_confirm": {
+                "data": {
+                    "api_key": "API key"
+                },
+                "data_description": {
+                    "api_key": "The API key from your AEMET OpenData account. It is free, but you need to register to get one."
+                },
+                "description": "The AEMET API key is no longer valid. Enter a new API key. To generate one, go to {api_key_url}."
+            },
+            "reconfigure": {
+                "data": {
+                    "api_key": "API key"
+                },
+                "data_description": {
+                    "api_key": "The API key from your AEMET OpenData account. It is free, but you need to register to get one."
+                },
+                "description": "Enter a new AEMET API key. To generate one, go to {api_key_url}."
+            },
             "user": {
                 "data": {
                     "api_key": "API key",
                     "location": "Location",
                     "name": "Name of the integration"
                 },
-                "description": "To generate API key go to {api_key_url}"
+                "data_description": {
+                    "api_key": "The API key from your AEMET OpenData account. It is free, but you need to register to get one.",
+                    "location": "The location used for the weather forecast and sensors. AEMET OpenData only covers Spain."
+                },
+                "description": "To generate an API key, go to {api_key_url}."
             }
         }
     },
@@ -25,6 +50,9 @@
         }
     },
     "exceptions": {
+        "invalid_api_key": {
+            "message": "The AEMET API key is invalid or has expired"
+        },
         "town_not_found": {
             "message": "No AEMET town found for coordinates {latitude}, {longitude}"
         }
@@ -35,6 +63,10 @@
                 "data": {
                     "radar_updates": "Gather data from AEMET weather radar",
                     "station_updates": "Gather data from AEMET weather stations"
+                },
+                "data_description": {
+                    "radar_updates": "Download the AEMET weather radar image and create an image entity for it.",
+                    "station_updates": "Get current observations from the nearest AEMET weather station, in addition to the town forecast."
                 }
             }
         }

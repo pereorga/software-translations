@@ -9,6 +9,18 @@
             "unknown": "Unexpected error"
         },
         "step": {
+            "reauth_confirm": {
+                "data": {
+                    "authority_id": "Authority ID",
+                    "client_id": "Client ID",
+                    "client_secret": "Client secret"
+                },
+                "data_description": {
+                    "authority_id": "In Azure portal this is also known as Directory (tenant) ID"
+                },
+                "description": "The app registration credentials for Azure Data Explorer are no longer valid. Enter new credentials.",
+                "title": "Authentication expired for {name}"
+            },
             "user": {
                 "data": {
                     "authority_id": "Authority ID",

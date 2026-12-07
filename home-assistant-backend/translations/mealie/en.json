@@ -13,7 +13,7 @@
             "cannot_connect": "Failed to connect",
             "ingress_url": "Ingress URLs are only used for accessing the Mealie UI. Use your Home Assistant IP address and the network port within the configuration tab of the Mealie app.",
             "invalid_auth": "Invalid authentication",
-            "mealie_version": "Minimum required version is v3.2.0. Please upgrade Mealie and then retry.",
+            "mealie_version": "Minimum required version is {min_version}. Please upgrade Mealie and then retry.",
             "unknown": "Unexpected error"
         },
         "step": {
@@ -122,9 +122,6 @@
         },
         "could_not_import_recipe": {
             "message": "Mealie could not import the recipe from the URL."
-        },
-        "could_not_parse_ingredient": {
-            "message": "Mealie could not parse the ingredient."
         },
         "delete_item_error": {
             "message": "An error occurred deleting an item in {shopping_list_name}."

@@ -47,6 +47,24 @@
                 },
                 "title": "{name} password"
             },
+            "reconfigure": {
+                "data": {
+                    "host": "Host"
+                },
+                "data_description": {
+                    "host": "The IP address or hostname of your my-PV device."
+                },
+                "title": "Reconfigure {name}"
+            },
+            "reconfigure_auth": {
+                "data": {
+                    "password": "Password"
+                },
+                "data_description": {
+                    "password": "The password of your my-PV device. If no custom password is set you have to use the **devicekey** which can be found under the \u24d8 info menu of your my-PV device. For the HEA\u2022THOR IoT you can find the **devicekey** on the device label."
+                },
+                "title": "{name} password"
+            },
             "user": {
                 "data": {
                     "host": "Host"

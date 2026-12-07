@@ -1,6 +1,7 @@
 {
     "config": {
         "abort": {
+            "addon_managed": "This entry is managed by the VLC app and cannot be reconfigured.",
             "already_configured": "Service is already configured",
             "cannot_connect": "Failed to connect",
             "invalid_auth": "Invalid authentication",
@@ -21,6 +22,16 @@
                     "password": "Password"
                 },
                 "description": "Please enter the correct password for host: {host}"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Host",
+                    "password": "Password",
+                    "port": "Port"
+                },
+                "data_description": {
+                    "host": "Hostname or IP address of your VLC media player."
+                }
             },
             "user": {
                 "data": {

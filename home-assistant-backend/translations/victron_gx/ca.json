@@ -217,15 +217,9 @@
             "alternator_state": {
                 "state": {
                     "discharging": "Descarregant",
-                    "equalize": "Equalitzaci\u00f3",
                     "external_control": "Control extern",
-                    "fault": "Error",
-                    "off": "OFF",
-                    "power_assist": "Power Assist"
+                    "off": "OFF"
                 }
-            },
-            "auxiliary_battery_voltage": {
-                "name": "Tensi\u00f3 de bateria auxiliar"
             },
             "battery_bms_cable": {
                 "state": {
@@ -333,11 +327,8 @@
             "charger_state": {
                 "state": {
                     "discharging": "Descarregant",
-                    "equalize": "Equalitzaci\u00f3",
                     "external_control": "Control extern",
-                    "fault": "Error",
-                    "off": "OFF",
-                    "power_assist": "Power Assist"
+                    "off": "OFF"
                 }
             },
             "dcdc_dc_current": {
@@ -361,11 +352,8 @@
             "dcdc_state": {
                 "state": {
                     "discharging": "Descarregant",
-                    "equalize": "Equalitzaci\u00f3",
                     "external_control": "Control extern",
-                    "fault": "Error",
-                    "off": "OFF",
-                    "power_assist": "Power Assist"
+                    "off": "OFF"
                 }
             },
             "dcload_power": {
@@ -398,7 +386,6 @@
                     "low": "Baix/a",
                     "no": "No",
                     "off": "OFF",
-                    "ok": "Ok",
                     "on": "ON",
                     "open": "Obert/a",
                     "stopped": "Parat",
@@ -419,8 +406,7 @@
             "ev_charging_state": {
                 "state": {
                     "charging": "Carregant",
-                    "discharging": "Descarregant",
-                    "wake_up": "Desperta"
+                    "discharging": "Descarregant"
                 }
             },
             "evcharger_power": {
@@ -478,11 +464,8 @@
             "inverter_state": {
                 "state": {
                     "discharging": "Descarregant",
-                    "equalize": "Equalitzaci\u00f3",
                     "external_control": "Control extern",
-                    "fault": "Error",
-                    "off": "OFF",
-                    "power_assist": "Power Assist"
+                    "off": "OFF"
                 }
             },
             "meteo_alarm_low_battery": {
@@ -495,9 +478,6 @@
             },
             "meteo_cell_temperature": {
                 "name": "Temperatura de cel\u00b7la"
-            },
-            "meteo_installation_power": {
-                "name": "Pot\u00e8ncia de la instal\u00b7laci\u00f3"
             },
             "meteo_irradiance": {
                 "name": "Irradi\u00e0ncia"
@@ -553,11 +533,8 @@
             "multi_state": {
                 "state": {
                     "discharging": "Descarregant",
-                    "equalize": "Equalitzaci\u00f3",
                     "external_control": "Control extern",
-                    "fault": "Error",
-                    "off": "OFF",
-                    "power_assist": "Power Assist"
+                    "off": "OFF"
                 }
             },
             "platform_venus_firmware_state": {
@@ -599,11 +576,8 @@
             "solarcharger_state": {
                 "state": {
                     "discharging": "Descarregant",
-                    "equalize": "Equalitzaci\u00f3",
                     "external_control": "Control extern",
-                    "fault": "Error",
-                    "off": "OFF",
-                    "power_assist": "Power Assist"
+                    "off": "OFF"
                 }
             },
             "solarcharger_tracker_tracker_current": {
@@ -619,8 +593,7 @@
             "system_ac_active_input_source": {
                 "state": {
                     "generator": "Generador",
-                    "grid": "Xarxa",
-                    "not_connected": "No connectat"
+                    "grid": "Xarxa"
                 }
             },
             "system_dc_battery_state": {
@@ -644,7 +617,6 @@
             },
             "system_dynamicess_error": {
                 "state": {
-                    "ess_mode": "Mode ESS",
                     "no_error": "Cap error"
                 }
             },
@@ -656,11 +628,8 @@
             "system_state": {
                 "state": {
                     "discharging": "Descarregant",
-                    "equalize": "Equalitzaci\u00f3",
                     "external_control": "Control extern",
-                    "fault": "Error",
-                    "off": "OFF",
-                    "power_assist": "Power Assist"
+                    "off": "OFF"
                 }
             },
             "tank_battery_voltage": {
@@ -671,8 +640,7 @@
             },
             "temperature_status": {
                 "state": {
-                    "disconnected": "Desconnectat",
-                    "ok": "Ok"
+                    "disconnected": "Desconnectat"
                 }
             },
             "vebus_inverter_active_input": {
@@ -757,11 +725,8 @@
             "vebus_inverter_state": {
                 "state": {
                     "discharging": "Descarregant",
-                    "equalize": "Equalitzaci\u00f3",
                     "external_control": "Control extern",
-                    "fault": "Error",
-                    "off": "OFF",
-                    "power_assist": "Power Assist"
+                    "off": "OFF"
                 }
             }
         },
@@ -774,6 +739,11 @@
             },
             "vebus_inverter_prefer_renewable_energy": {
                 "name": "Prefereix energia renovable"
+            }
+        },
+        "text": {
+            "platform_network_set_value": {
+                "name": "Estableix valor"
             }
         }
     }

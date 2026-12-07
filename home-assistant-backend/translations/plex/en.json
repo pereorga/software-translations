@@ -5,6 +5,7 @@
             "already_configured": "This Plex server is already configured",
             "reauth_successful": "Re-authentication was successful",
             "token_request_timeout": "Timed out obtaining token",
+            "unique_id_mismatch": "The Plex server at this address is not the server configured for this entry.",
             "unknown": "Unexpected error"
         },
         "error": {
@@ -12,7 +13,9 @@
             "host_or_token": "Must provide at least one of host or token",
             "no_servers": "No servers linked to Plex account",
             "not_found": "Plex server not found",
-            "ssl_error": "SSL certificate issue"
+            "server_not_found": "Plex server for this entry not linked to this Plex account",
+            "ssl_error": "SSL certificate issue",
+            "unknown": "Unexpected error"
         },
         "flow_title": "{name} ({host})",
         "step": {
@@ -25,6 +28,15 @@
                     "verify_ssl": "Verify SSL certificate"
                 },
                 "title": "Manual Plex configuration"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Host",
+                    "port": "Port",
+                    "ssl": "Uses an SSL certificate",
+                    "verify_ssl": "Verify SSL certificate"
+                },
+                "description": "Change the address used to connect to your Plex server. The existing token is kept."
             },
             "select_server": {
                 "data": {

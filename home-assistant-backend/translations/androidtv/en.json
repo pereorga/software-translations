@@ -2,7 +2,8 @@
     "config": {
         "abort": {
             "already_configured": "Device is already configured",
-            "invalid_unique_id": "Impossible to determine a valid unique ID for the device"
+            "invalid_unique_id": "Impossible to determine a valid unique ID for the device",
+            "unique_id_mismatch": "The device at this address is not the device configured for this entry."
         },
         "error": {
             "adbkey_not_file": "ADB key file not found",
@@ -12,6 +13,22 @@
             "unknown": "Unexpected error"
         },
         "step": {
+            "reconfigure": {
+                "data": {
+                    "host": "Host",
+                    "port": "Port"
+                },
+                "sections": {
+                    "more_options": {
+                        "data": {
+                            "adb_server_ip": "IP address of the ADB server (leave empty to not use)",
+                            "adb_server_port": "Port of the ADB server",
+                            "adbkey": "Path to your ADB key file (leave empty to auto generate)"
+                        },
+                        "name": "More options"
+                    }
+                }
+            },
             "user": {
                 "data": {
                     "device_class": "The type of device",
@@ -32,6 +49,12 @@
         }
     },
     "exceptions": {
+        "cannot_connect_adb_server": {
+            "message": "Could not connect to the device at {address} using the ADB server at {adb_server}"
+        },
+        "cannot_connect_python_adb": {
+            "message": "Could not connect to the device at {address} using the Python ADB implementation with ADB key {adbkey}"
+        },
         "failed_send": {
             "message": "Failed to send command {cmd}"
         }

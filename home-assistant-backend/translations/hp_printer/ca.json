@@ -1,1 +1,26 @@
-{}
+{
+    "config": {
+        "flow_title": "{name}",
+        "step": {
+            "reconfigure": {
+                "sections": {
+                    "advanced_settings": {
+                        "data": {
+                            "port": "Port"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "usb": {
+                "name": "USB"
+            },
+            "wifi": {
+                "name": "Wi-Fi"
+            }
+        }
+    }
+}

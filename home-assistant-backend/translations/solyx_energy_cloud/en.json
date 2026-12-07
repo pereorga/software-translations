@@ -1,14 +1,23 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Account is already configured",
-            "reauth_successful": "Re-authentication was successful"
+            "already_configured": "Account is already configured"
         },
         "error": {
             "cannot_connect": "Failed to connect",
             "invalid_auth": "Invalid authentication"
         },
         "step": {
+            "reauth_confirm": {
+                "data": {
+                    "nymo_client_secret": "Client secret"
+                },
+                "data_description": {
+                    "nymo_client_secret": "The Client secret that is copied from the Solyx Energy app."
+                },
+                "description": "Solyx Energy Cloud rejected the client secret of client ID {client_id}. Enter a new client secret from the Solyx Energy app.",
+                "title": "Authentication expired for {name}"
+            },
             "user": {
                 "data": {
                     "nymo_client_id": "Client ID",

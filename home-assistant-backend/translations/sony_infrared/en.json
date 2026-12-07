@@ -1,0 +1,29 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "This Sony device is already set up with this infrared emitter.",
+            "no_infrared_emitters": "No infrared emitter entities found. Please set up an infrared device first."
+        },
+        "step": {
+            "user": {
+                "data": {
+                    "device_type": "Device type",
+                    "infrared_entity_id": "Infrared emitter"
+                },
+                "data_description": {
+                    "device_type": "The type of Sony device to control.",
+                    "infrared_entity_id": "The infrared emitter entity to use for sending commands."
+                },
+                "description": "Select the type of Sony device and the infrared emitter that points at it.",
+                "title": "Set up a Sony device"
+            }
+        }
+    },
+    "selector": {
+        "device_type": {
+            "options": {
+                "tv": "TV"
+            }
+        }
+    }
+}

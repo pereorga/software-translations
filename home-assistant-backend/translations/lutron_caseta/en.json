@@ -3,20 +3,25 @@
         "abort": {
             "already_configured": "Device is already configured",
             "cannot_connect": "Failed to connect",
-            "not_lutron_device": "Discovered device is not a Lutron device"
+            "not_lutron_device": "Discovered device is not a Lutron device",
+            "unique_id_mismatch": "The bridge at this address is not the bridge that was originally set up."
         },
         "error": {
             "cannot_connect": "Failed to connect"
         },
         "flow_title": "{name} ({host})",
         "step": {
-            "import_failed": {
-                "description": "Couldn\u2019t set up bridge (host: {host}) imported from configuration.yaml.",
-                "title": "Failed to import Cas\u00e9ta bridge configuration."
-            },
             "link": {
                 "description": "To pair with {name} ({host}), after submitting this form, press the pairing button on your bridge or processor.",
                 "title": "Pair with the bridge"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Host"
+                },
+                "data_description": {
+                    "host": "The hostname or IP address of your Lutron bridge or processor \u2014 Cas\u00e9ta Smart Bridge, RA2 Select, RadioRA 3, HomeWorks QSX, or Athena."
+                }
             },
             "user": {
                 "data": {
@@ -90,6 +95,12 @@
         },
         "setup_timeout": {
             "message": "Timed out on {step} for {host}"
+        }
+    },
+    "issues": {
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "Configuring {integration_title} using YAML is being removed, but Home Assistant couldn\u2019t connect to a bridge while importing your YAML configuration. Make sure the bridge is reachable and the certificate files are valid, then restart Home Assistant to try the import again, or remove the `{domain}` configuration from your `configuration.yaml` file and set up the integration from the UI.",
+            "title": "The {integration_title} YAML configuration import failed"
         }
     }
 }

@@ -11,15 +11,6 @@
             "user": "Afegeix compte"
         },
         "step": {
-            "pick_implementation": {
-                "data": {
-                    "implementation": "Credencials d'aplicaci\u00f3"
-                },
-                "data_description": {
-                    "implementation": "Les credencials que vols fer servir per autenticar."
-                },
-                "title": "Selecciona el m\u00e8tode d'autenticaci\u00f3"
-            },
             "reauth_confirm": {
                 "title": "L'autenticaci\u00f3 de {name} ha caducat"
             }
@@ -231,22 +222,9 @@
             }
         }
     },
-    "issues": {
-        "deprecated_dhw": {
-            "description": "El sensor {entity_name} ({entity_id}) est\u00e0 obsolet perqu\u00e8 s'ha substitu\u00eft per una entitat d'escalfador d'aigua.\n\nActualitza els teus taulers i plantilles perqu\u00e8 utilitzin la nova entitat d'escalfador d'aigua i desactiva el sensor per resoldre aquest problema.",
-            "title": "Sensors de l'escalfador d'aigua obsolets"
-        },
-        "deprecated_dhw_scripts": {
-            "description": "El sensor {entity_name} ({entity_id}) est\u00e0 obsolet perqu\u00e8 s'ha substitu\u00eft per una entitat d'escalfador d'aigua.\n\nEl sensor s'utilitzava a les automatitzacions o scripts seg\u00fcents:{items}\n\nActualitza les automatitzacions o scripts anteriors perqu\u00e8 utilitzin la nova entitat d'escalfador d'aigua i desactiva el sensor per resoldre aquest problema.",
-            "title": "Sensors de l'escalfador d'aigua obsolets"
-        },
-        "deprecated_switch_dhw": {
-            "description": "L'interruptor {entity_id} est\u00e0 obsolet i s'ha afegit una entitat d'escalfador d'aigua per substituir-lo.\n\nActualitza els teus taulers i plantilles en conseq\u00fc\u00e8ncia i desactiva l'interruptor per resoldre aquest problema.",
-            "title": "Interruptor de la bomba de calor obsolet"
-        },
-        "deprecated_switch_dhw_scripts": {
-            "description": "L'interruptor {entity_id} est\u00e0 obsolet i s'ha afegit una entitat d'escalfador d'aigua per substituir-lo.\n\nL'interruptor s'utilitzava a les automatitzacions o scripts seg\u00fcents:{items}\n\nUtilitza la nova entitat d'escalfador d'aigua a les automatitzacions o scripts anteriors i desactiva l'interruptor per resoldre aquest problema.",
-            "title": "Interruptor de la bomba de calor obsolet"
+    "exceptions": {
+        "oauth2_implementation_unavailable": {
+            "message": "Implementaci\u00f3 OAuth no disponible, es tornar\u00e0 a provar"
         }
     }
 }

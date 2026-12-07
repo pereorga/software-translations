@@ -5,7 +5,8 @@
             "already_in_progress": "This is already being configured. Finish the existing configuration before starting again.",
             "cannot_connect": "Failed to connect",
             "invalid_auth": "Invalid authentication",
-            "missing_configuration": "The component is not configured. Please follow the documentation."
+            "missing_configuration": "The component is not configured. Please follow the documentation.",
+            "wrong_account": "Please sign in with the account this entry was set up with."
         },
         "create_entry": {
             "default": "Successfully authenticated"
@@ -13,6 +14,32 @@
         "step": {
             "pick_implementation": {
                 "title": "Pick authentication method"
+            },
+            "reauth_confirm": {
+                "description": "The Bosch Smart Camera integration needs you to sign in again.",
+                "title": "Authentication expired for {name}"
+            }
+        }
+    },
+    "entity": {
+        "light": {
+            "camera_light": {
+                "name": "Camera light"
+            }
+        },
+        "sensor": {
+            "wifi_signal_strength": {
+                "name": "Wi-Fi signal strength"
+            }
+        },
+        "switch": {
+            "privacy_mode": {
+                "name": "Privacy mode"
+            }
+        },
+        "update": {
+            "firmware": {
+                "name": "Firmware"
             }
         }
     },
@@ -22,6 +49,12 @@
         },
         "cannot_connect": {
             "message": "Unable to fetch the cameras from Bosch."
+        },
+        "light_failed": {
+            "message": "Unable to switch the camera light."
+        },
+        "privacy_mode_failed": {
+            "message": "Unable to change the privacy mode at Bosch."
         },
         "snapshot_failed": {
             "message": "Unable to fetch the camera image from Bosch."

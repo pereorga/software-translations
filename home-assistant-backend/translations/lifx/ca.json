@@ -32,16 +32,28 @@
             }
         },
         "select": {
-            "infrared_brightness": {
-                "name": "Lluminositat infraroja"
+            "mood": {
+                "state": {
+                    "earth": "Espai > Terra"
+                }
             },
             "theme": {
-                "name": "Tema"
+                "name": "Tema",
+                "state": {
+                    "earth": "Espai > Terra"
+                }
             }
         },
         "sensor": {
             "rssi": {
                 "name": "RSSI"
+            }
+        }
+    },
+    "selector": {
+        "theme": {
+            "options": {
+                "earth": "Espai > Terra"
             }
         }
     },

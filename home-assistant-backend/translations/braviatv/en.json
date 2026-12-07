@@ -2,8 +2,10 @@
     "config": {
         "abort": {
             "already_configured": "Device is already configured",
+            "no_devices_found": "No devices found on the network",
             "no_ip_control": "IP Control is disabled on your TV or the TV is not supported.",
-            "not_bravia_device": "The device is not a Bravia TV."
+            "not_bravia_device": "The device is not a Bravia TV.",
+            "unique_id_mismatch": "The host you entered belongs to a different Bravia TV."
         },
         "error": {
             "cannot_connect": "Failed to connect",
@@ -47,6 +49,15 @@
                 "description": "To set up PSK on your TV, go to: Settings -> Network -> Home Network Setup -> IP Control. Set \u00abAuthentication\u00bb to \u00abNormal and Pre-Shared Key\u00bb or \u00abPre-Shared Key\u00bb and define your Pre-Shared-Key string (e.g. sony). \n\nThen enter your PSK here.",
                 "title": "Authorize Sony Bravia TV"
             },
+            "reconfigure": {
+                "data": {
+                    "host": "Host"
+                },
+                "data_description": {
+                    "host": "The hostname or IP address of the Sony Bravia TV to control."
+                },
+                "description": "Update the hostname or IP address of your Sony Bravia TV. The existing authorization is kept, so make sure the TV is turned on."
+            },
             "user": {
                 "data": {
                     "host": "Host"
@@ -77,6 +88,9 @@
         },
         "invalid_media_type": {
             "message": "Invalid media type {media_type} for {device}. Only app and channel are supported"
+        },
+        "media_not_found": {
+            "message": "Media {media_content_type} / {media_content_id} was not found on {device}"
         },
         "source_not_found": {
             "message": "The {source_type} \"{query}\" was not found on {device}"

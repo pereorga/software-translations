@@ -1,8 +1,7 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Device is already configured",
-            "unknown": "Unexpected error"
+            "already_configured": "Device is already configured"
         },
         "error": {
             "cannot_connect": "Failed to connect",
@@ -15,14 +14,16 @@
                     "password": "Password",
                     "port": "Port",
                     "ssl": "Use SSL",
-                    "username": "Username"
+                    "username": "Username",
+                    "verify_ssl": "Verify SSL certificate"
                 },
                 "data_description": {
                     "host": "The hostname or IP address of your Hikvision device",
                     "password": "The password for your Hikvision device",
                     "port": "The port number for the device (default is 80)",
                     "ssl": "Enable if your device uses HTTPS",
-                    "username": "The username for your Hikvision device"
+                    "username": "The username for your Hikvision device",
+                    "verify_ssl": "Disable if your device uses a self-signed certificate, which is what Hikvision devices ship with. Only applies when SSL is used"
                 },
                 "description": "Enter your Hikvision device connection details.",
                 "title": "Set up Hikvision device"
@@ -94,6 +95,11 @@
                 "name": "Video mismatch"
             }
         },
+        "camera": {
+            "substream": {
+                "name": "Substream"
+            }
+        },
         "event": {
             "field_detection": {
                 "name": "Field detection",
@@ -136,12 +142,6 @@
                     }
                 }
             }
-        }
-    },
-    "issues": {
-        "deprecated_yaml_import_issue": {
-            "description": "Configuring {integration_title} using YAML is deprecated and the import failed. Please remove the `{domain}` entry from your `configuration.yaml` file and set up the integration manually.",
-            "title": "YAML import failed"
         }
     }
 }
