@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 19:40+0000\n"
+"POT-Creation-Date: 2026-12-07 21:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6502,6 +6502,10 @@ msgstr "Pàgina no vàlida"
 msgid "Optional password"
 msgstr "Contrasenya opcional"
 
+#: .publish/password-too-long-error
+msgid "This page password is too long. Enter a shorter password."
+msgstr ""
+
 #: .publish/publish-error
 msgid "Publish failed."
 msgstr "Error en la publicació"
@@ -7452,12 +7456,20 @@ msgstr ""
 msgid "No synced graphs are available."
 msgstr ""
 
+#: .sync.personal-access-token/no-owned-graphs
+msgid "No synced graphs you own are available."
+msgstr ""
+
 #: .sync.personal-access-token/permission
 msgid "Permission"
 msgstr ""
 
 #: .sync.personal-access-token/request-error
 msgid "The personal access token request failed. Please try again."
+msgstr ""
+
+#: .sync.personal-access-token/retry-list
+msgid "Retry loading tokens"
 msgstr ""
 
 #: .sync.personal-access-token/revoke
@@ -7509,11 +7521,6 @@ msgstr "Descarregant..."
 #: .sync/downloading-graph
 msgid "Downloading {1} ..."
 msgstr "Descarregant {1} ..."
-
-#: .sync/failed-local-changes-warning
-msgid ""
-"Some local changes could not sync. Recovery data is saved on this device."
-msgstr ""
 
 #: .sync/graph-count-exceed-limit
 msgid "Sync graph count exceed limit"
