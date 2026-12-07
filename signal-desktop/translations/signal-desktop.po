@@ -1043,6 +1043,22 @@ msgctxt "icu:Toast--ChatFolderCreated"
 msgid "{chatFolderName} folder added"
 msgstr "Carpeta \"{chatFolderName}\" afegida"
 
+msgctxt "icu:Toast--LinkedDeviceAdded"
+msgid "New device \"{name}\" successfully linked"
+msgstr "S'ha enllaçat un nou dispositiu: \"{name}\""
+
+msgctxt "icu:Toast--LinkedDeviceRemoved"
+msgid "\"{name}\" unlinked"
+msgstr "\"{name}\" desenllaçat"
+
+msgctxt "icu:Toast--LinkedDeviceNameUpdated"
+msgid "Device name updated"
+msgstr "Nom del dispositiu actualitzat"
+
+msgctxt "icu:Toast--LinkedDeviceSyncComplete"
+msgid "Message sync complete"
+msgstr "S'ha completat la sincronització de missatges"
+
 msgctxt "icu:cannotSelectPhotosAndVideosAlongWithFiles"
 msgid "You can't select photos and videos along with files."
 msgstr "No pots seleccionar fotos i vídeos juntament amb arxius."
@@ -3775,6 +3791,18 @@ msgctxt "icu:stickers--StickerManager--UninstallWarning"
 msgid "You may not be able to re-install this sticker pack if you no longer have the source message."
 msgstr "Potser no podreu reinstal·lar aquest paquet d'adhesius si ja no teniu el missatge original."
 
+msgctxt "icu:stickers--StickerManager--UninstallWarning--Title"
+msgid "Remove Sticker Pack?"
+msgstr "Eliminar el paquet de stickers?"
+
+msgctxt "icu:stickers--StickerManager--UninstallWarning--Body"
+msgid "This will remove the sticker pack. You can't add it again without a link or sticker message."
+msgstr "Això eliminarà el paquet de stickers. No el podràs tornar a afegir sense un enllaç o un missatge de sticker."
+
+msgctxt "icu:stickers--StickerManager--UninstallWarning--Remove"
+msgid "Remove"
+msgstr "Eliminar"
+
 msgctxt "icu:stickers--StickerManagerHeader--All"
 msgid "All"
 msgstr "Tot"
@@ -3783,6 +3811,18 @@ msgctxt "icu:stickers--StickerManagerHeader--MyStickers"
 msgid "My Stickers"
 msgstr "Els meus stickers"
 
+msgctxt "icu:stickers--StickerManagerHidePackDialog--Title"
+msgid "Hide Sticker Pack?"
+msgstr "Ocultar paquet d'stickers?"
+
+msgctxt "icu:stickers--StickerManagerHidePackDialog--Body"
+msgid "This will remove the sticker pack. You can't add it again without a link or sticker message."
+msgstr "Això eliminarà el paquet de stickers. No el podràs tornar a afegir sense un enllaç o un missatge de sticker."
+
+msgctxt "icu:stickers--StickerManagerHidePackDialog--Hide"
+msgid "Hide"
+msgstr "Amaga"
+
 msgctxt "icu:stickers--StickerManagerPackContextMenu--Add"
 msgid "Add"
 msgstr "Afegeix"
@@ -3790,6 +3830,10 @@ msgstr "Afegeix"
 msgctxt "icu:stickers--StickerManagerPackContextMenu--Remove"
 msgid "Remove"
 msgstr "Eliminar"
+
+msgctxt "icu:stickers--StickerManagerPackContextMenu--Hide"
+msgid "Hide"
+msgstr "Amaga"
 
 msgctxt "icu:stickers--StickerManagerPackDragHandle--Label"
 msgid "Drag to reorder sticker pack"
@@ -3867,9 +3911,25 @@ msgctxt "icu:stickers--Toast--StickerFavoriteRemoved"
 msgid "Sticker removed from Favorites"
 msgstr "Sticker eliminat de Favorits"
 
+msgctxt "icu:stickers--Toast--StickerFavoritesHint"
+msgid "Right click a sticker to add to Favorites"
+msgstr "Fes clic dret sobre un sticker per afegir-lo a Favorits"
+
 msgctxt "icu:stickers--Toast--StickerFavoritesTooMany"
 msgid "You can only add {count, plural, one {# sticker} other {# stickers}} to Favorites"
 msgstr "{count, plural, one {Només pots afegir {count,number} sticker a Favorits} other {Només pots afegir {count,number} stickers a Favorits}}"
+
+msgctxt "icu:stickers--Toast--StickerPackHidden"
+msgid "Sticker pack hidden"
+msgstr "Paquet d'stickers ocult"
+
+msgctxt "icu:stickers--Toast--StickerPackHidden--Undo"
+msgid "Undo"
+msgstr "Desfés"
+
+msgctxt "icu:stickers--Toast--StickerPackUnhidden"
+msgid "Sticker pack unhidden"
+msgstr "Paquet de stickers visible"
 
 msgctxt "icu:stickers--ViewPack"
 msgid "View Pack"
@@ -4166,22 +4226,6 @@ msgstr "Afegir un Emoji"
 msgctxt "icu:FunButton__Label--StickerPicker"
 msgid "Add a Sticker"
 msgstr "Afegiu-hi un adhesiu"
-
-msgctxt "icu:FunPicker__Label--StickerReply"
-msgid "Reply"
-msgstr "Respon"
-
-msgctxt "icu:FunPicker__Label--SendStickerReply"
-msgid "Send"
-msgstr "Envia"
-
-msgctxt "icu:FunPicker__Label--CancelStickerReply"
-msgid "Cancel"
-msgstr "Cancel·la"
-
-msgctxt "icu:FunPicker__Label--Sticker"
-msgid "Sticker"
-msgstr "Adhesiu"
 
 msgctxt "icu:confirmation-dialog--Cancel"
 msgid "Cancel"
@@ -5167,10 +5211,6 @@ msgctxt "icu:CallControls__MenuItemRaiseHand--lower"
 msgid "Lower Hand"
 msgstr "Baixar la mà"
 
-msgctxt "icu:callingDeviceSelection__settings"
-msgid "Settings"
-msgstr "Configuració"
-
 msgctxt "icu:callingDeviceSelection__settings-v2"
 msgid "Call Settings"
 msgstr "Configuració de les trucades"
@@ -5310,10 +5350,6 @@ msgstr "Altaveus"
 msgctxt "icu:callingDeviceSelection__select--no-device"
 msgid "No devices available"
 msgstr "No hi ha dispositius disponibles."
-
-msgctxt "icu:callingDeviceSelection__select--default"
-msgid "Default"
-msgstr "Per defecte"
 
 msgctxt "icu:callingDeviceSelection__select--default-nonwin"
 msgid "Default: {deviceName}"
@@ -6151,17 +6187,9 @@ msgctxt "icu:GroupV1--Migration--learn-more"
 msgid "Learn More"
 msgstr "Més informació"
 
-msgctxt "icu:GroupV1--Migration--migrate"
-msgid "Upgrade"
-msgstr "Actualitza"
-
 msgctxt "icu:GroupV1--Migration--info--title"
 msgid "What are New Groups?"
 msgstr "Què són els grups nous?"
-
-msgctxt "icu:GroupV1--Migration--migrate--title"
-msgid "Upgrade to New Group"
-msgstr "Actualitza a grup nou"
 
 msgctxt "icu:GroupV1--Migration--info--summary"
 msgid "New Groups have features like @mentions and group admins, and will support more features in the future."
@@ -6170,10 +6198,6 @@ msgstr "Els grups nous tenen funcions com ara @mencions i administradors de grup
 msgctxt "icu:GroupV1--Migration--info--keep-history"
 msgid "All message history and media has been kept from before the upgrade."
 msgstr "S'han conservat tot l'historial de missatges i el contingut anteriors a l'actualització."
-
-msgctxt "icu:GroupV1--Migration--migrate--keep-history"
-msgid "All message history and media will be kept from before the upgrade."
-msgstr "Es conservaran tot l'historial i tot el contingut d'abans de l'actualització."
 
 msgctxt "icu:GroupV1--Migration--info--invited--you"
 msgid "You will need to accept an invite to join this group again, and will not receive group messages until you accept."
@@ -6190,18 +6214,6 @@ msgstr "Aquest membre haurà d'acceptar una invitació per a tornar a afegir-se 
 msgctxt "icu:GroupV1--Migration--info--invited--count"
 msgid "{count, plural, one {# member} other {# members}} will need to accept an invite to join this group again, and will not receive group messages until they accept."
 msgstr "{count, plural, one {{count,number} membre haurà d'acceptar una invitació per tornar a afegir-se a aquest grup i no en rebrà missatges fins que no l'accepti.} other {{count,number} membres hauran d'acceptar una invitació per a tornar a afegir-se a aquest grup i no en rebran missatges fins que no l'acceptin}}"
-
-msgctxt "icu:GroupV1--Migration--info--removed--before--many"
-msgid "These members are not capable of joining New Groups, and will be removed from the group:"
-msgstr "Aquests membres no són capaços d'afegir-se als grups nous i han estat esborrats del grup:"
-
-msgctxt "icu:GroupV1--Migration--info--removed--before--one"
-msgid "This member is not capable of joining New Groups, and will be removed from the group:"
-msgstr "Aquest membre no és capaç d'afegir-se als grups nous i serà esborrat del grup."
-
-msgctxt "icu:GroupV1--Migration--info--removed--before--count"
-msgid "{count, plural, one {# member is} other {# members are}} not capable of joining New Groups, and will be removed from the group."
-msgstr "{count, plural, one {{count,number} membre no s'ha pogut afegir als grups nous i serà esborrat del grup.} other {{count,number} membres no són capaços d'afegir-se als grups nous i han estat esborrats del grup.}}"
 
 msgctxt "icu:GroupV1--Migration--info--removed--after--many"
 msgid "These members were not capable of joining New Groups, and were removed from the group:"
@@ -8203,6 +8215,10 @@ msgctxt "icu:Preferences__button--account"
 msgid "Account"
 msgstr "Compte"
 
+msgctxt "icu:Preferences__button--linked-devices"
+msgid "Linked Devices"
+msgstr "Dispositius enllaçats"
+
 msgctxt "icu:Preferences__button--donate"
 msgid "Donate to Signal"
 msgstr "Feu una donació a Signal"
@@ -8287,9 +8303,245 @@ msgctxt "icu:Preferences--system"
 msgid "System"
 msgstr "Sistema"
 
+msgctxt "icu:LinkDevice--OSPrompt--Mac"
+msgid "link a new device"
+msgstr "Vincular un nou dispositiu"
+
+msgctxt "icu:LinkDevice--OSPrompt--Windows"
+msgid "Verify your identity to link a new device."
+msgstr "Verifica la teva identitat per enllaçar un nou dispositiu."
+
+msgctxt "icu:LinkDevice--OSPrompt--description--Linux"
+msgid "Link a device"
+msgstr "Enllaçar un dispositiu"
+
+msgctxt "icu:LinkDevice--OSPrompt--message--Linux"
+msgid "Authentication is required to link a new device."
+msgstr "Autenticació necessària per enllaçar un nou dispositiu."
+
+msgctxt "icu:Preferences--LinkedDevices--title"
+msgid "Linked devices"
+msgstr "Dispositius enllaçats"
+
+msgctxt "icu:Preferences--LinkedDevices--description"
+msgid "Use Signal on another device. Your messages will sync to your linked devices. <learnMore>Learn more</learnMore>"
+msgstr "Fes servir un altre dispositiu. Els teus missatges se sincronitzaran a tots els teus dispositius connectats. <learnMore>Més&nbsp;informació</learnMore>"
+
+msgctxt "icu:Preferences--LinkedDevices--button"
+msgid "Link a new device"
+msgstr "Vincular un nou dispositiu"
+
+msgctxt "icu:Preferences--LinkedDevices--DeviceList--title"
+msgid "Linked devices"
+msgstr "Dispositius enllaçats"
+
+msgctxt "icu:Preferences--LinkedDevices--DeviceList--defaultName"
+msgid "Linked device"
+msgstr "Dispositius enllaçats"
+
+msgctxt "icu:Preferences--LinkedDevices--DeviceList--createdAt"
+msgid "Linked {date}"
+msgstr "Enllaçat: {date}"
+
+msgctxt "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt"
+msgid "Last active {date}"
+msgstr "Darrera activitat: {date}"
+
+msgctxt "icu:Preferences--LinkedDevices--DeviceList--openMenu"
+msgid "Open menu"
+msgstr "Obrir menú"
+
+msgctxt "icu:Preferences--LinkedDevices--DeviceList--Menu--rename"
+msgid "Rename"
+msgstr "Canviar el nom"
+
+msgctxt "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink"
+msgid "Unlink"
+msgstr "Desenllaça"
+
+msgctxt "icu:Preferences--LinkedDevices--DeviceList--footer"
+msgid "Messages and chat info are protected by end-to-end encryption on all devices"
+msgstr "Els missatges i la informació del xat estan protegits mitjançant una codificació d'extrem a extrem a tots els dispositius"
+
+msgctxt "icu:Preferences--LinkedDevices--LearnMoreDialog--title"
+msgid "Signal on a linked device"
+msgstr "Signal a un dispositiu vinculat"
+
+msgctxt "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1"
+msgid "All messaging on linked devices is private"
+msgstr "Tots els missatges dels dispositius connectats són privats"
+
+msgctxt "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2"
+msgid "Signal messages are synchronized with Signal on your desktop after it is linked."
+msgstr "Els missatges de Signal se sincronitzaran amb l'app al teu ordinador un cop l'hagis enllaçat."
+
+msgctxt "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3"
+msgid "On your other device, visit <linkToSignal>signal.org/download</linkToSignal> to install Signal"
+msgstr "A l'altre dispositiu, ves a <linkToSignal>signal.org/download</linkToSignal> per instal·lar Signal"
+
+msgctxt "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title"
+msgid "Edit device name"
+msgstr "Editar el nom del dispositiu"
+
+msgctxt "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title"
+msgid "Unlink \"{name}\""
+msgstr "Desenllaçar \"{name}\""
+
+msgctxt "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description"
+msgid "This device will no longer be able to send or receive messages if it is unlinked."
+msgstr "Aquest dispositiu no podrà enviar ni rebre missatges si no està enllaçat."
+
+msgctxt "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton"
+msgid "Unlink"
+msgstr "Desenllaça"
+
+msgctxt "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title"
+msgid "Scan QR code"
+msgstr "Escaneja el codi QR"
+
+msgctxt "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description"
+msgid "Scan the QR code displayed on the device to link"
+msgstr "Escaneja el codi QR que es mostra al dispositiu a enllaçar"
+
+msgctxt "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title"
+msgid "Linking device failed"
+msgstr "No s'ha pogut enllaçar el dispositiu"
+
+msgctxt "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description"
+msgid "Make sure you are on the latest version of Signal, and scanning a QR code from within Signal and not another app."
+msgstr "Assegura't de tenir la versió més recent de Signal, i d'estar escanejat el codi QR des de Signal i no des d'una altra app."
+
+msgctxt "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button"
+msgid "Retry"
+msgstr "Torna a provar-ho"
+
+msgctxt "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title"
+msgid "Finish linking"
+msgstr "Acaba l'enllaçament"
+
+msgctxt "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title"
+msgid "Transfer Message History"
+msgstr "Transferir l'historial de missatges"
+
+msgctxt "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description"
+msgid "Transfer your text messages and your last 45 days of media"
+msgstr "Transfereix tots els missatges de text i els últims 45 dies d'arxius multimèdia"
+
+msgctxt "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title"
+msgid "Don't transfer"
+msgstr "No transferir"
+
+msgctxt "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description"
+msgid "No old messages or media will be transferred to your linked device"
+msgstr "No es transferiran missatges ni arxius antics al teu dispositiu vinculat"
+
+msgctxt "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title"
+msgid "Syncing messages..."
+msgstr "Sincronitzant missatges…"
+
 msgctxt "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress"
 msgid "{percentage, number, percent} complete"
-msgstr "{percentage,number,percent} complete"
+msgstr "{percentage,number,percent} completat"
+
+msgctxt "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close"
+msgid "Do not close Signal"
+msgstr "No tanquis Signal"
+
+msgctxt "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title"
+msgid "Linking device"
+msgstr "S'enllaça el dispositiu"
+
+msgctxt "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress"
+msgid "Your device is being linked..."
+msgstr "S'està enllaçant el teu dispositiu…"
+
+msgctxt "icu:Preferences--LinkedDevices--GenericErrorDialog--title"
+msgid "Linking device failed"
+msgstr "No s'ha pogut enllaçar el dispositiu"
+
+msgctxt "icu:Preferences--LinkedDevices--GenericErrorDialog--description"
+msgid "Something went wrong! Please ensure that both devices are connected to the internet and try again."
+msgstr "Alguna cosa ha anat malament! Assegura't de que tots dos dispositius estiguin connectats a internet i torna-ho a provar."
+
+msgctxt "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support"
+msgid "Contact support"
+msgstr "Contacta amb el servei d'assistència"
+
+msgctxt "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more"
+msgid "Learn more"
+msgstr "Més informació"
+
+msgctxt "icu:Preferences--LinkedDevices--GenericErrorDialog--retry"
+msgid "Retry"
+msgstr "Torna a provar-ho"
+
+msgctxt "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title"
+msgid "Not enough storage space"
+msgstr "No hi ha prou espai d'emmagatzematge"
+
+msgctxt "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description"
+msgid "You don’t have enough free storage space on your device to transfer your messages. Free up some space and try again, or link your device without transferring your messages."
+msgstr "No tens prou espai d'emmagatzematge lliure al dispositiu per transferir els teus missatges. Alliberar una mica d'espai i torna-ho a provar, o enllaça el dispositiu sense transferir els teus missatges."
+
+msgctxt "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title"
+msgid "Message sync failed"
+msgstr "La sincronització de missatges ha fallat"
+
+msgctxt "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description"
+msgid "Your device was successfully linked, but your messages could not be transferred."
+msgstr "El dispositiu s'ha enllaçat amb èxit, però els teus missatges no s'han pogut transferir."
+
+msgctxt "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support"
+msgid "Contact support"
+msgstr "Contacta amb el servei d'assistència"
+
+msgctxt "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more"
+msgid "Learn more"
+msgstr "Més informació"
+
+msgctxt "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue"
+msgid "Continue"
+msgstr "Continua"
+
+msgctxt "icu:Preferences--LinkedDevices--FailedToUploadError--title"
+msgid "Message sync failed"
+msgstr "La sincronització de missatges ha fallat"
+
+msgctxt "icu:Preferences--LinkedDevices--FailedToUploadError--description"
+msgid "Your messages couldn’t be transferred to your linked device. You can try re-linking and transferring again, or continue without transferring your message history."
+msgstr "Els teus missatges no s'han pogut transferir als teus dispositius connectats. Pots o intentar tornar a enllaçar el teu dispositiu i repetir la transferència, o continuar sense transferir el teu historial de missatges."
+
+msgctxt "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer"
+msgid "Continue without transferring"
+msgstr "Continuar sense transferir"
+
+msgctxt "icu:Preferences--LinkedDevices--FailedToUploadError--retry"
+msgid "Retry"
+msgstr "Torna a provar-ho"
+
+msgctxt "icu:Preferences--LinkedDevices--ContactSupportDialog--title"
+msgid "Include a debug log?"
+msgstr "Incloure-hi un registre de depuració?"
+
+msgctxt "icu:Preferences--LinkedDevices--ContactSupportDialog--description"
+msgid "Including your debug log helps us diagnose and fix the issue, and does not contain identifying information. This is optional."
+msgstr "Incloure els teus registres de depuració ens ajuda a diagnosticar i solucionar el problema i no contenen informació que pugui identificar-te. És opcional."
+
+msgctxt "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox"
+msgid "Include debug log"
+msgstr "Inclou-hi el registre de depuració."
+
+msgctxt "icu:Preferences--LinkedDevices--ContactSupportDialog--view"
+msgid "View"
+msgstr "Mostra"
+
+msgctxt "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks"
+msgid "No thanks"
+msgstr "No, gràcies."
+
+msgctxt "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support"
+msgid "Contact support"
+msgstr "Contacta amb el servei d'assistència"
 
 msgctxt "icu:Preferences--signal-login-description"
 msgid "Your Signal Login is used to recover and restore your account. Keep these keys stored safely in a password manager you trust. <learnMoreLink>Learn more</learnMoreLink>."
@@ -10787,6 +11039,10 @@ msgctxt "icu:StoryDetailsModal__download-attachment"
 msgid "Download attachment"
 msgstr "Baixa l'adjunt"
 
+msgctxt "icu:StoryDetailsModal__more-actions"
+msgid "More actions"
+msgstr "Més accions"
+
 msgctxt "icu:StoryViewsNRepliesModal__read-receipts-off"
 msgid "Enable view receipts to see who’s viewed your stories. Open the Signal app on your mobile device and navigate to Settings > Stories."
 msgstr "Activa les confirmacions de visualització per veure qui ha vist les teves històries. Obre l'app de Signal al teu dispositiu mòbil i ves a Ajustos > Històries."
@@ -10986,10 +11242,6 @@ msgstr "Has reaccionat {emoji} a una història"
 msgctxt "icu:Quote__story-unavailable"
 msgid "No longer available"
 msgstr "Ja no està disponible"
-
-msgctxt "icu:ContextMenu--button"
-msgid "Context menu"
-msgstr "Menú de context"
 
 msgctxt "icu:EditUsernameModalBody__username-label"
 msgid "Username"
