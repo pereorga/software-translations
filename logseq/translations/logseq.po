@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 21:12+0000\n"
+"POT-Creation-Date: 2026-12-15 04:16+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5974,9 +5974,28 @@ msgstr "L'opció ja existeix."
 msgid "The choice can't be deleted because it's built-in."
 msgstr "L'opció integrada no es pot eliminar."
 
+#: .property.choice/has-children
+msgid ""
+"Move child blocks out of property values before converting them to choices."
+msgstr ""
+
+#: .property.choice/incomplete-values
+msgid "Include all current property values when converting them to choices."
+msgstr ""
+
 #: .property.choice/invalid
 msgid "Invalid choice \"{1}\" for this property: {2}"
 msgstr "Opció \"{1}\" no vàlida per a aquesta propietat: {2}"
+
+#: .property.choice/not-allowed
+msgid "\"{1}\" is not a choice for this property."
+msgstr ""
+
+#: .property.choice/recycled-values
+msgid ""
+"Restore or permanently delete blocks with this property in the recycle bin "
+"before adding choices."
+msgstr ""
 
 #: .property.color/blue
 msgid "blue"
@@ -7538,12 +7557,37 @@ msgstr "Darrera sincronització: {1}"
 msgid "Mark resolved"
 msgstr ""
 
+#: .sync/missing-asset-delete-action
+msgid "Delete block"
+msgstr ""
+
+#: .sync/missing-asset-delete-description
+msgid ""
+"This deletes the attachment block and any blocks nested under it. The "
+"deletion will sync to your other devices."
+msgstr ""
+
+#: .sync/missing-asset-delete-error
+msgid "Couldn't delete the attachment block. Please try again."
+msgstr ""
+
+#: .sync/missing-asset-delete-title
+msgid "Delete the attachment block?"
+msgstr ""
+
 #: .sync/missing-asset-files
 msgid "missing asset files"
 msgstr ""
 
 #: .sync/missing-asset-files-count
-msgid "Missing asset files ({1})"
+msgid "Missing or unreadable attachments ({1})"
+msgstr ""
+
+#: .sync/missing-asset-files-description
+msgid ""
+"Your pages and other attachments can still sync. Logseq couldn't read these "
+"files on this device. Restore a file at the path shown to upload it, or "
+"delete its block if you no longer need the attachment."
 msgstr ""
 
 #: .sync/more-debug-info
@@ -8186,16 +8230,6 @@ msgstr "Minimitzar"
 msgctxt ".window/restore"
 msgid "Restore"
 msgstr "Restaurar"
-
-#: .youtube/embed-first-reminder-mobile
-msgid ""
-"Please embed a YouTube video at first, then use this icon.\n"
-"Remember: You can paste a raw YouTube url as embedded video on mobile."
-msgstr ""
-"Si us plau, incrusta primer un vídeo de YouTube i després utilitza aquesta "
-"icona.\n"
-"Recordar: pots enganxar una URL de YouTube directa com a vídeo incrustat en "
-"dispositius mòbils."
 
 #: .youtube/player-not-ready
 msgid "YouTube player isn't ready yet."
