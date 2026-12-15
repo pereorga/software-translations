@@ -1355,6 +1355,10 @@ msgctxt "icu:videoCallingPermissionNeeded"
 msgid "For video calling, you must allow Signal Desktop to access your camera."
 msgstr "Per a fer trucades de vídeo, heu de permetre que el Signal Desktop accedeixi a la càmera."
 
+msgctxt "icu:cameraPermissionNeeded"
+msgid "Allow Signal Desktop to access your camera."
+msgstr "Permet que Signal Desktop accedeixi a la càmera."
+
 msgctxt "icu:allowAccess"
 msgid "Allow Access"
 msgstr "Permet l'accés"
@@ -3835,6 +3839,10 @@ msgctxt "icu:stickers--StickerManagerPackContextMenu--Hide"
 msgid "Hide"
 msgstr "Amaga"
 
+msgctxt "icu:stickers--StickerManagerPackContextMenu--Unhide"
+msgid "Unhide"
+msgstr "Mostrar"
+
 msgctxt "icu:stickers--StickerManagerPackDragHandle--Label"
 msgid "Drag to reorder sticker pack"
 msgstr "Arrossega per reordenar el paquet d'stickers"
@@ -4527,6 +4535,10 @@ msgctxt "icu:FormatMenu--guide--monospace"
 msgid "Monospace"
 msgstr "Monoespai"
 
+msgctxt "icu:FormatMenu__ToolbarLabel"
+msgid "Text formatting"
+msgstr "Format del text"
+
 msgctxt "icu:Keyboard--scroll-to-top"
 msgid "Scroll to top of list"
 msgstr "Ves al capdamunt de la llista"
@@ -4634,6 +4646,10 @@ msgstr "Més"
 msgctxt "icu:ReactionsViewer--all"
 msgid "All"
 msgstr "Tot"
+
+msgctxt "icu:ReactionViewer__Label"
+msgid "Reactions"
+msgstr "Reaccions"
 
 msgctxt "icu:SafetyTipsModal__Title-v2"
 msgid "Safety tips"
@@ -5251,6 +5267,10 @@ msgctxt "icu:calling__pip--off"
 msgid "Fullscreen call"
 msgstr "Trucada a pantalla completa"
 
+msgctxt "icu:CallingPip__RegionLabel"
+msgid "Call with {conversationTitle}"
+msgstr "Trucada amb {conversationTitle}"
+
 msgctxt "icu:calling__preview--maximize"
 msgid "Maximize preview"
 msgstr "Maximitzar vista prèvia"
@@ -5843,6 +5863,10 @@ msgctxt "icu:GroupV2--member-remove--other--you"
 msgid "You removed {memberName}."
 msgstr "Has suprimit {memberName}."
 
+msgctxt "icu:GroupV2--member-remove-super--other--you"
+msgid "You removed {memberName} and deleted the group messages on their device."
+msgstr "Has eliminat a {memberName} i has esborrat els missatges del grup del seu dispositiu."
+
 msgctxt "icu:GroupV2--member-remove--other--unknown"
 msgid "A member removed {memberName}."
 msgstr "Un membre ha suprimit {memberName}."
@@ -5850,6 +5874,10 @@ msgstr "Un membre ha suprimit {memberName}."
 msgctxt "icu:GroupV2--member-remove--you--other"
 msgid "{adminName} removed you."
 msgstr "{adminName} us ha suprimit."
+
+msgctxt "icu:GroupV2--member-remove-super--you--other"
+msgid "{adminName} removed you and deleted the group messages on your device."
+msgstr "{adminName} t'ha eliminat i ha esborrat els missatges del grup del teu dispositiu."
 
 msgctxt "icu:GroupV2--member-remove--you--you"
 msgid "You left the group."
@@ -6167,9 +6195,17 @@ msgctxt "icu:GroupV2--terminated--you"
 msgid "You ended the group"
 msgstr "Has tancat el grup"
 
+msgctxt "icu:GroupV2--terminated-super--you"
+msgid "You ended the group and deleted the group messages."
+msgstr "Has tancat el grup i has eliminat els missatges del grup."
+
 msgctxt "icu:GroupV2--terminated--other"
 msgid "{memberName} ended the group"
 msgstr "{memberName} ha tancat el grup"
+
+msgctxt "icu:GroupV2--terminated-super--other"
+msgid "{memberName} ended the group and deleted the group messages."
+msgstr "{memberName} ha tancat el grup i ha eliminat els missatges del grup."
 
 msgctxt "icu:GroupV2--terminated--unknown"
 msgid "This group has ended"
@@ -6359,6 +6395,10 @@ msgctxt "icu:BackupMediaDownloadProgress__title-paused"
 msgid "Syncing paused"
 msgstr "Sincronització pausada"
 
+msgctxt "icu:BackupMediaDownloadProgress__title-paused-for-call"
+msgid "Syncing paused during call"
+msgstr "Sincronització pausada durant la trucada"
+
 msgctxt "icu:BackupMediaDownloadProgress__title-idle"
 msgid "{currentSize} of {totalSize} restored"
 msgstr "{currentSize} de {totalSize} restaurat"
@@ -6418,6 +6458,10 @@ msgstr "Sincronització pausada"
 msgctxt "icu:BackupMediaDownloadProgressSettings__paused--description"
 msgid "Click “{resumeButtonText}” to continue syncing"
 msgstr "Fes clic a “{resumeButtonText}” per continuar sincronitzant"
+
+msgctxt "icu:BackupMediaDownloadProgressSettings__paused-for-call--description"
+msgid "Syncing will resume after your call"
+msgstr "La sincronització continuarà després de la trucada"
 
 msgctxt "icu:BackupMediaDownloadProgressSettings__button-resume"
 msgid "Resume"
@@ -6856,16 +6900,36 @@ msgid "Leave"
 msgstr "Surt"
 
 msgctxt "icu:ConversationDetailsActions--prompt-terminate-group-modal-title"
-msgid "End \"{groupName}\"?"
+msgid "End “{groupName}”?"
 msgstr "Tancar \"{groupName}\"?"
 
 msgctxt "icu:ConversationDetailsActions--prompt-terminate-group-modal-content"
-msgid "Members will no longer be able to send messages or start calls in the group. They will be notified that you ended the group, and will still have access to message history."
-msgstr "Els membres ja no podran enviar missatges o iniciar trucades en aquest grup. Rebran una notificació avisant-los que has tancat el grup i continuaran tenint accés a l'historial de missatges."
+msgid "Members will no longer be able to send messages or start calls in the group. They will be notified that you ended the group."
+msgstr "Els membres ja no podran enviar missatges o iniciar trucades en aquest grup. Rebran una notificació avisant-los que has tancat el grup."
 
 msgctxt "icu:ConversationDetailsActions--terminate-group-modal-confirm"
 msgid "End group"
 msgstr "Tancar grup"
+
+msgctxt "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete"
+msgid "End group and delete messages"
+msgstr "Tancar grup i eliminar missatges"
+
+msgctxt "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title"
+msgid "End “{groupName}” and delete the group messages for everybody?"
+msgstr "Tancar \"{groupName}\" i eliminar els missatges del grup per a tothom?"
+
+msgctxt "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title"
+msgid "Some members cannot delete messages"
+msgstr "Alguns membres no poden eliminar missatges"
+
+msgctxt "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content"
+msgid "Delete messages is not available for some group members. Delete messages for everybody else?"
+msgstr "L'opció d'eliminar missatges no està disponible per a alguns membres del grup. Eliminar missatges per a la resta?"
+
+msgctxt "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete"
+msgid "Delete messages anyway"
+msgstr "Eliminar missatges de totes maneres"
 
 msgctxt "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content"
 msgid "This will end the group permanently. Are you sure you want to proceed?"
@@ -7560,8 +7624,16 @@ msgid "Recently changed their profile name from {oldName} to {newName}"
 msgstr "Recentment han canviat el nom del perfil de {oldName} a {newName}."
 
 msgctxt "icu:RemoveGroupMemberConfirmation__remove-button"
-msgid "Remove from group"
-msgstr "Esborra del grup"
+msgid "Remove"
+msgstr "Eliminar"
+
+msgctxt "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button"
+msgid "Remove and delete messages"
+msgstr "Eliminar usuari i missatges"
+
+msgctxt "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text"
+msgid "Delete messages is not available for this user."
+msgstr "No es poden eliminar els missatges per a aquest usuari."
 
 msgctxt "icu:RemoveGroupMemberConfirmation__description"
 msgid "Remove \"{name}\" from the group?"
@@ -7570,6 +7642,22 @@ msgstr "Vols esborrar a {name} del grup?"
 msgctxt "icu:RemoveGroupMemberConfirmation__description__with-link"
 msgid "Remove \"{name}\" from the group? They will not be able to rejoin via the group link."
 msgstr "Vols esborrar a {name} del grup? No s'hi podran tornar a afegir mitjançant l'enllaç del grup."
+
+msgctxt "icu:RemoveGroupMemberConfirmation__title--super-remove"
+msgid "Remove “{name}” and delete group messages from their device?"
+msgstr "Eliminar \"{name}\" i els missatges del grup d'aquest dispositiu?"
+
+msgctxt "icu:RemoveGroupMemberConfirmation__description-2"
+msgid "They will be notified that you removed them from the group."
+msgstr "Rebran una notificació avisant-los que els has eliminat del grup."
+
+msgctxt "icu:RemoveGroupMemberConfirmation__description--with-link"
+msgid "They will be notified that you removed them from the group. They will not be able to rejoin via the group link."
+msgstr "Rebran una notificació avisant-los que els has eliminat del grup. No s'hi podran tornar a afegir mitjançant l'enllaç del grup."
+
+msgctxt "icu:RemoveGroupMemberConfirmation__description--super-remove"
+msgid "This will delete all messages, call logs, stories, and the member list from “{groupName}” on their device. The group name and who removed them will remain."
+msgstr "Això eliminarà tots els missatges, registres de trucades, històries i la llista de membres de \"{groupName}\" del seu dispositiu. No s'eliminaran el nom del grup ni la persona que els ha eliminat."
 
 msgctxt "icu:CaptchaDialog__title"
 msgid "Verify to continue messaging"
@@ -8383,6 +8471,14 @@ msgctxt "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title"
 msgid "Edit device name"
 msgstr "Editar el nom del dispositiu"
 
+msgctxt "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title"
+msgid "Couldn’t change device name"
+msgstr "No s'ha pogut canviar el nom del dispositiu"
+
+msgctxt "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description"
+msgid "Unable to change device name. Check your connection and try again."
+msgstr "No es pot canviar el nom del dispositiu. Comprova la connexió i torna-ho a provar."
+
 msgctxt "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title"
 msgid "Unlink \"{name}\""
 msgstr "Desenllaçar \"{name}\""
@@ -8394,6 +8490,14 @@ msgstr "Aquest dispositiu no podrà enviar ni rebre missatges si no està enlla�
 msgctxt "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton"
 msgid "Unlink"
 msgstr "Desenllaça"
+
+msgctxt "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title"
+msgid "Couldn’t unlink device"
+msgstr "No s'ha pogut desenllaçar el dispositiu"
+
+msgctxt "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description"
+msgid "Unable to unlink device. Check your connection and try again."
+msgstr "No es pot desenllaçar el dispositiu. Comprova la connexió i torna-ho a provar."
 
 msgctxt "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title"
 msgid "Scan QR code"
@@ -11863,6 +11967,26 @@ msgctxt "icu:address-v2"
 msgid "Address"
 msgstr "Adreça"
 
+msgctxt "icu:Quote__unknown-group"
+msgid "Unknown group"
+msgstr "Grup desconegut"
+
+msgctxt "icu:Quote__original-message-and-group-not-found"
+msgid "Original message and group not found"
+msgstr "No s'han trobat el missatge i grup originals"
+
+msgctxt "icu:MessageContextMenu__reply-privately"
+msgid "Reply privately"
+msgstr "Respondre en privat"
+
+msgctxt "icu:Toast--PrivateReplyNotSupported"
+msgid "This person is on a version of Signal that does not support direct replies"
+msgstr "Aquesta persona utilitza una versió de Signal que no és compatible amb les respostes directes."
+
+msgctxt "icu:MessageContextMenu__reply-directly"
+msgid "Reply directly"
+msgstr "Respondre directament"
+
 msgctxt "icu:WhatsNew__modal-title"
 msgid "What's New"
 msgstr "Què hi ha de nou"
@@ -12486,14 +12610,6 @@ msgstr "Petits ajustos addicionals, correccions d'errors i un munt de plans pel 
 msgctxt "icu:WhatsNew__bugfixes--6"
 msgid "Small tweaks, bug fixes, and performance enhancements. Thanks for using Signal!"
 msgstr "Petits ajustos, correccions d'errors i tasques de millora de rendiment. Gràcies per utilitzar Signal!"
-
-msgctxt "icu:WhatsNew__8.34--0"
-msgid "Signal Desktop now supports contact sharing too, so you can maintain eye contact with your computer screen without having to make physical contact with your smartphone."
-msgstr "Compatibilitat amb la funció de compartir contactes."
-
-msgctxt "icu:WhatsNew__8.34--1"
-msgid "Improved handling and performance for connected audio devices."
-msgstr "Millores en la gestió i funcionament dels dispositius d'àudio connectats."
 
 msgctxt "icu:WhatsNew__8.36--0--fix"
 msgid "Your top stickers now have a place to remain stuck. Add any sticker to your list of favorites so it's easy to stick with the ones you love."
