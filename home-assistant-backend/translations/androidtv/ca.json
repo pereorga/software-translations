@@ -1,7 +1,8 @@
 {
     "config": {
         "abort": {
-            "already_configured": "El dispositiu ja est\u00e0 configurat"
+            "already_configured": "El dispositiu ja est\u00e0 configurat",
+            "unique_id_mismatch": "El dispositiu d'aquesta adre\u00e7a no \u00e9s el dispositiu configurat per a aquesta entrada."
         },
         "error": {
             "adbkey_not_file": "No s'ha trobat el fitxer de clau ADB",
@@ -11,6 +12,22 @@
             "unknown": "Error inesperat"
         },
         "step": {
+            "reconfigure": {
+                "data": {
+                    "host": "Amfitri\u00f3",
+                    "port": "Port"
+                },
+                "sections": {
+                    "more_options": {
+                        "data": {
+                            "adb_server_ip": "Adre\u00e7a IP del servidor ADB (deixa-ho en blanc per no utilitzar-la)",
+                            "adb_server_port": "Port del servidor ADB",
+                            "adbkey": "Ruta al fitxer de clau ADB (deixa-ho en blanc per generar-la autom\u00e0ticament)"
+                        },
+                        "name": "M\u00e9s opcions"
+                    }
+                }
+            },
             "user": {
                 "data": {
                     "device_class": "Tipus de dispositiu",
@@ -18,6 +35,17 @@
                     "port": "Port"
                 }
             }
+        }
+    },
+    "exceptions": {
+        "cannot_connect_adb_server": {
+            "message": "No s'ha pogut connectar amb el dispositiu de {address} mitjan\u00e7ant el servidor ADB de {adb_server}"
+        },
+        "cannot_connect_python_adb": {
+            "message": "No s'ha pogut connectar amb el dispositiu de {address} mitjan\u00e7ant la implementaci\u00f3 d'ADB en Python amb la clau ADB {adbkey}"
+        },
+        "failed_send": {
+            "message": "No s'ha pogut enviar l'ordre {cmd}"
         }
     },
     "options": {
@@ -36,6 +64,7 @@
                     "apps": "Configura la llista d'aplicacions",
                     "exclude_unnamed_apps": "Exclou, de la llista de fonts, les aplicacions amb nom desconegut",
                     "get_sources": "Obt\u00e9 les aplicacions en execuci\u00f3 com a llista de fonts",
+                    "screencap_interval": "Interval en minuts entre captures de pantalla per a la portada de l'\u00e0lbum (posa 0 per desactivar-ho)",
                     "state_detection_rules": "Configura les regles de detecci\u00f3 d'estat",
                     "turn_off_command": "Comanda d'apagada de shell ADB (deixa-ho buit per utilitzar la predeterminada)",
                     "turn_on_command": "Comanda d'engegada de shell ADB (deixa-ho buit per utilitzar la predeterminada)"
@@ -48,6 +77,13 @@
                     "rule_values": "Llista de regles de detecci\u00f3 d'estat (consulta la documentaci\u00f3)"
                 },
                 "title": "Configuraci\u00f3 de regles de detecci\u00f3 d'estat d'Android"
+            }
+        }
+    },
+    "selector": {
+        "device_class": {
+            "options": {
+                "auto": "Detecta autom\u00e0ticament el tipus de dispositiu"
             }
         }
     },

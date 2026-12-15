@@ -6,8 +6,30 @@
             }
         }
     },
+    "exceptions": {
+        "project_id_changed": {
+            "message": "L'ID del projecte a configuration.yaml ha canviat; l'entrada se substituir\u00e0"
+        },
+        "restart_required": {
+            "message": "Per canviar `{option}` cal reiniciar Home Assistant."
+        },
+        "yaml_config_removed": {
+            "message": "Google Assistant ja no \u00e9s a configuration.yaml; l'entrada s'eliminar\u00e0"
+        }
+    },
     "services": {
+        "reload": {
+            "description": "Torna a carregar la configuraci\u00f3 de Google Home des de YAML i demana a Google que sincronitzi els dispositius.",
+            "name": "Torna a carregar"
+        },
         "request_sync": {
+            "description": "Envia una ordre request_sync a Google.",
+            "fields": {
+                "agent_user_id": {
+                    "description": "Nom\u00e9s cal per a automatitzacions. ID d'usuari espec\u00edfic de Home Assistant (no el nom d'usuari, sin\u00f3 l'ID que hi ha a Configuraci\u00f3 > Persones > Usuaris, sota el nom d'usuari) per sincronitzar amb Google Home. No cal quan utilitzes aquesta acci\u00f3 des de la interf\u00edcie o l'API de Home Assistant. S'utilitza en automatitzacions, scripts o altres llocs on falta context.user_id.",
+                    "name": "ID d'usuari de l'agent"
+                }
+            },
             "name": "Sol\u00b7licita sincronitzaci\u00f3"
         }
     }

@@ -2,37 +2,79 @@
     "config": {
         "abort": {
             "already_configured": "El dispositiu ja est\u00e0 configurat",
+            "already_configured_detailed": "Un dispositiu `{name}`, amb l'adre\u00e7a MAC `{mac}`, ja est\u00e0 configurat com a `{title}`.",
+            "already_configured_updates": "Un dispositiu `{name}`, amb l'adre\u00e7a MAC `{mac}`, ja est\u00e0 configurat com a `{title}`; la configuraci\u00f3 existent s'actualitzar\u00e0 amb les dades validades.",
+            "mqtt_missing_api": "Falta el port de l'API a les propietats MQTT.",
+            "mqtt_missing_ip": "Falta l'adre\u00e7a IP a les propietats MQTT.",
+            "mqtt_missing_mac": "Falta l'adre\u00e7a MAC a les propietats MQTT.",
+            "mqtt_missing_payload": "Falten les dades (payload) MQTT.",
+            "name_conflict_migrated": "La configuraci\u00f3 de `{name}` s'ha migrat a un dispositiu nou amb l'adre\u00e7a MAC `{mac}` des de `{existing_mac}`.",
+            "reauth_unique_id_changed": "**S'ha cancel\u00b7lat la reautenticaci\u00f3 de `{name}`** perqu\u00e8 l'adre\u00e7a `{host}` apunta a un dispositiu diferent: `{unexpected_device_name}` (MAC: `{unexpected_mac}`) en lloc de l'esperat (MAC: `{expected_mac}`).",
+            "reconfigure_already_configured": "Un dispositiu `{name}` amb l'adre\u00e7a MAC `{mac}` ja est\u00e0 configurat com a `{title}`. S'ha cancel\u00b7lat la reconfiguraci\u00f3 perqu\u00e8 sembla que la nova configuraci\u00f3 fa refer\u00e8ncia a un dispositiu diferent.",
+            "reconfigure_name_conflict": "**S'ha cancel\u00b7lat la reconfiguraci\u00f3 de `{name}`** perqu\u00e8 l'adre\u00e7a `{host}` apunta a un dispositiu anomenat `{name}` (MAC: `{expected_mac}`), que ja fa servir una altra entrada de configuraci\u00f3: `{existing_title}`.",
+            "reconfigure_unique_id_changed": "**S'ha cancel\u00b7lat la reconfiguraci\u00f3 de `{name}`** perqu\u00e8 l'adre\u00e7a `{host}` apunta a un dispositiu diferent: `{unexpected_device_name}` (MAC: `{unexpected_mac}`) en lloc de l'esperat (MAC: `{expected_mac}`).",
             "service_received": "Acci\u00f3 rebuda"
         },
         "error": {
-            "invalid_auth": "Autenticaci\u00f3 inv\u00e0lida"
+            "invalid_auth": "Autenticaci\u00f3 inv\u00e0lida",
+            "provisioning_closed": "El dispositiu ESPHome ha tancat la finestra de configuraci\u00f3 i ja no accepta connexions noves. Apaga i torna a encendre el dispositiu i, despr\u00e9s, torna-ho a provar.",
+            "requires_encryption_key": "El dispositiu ESPHome requereix una clau de xifrat. Introdueix la clau definida a la configuraci\u00f3 YAML del dispositiu a `api -> encryption -> key`."
         },
         "flow_title": "{name}",
         "step": {
             "authenticate": {
                 "data": {
                     "password": "Contrasenya"
+                },
+                "data_description": {
+                    "password": "Les contrasenyes estan en des\u00fas i s'eliminaran en una versi\u00f3 futura. Actualitza la configuraci\u00f3 YAML del dispositiu ESPHome perqu\u00e8 utilitzi una clau de xifrat."
                 }
             },
             "encryption_key": {
                 "data": {
                     "noise_psk": "Clau de xifrat"
+                },
+                "data_description": {
+                    "noise_psk": "La clau de xifrat s'utilitza per xifrar la connexi\u00f3 entre Home Assistant i el dispositiu ESPHome. La trobar\u00e0s a la secci\u00f3 api: de la configuraci\u00f3 YAML del dispositiu ESPHome."
                 }
+            },
+            "name_conflict": {
+                "description": "**El nom `{name}` ja el fa servir un altre dispositiu: {existing_title} (adre\u00e7a MAC: `{existing_mac}`)**\n\nPer continuar, tria una de les opcions seg\u00fcents:\n\n**Migra la configuraci\u00f3 al dispositiu nou:** si \u00e9s un reempla\u00e7ament, migra la configuraci\u00f3 existent al dispositiu nou (`{mac}`).\n**Sobreescriu la configuraci\u00f3 existent:** si no \u00e9s un reempla\u00e7ament, suprimeix la configuraci\u00f3 antiga de `{existing_mac}` i utilitza el dispositiu nou.",
+                "menu_options": {
+                    "name_conflict_migrate": "Migra la configuraci\u00f3 al dispositiu nou",
+                    "name_conflict_overwrite": "Sobreescriu la configuraci\u00f3 existent"
+                },
+                "title": "Conflicte de noms"
             },
             "reauth_confirm": {
                 "data": {
                     "noise_psk": "Clau de xifrat"
+                },
+                "data_description": {
+                    "noise_psk": "La clau de xifrat s'utilitza per xifrar la connexi\u00f3 entre Home Assistant i el dispositiu ESPHome. La trobar\u00e0s a la secci\u00f3 api: de la configuraci\u00f3 YAML del dispositiu ESPHome."
                 }
+            },
+            "reauth_encryption_removed_confirm": {
+                "description": "El dispositiu ESPHome `{name}` ha desactivat el xifratge del transport. Confirma que vols eliminar la clau de xifrat i permetre connexions sense xifrar."
             },
             "user": {
                 "data": {
                     "host": "Amfitri\u00f3",
                     "port": "Port"
+                },
+                "data_description": {
+                    "host": "Adre\u00e7a IP o nom d'amfitri\u00f3 del dispositiu ESPHome",
+                    "port": "Port en qu\u00e8 s'executa l'API nativa"
                 }
             }
         }
     },
     "entity": {
+        "assist_satellite": {
+            "assist_satellite": {
+                "name": "Sat\u00e8l\u00b7lit d'Assist"
+            }
+        },
         "select": {
             "pipeline": {
                 "state": {
@@ -40,6 +82,7 @@
                 }
             },
             "pipeline_n": {
+                "name": "Assistent {index}",
                 "state": {
                     "preferred": "Preferit"
                 }
@@ -51,15 +94,92 @@
                     "default": "Predeterminat",
                     "relaxed": "Relaxat"
                 }
+            },
+            "wake_word": {
+                "state": {
+                    "no_wake_word": "Sense paraula d'activaci\u00f3",
+                    "okay_nabu": "Okay Nabu"
+                }
+            },
+            "wake_word_n": {
+                "name": "Paraula d'activaci\u00f3 {index}",
+                "state": {
+                    "no_wake_word": "Sense paraula d'activaci\u00f3",
+                    "okay_nabu": "Okay Nabu"
+                }
             }
+        },
+        "timer_list": {
+            "timers": {
+                "name": "Temporitzadors"
+            }
+        }
+    },
+    "exceptions": {
+        "action_call_failed": {
+            "message": "No s'ha pogut executar la crida a l'acci\u00f3 {call_name} a {device_name}: {error}"
+        },
+        "action_call_timeout": {
+            "message": "S'ha esgotat el temps d'espera de la resposta de la crida a l'acci\u00f3 {call_name} a {device_name}"
+        },
+        "enqueue_mode_not_supported": {
+            "message": "No s'admet el mode de cua {enqueue}."
+        },
+        "error_communicating_with_device": {
+            "message": "Error en comunicar-se amb el dispositiu {device_name}: {error}"
+        },
+        "error_compiling": {
+            "message": "Error en compilar {configuration}. Torna-ho a provar al tauler d'ESPHome per a m\u00e9s informaci\u00f3."
+        },
+        "error_uploading": {
+            "message": "Error durant l'actualitzaci\u00f3 OTA (Over-The-Air) de {configuration}. Torna-ho a provar al tauler d'ESPHome per a m\u00e9s informaci\u00f3."
+        },
+        "ota_in_progress": {
+            "message": "Ja hi ha una actualitzaci\u00f3 OTA (Over-The-Air) en curs per a {configuration}."
+        },
+        "repeat_mode_not_supported": {
+            "message": "No s'admet el mode de repetici\u00f3 {repeat_mode}."
         }
     },
     "issues": {
         "api_password_deprecated": {
             "description": "La contrasenya API per a ESPHome est\u00e0 obsoleta, es recomana l'\u00fas d'una clau de xifrat d'API.\n\nEsborra la contrasenya API i afegeix una clau de xifrat al teu dispositiu ESPHome per resoldre aquest problema."
         },
+        "assist_in_progress_deprecated": {
+            "fix_flow": {
+                "step": {
+                    "confirm_disable_entity": {
+                        "description": "El sensor binari \u00aben curs\u00bb de {integration_name} `{entity_id}` est\u00e0 en des\u00fas.\n\nMigra la configuraci\u00f3 perqu\u00e8 utilitzi l'entitat `{assist_satellite_domain}` corresponent i, despr\u00e9s, selecciona **Envia** per desactivar el sensor binari \u00aben curs\u00bb i resoldre aquesta incid\u00e8ncia."
+                    }
+                }
+            },
+            "title": "Els sensors binaris \u00aben curs\u00bb de {integration_name} estan en des\u00fas"
+        },
         "ble_firmware_outdated": {
             "title": "Actualitza {name} amb ESPHome {version} o posterior"
+        },
+        "device_conflict": {
+            "fix_flow": {
+                "step": {
+                    "init": {
+                        "description": "**El dispositiu `{name}` (`{model}`) a `{ip}` ha comunicat un canvi d'adre\u00e7a MAC de `{stored_mac}` a `{mac}`.**\n\nSi tens diversos dispositius amb el mateix nom, canvia el nom o elimina el que t\u00e9 l'adre\u00e7a MAC `{mac}` per evitar conflictes.\n\nSi \u00e9s un reempla\u00e7ament de maquinari, confirma que vols migrar la configuraci\u00f3 de Home Assistant al dispositiu nou amb l'adre\u00e7a MAC `{mac}`.",
+                        "menu_options": {
+                            "manual": "Elimina el dispositiu o canvia-li el nom",
+                            "migrate": "Migra la configuraci\u00f3 al dispositiu nou"
+                        },
+                        "title": "Conflicte de dispositius per a {name}"
+                    },
+                    "manual": {
+                        "description": "Per resoldre el conflicte, treu de la xarxa el dispositiu amb l'adre\u00e7a MAC `{mac}` i reinicia el que t\u00e9 l'adre\u00e7a MAC `{stored_mac}`, o b\u00e9 torna a instal\u00b7lar el microprogramari al dispositiu amb l'adre\u00e7a MAC `{mac}` amb un nom diferent de `{name}`. Quan ho hagis fet, torna a enviar el formulari.",
+                        "title": "Elimina el dispositiu {name} o canvia-li el nom"
+                    },
+                    "migrate": {
+                        "description": "Segur que vols migrar la configuraci\u00f3 de Home Assistant de `{name}` (`{model}`), a `{ip}`, de l'adre\u00e7a `{stored_mac}` a l'adre\u00e7a `{mac}`?",
+                        "title": "Confirmaci\u00f3 del reempla\u00e7ament del dispositiu {name}"
+                    }
+                }
+            },
+            "title": "Conflicte de dispositius per a {name}"
         },
         "service_calls_not_allowed": {
             "title": "{name} no t\u00e9 perm\u00eds per executar accions de Home Assistant"
@@ -69,8 +189,21 @@
         "step": {
             "init": {
                 "data": {
-                    "allow_service_calls": "Permet que el dispositiu realitzi accions de Home Assistant."
+                    "bluetooth_scanning_mode": "Mode d'escaneig Bluetooth"
+                },
+                "data_description": {
+                    "allow_service_calls": "Si s'activa, els dispositius ESPHome poden executar accions de Home Assistant o enviar esdeveniments. Activa-ho nom\u00e9s si confies en el dispositiu.",
+                    "bluetooth_scanning_mode": "Es recomana el mode autom\u00e0tic per a la majoria de configuracions. Estalvia bateria als dispositius Bluetooth i, alhora, detecta r\u00e0pidament els dispositius nous i les actualitzacions.",
+                    "subscribe_logs": "Si s'activa, el dispositiu enviar\u00e0 registres a Home Assistant i els podr\u00e0s veure al panell de registres."
                 }
+            }
+        }
+    },
+    "selector": {
+        "bluetooth_scanning_mode": {
+            "options": {
+                "auto": "Autom\u00e0tic (recomanat, estalvia bateria del dispositiu)",
+                "passive": "Passiu (m\u00ednim consum de bateria del dispositiu, pot faltar algun detall)"
             }
         }
     }

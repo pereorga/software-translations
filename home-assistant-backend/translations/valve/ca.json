@@ -7,6 +7,7 @@
     },
     "conditions": {
         "is_closed": {
+            "description": "Comprova si una o m\u00e9s v\u00e0lvules estan tancades.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -14,9 +15,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "La v\u00e0lvula est\u00e0 tancada"
         },
         "is_open": {
+            "description": "Comprova si una o m\u00e9s v\u00e0lvules estan obertes.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -24,7 +27,8 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "La v\u00e0lvula est\u00e0 oberta"
         }
     },
     "entity_component": {
@@ -79,6 +83,7 @@
     "title": "V\u00e0lvula",
     "triggers": {
         "closed": {
+            "description": "Es dispara quan una o m\u00e9s v\u00e0lvules es tanquen.",
             "fields": {
                 "behavior": {
                     "name": "Dispara quan"
@@ -86,9 +91,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "La v\u00e0lvula s'ha tancat"
         },
         "opened": {
+            "description": "Es dispara quan una o m\u00e9s v\u00e0lvules s'obren.",
             "fields": {
                 "behavior": {
                     "name": "Dispara quan"

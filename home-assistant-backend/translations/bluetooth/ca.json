@@ -24,5 +24,48 @@
                 "description": "Tria un dispositiu a configurar"
             }
         }
+    },
+    "exceptions": {
+        "adapter_not_found": {
+            "message": "No s'ha trobat l'adaptador Bluetooth amb l'adre\u00e7a {address}"
+        }
+    },
+    "issues": {
+        "bluetooth_adapter_missing_permissions": {
+            "description": "L'adaptador Bluetooth **{adapter}** ({model}) funciona en mode degradat perqu\u00e8 el contenidor necessita permisos addicionals per accedir completament al maquinari Bluetooth.\n\nSegueix les instruccions de la documentaci\u00f3 per afegir els permisos necessaris:\n[Permisos Bluetooth per a Docker]({docs_url})\n\nDespr\u00e9s d'afegir aquests permisos, reinicia el contenidor de Home Assistant perqu\u00e8 els canvis tinguin efecte.",
+            "title": "L'adaptador Bluetooth necessita permisos addicionals"
+        },
+        "bluetooth_adapter_passive_mode_uart": {
+            "description": "L'adaptador Bluetooth **{adapter}** ({model}) s'ha quedat encallat en mode d'escaneig passiu tot i haver sol\u00b7licitat el mode d'escaneig actiu. **S'ha intentat una recuperaci\u00f3 autom\u00e0tica, per\u00f2 ha fallat.** Probablement \u00e9s un problema del nucli, del microprogramari o del sistema operatiu, i cal apagar completament el sistema i tornar-lo a engegar per recuperar l'adaptador.\n\nEn mode passiu, l'adaptador nom\u00e9s pot rebre publicacions ('advertisements'), per\u00f2 no pot sol\u00b7licitar dades addicionals als dispositius, cosa que afectar\u00e0 el descobriment i el funcionament dels dispositius.\n\n**Cal una intervenci\u00f3 manual:**\n1. **Apaga el sistema completament** (no n'hi ha prou de reiniciar-lo)\n2. **Treu l'alimentaci\u00f3** (desendolla'l o apaga'l des de l'interruptor)\n3. Espera 10 segons\n4. Torna a connectar l'alimentaci\u00f3 i engega el sistema\n\nSi el problema continua despr\u00e9s d'apagar-lo i tornar-lo a engegar:\n- Comprova si hi ha actualitzacions del nucli o del microprogramari\n- \u00c9s possible que l'adaptador Bluetooth integrat tingui problemes de maquinari",
+            "title": "L'adaptador Bluetooth necessita que s'apagui i es torni a engegar el sistema"
+        },
+        "bluetooth_adapter_passive_mode_usb": {
+            "description": "L'adaptador Bluetooth **{adapter}** ({model}) s'ha quedat encallat en mode d'escaneig passiu tot i haver sol\u00b7licitat el mode d'escaneig actiu. **S'ha intentat una recuperaci\u00f3 autom\u00e0tica, per\u00f2 ha fallat.** Probablement \u00e9s un problema del nucli, del microprogramari o del sistema operatiu, i cal desconnectar i tornar a connectar manualment l'adaptador per recuperar-lo.\n\nEn mode passiu, l'adaptador nom\u00e9s pot rebre publicacions ('advertisements'), per\u00f2 no pot sol\u00b7licitar dades addicionals als dispositius, cosa que afectar\u00e0 el descobriment i el funcionament dels dispositius.\n\n**Cal una intervenci\u00f3 manual:**\n1. **Desendolla l'adaptador USB**\n2. Espera 5 segons\n3. **Torna'l a endollar**\n4. Espera que Home Assistant detecti l'adaptador\n\nSi el problema continua despr\u00e9s de desconnectar-lo i tornar-lo a connectar:\n- Prova un altre port USB\n- Comprova si hi ha actualitzacions del nucli o del microprogramari\n- Considera utilitzar un altre adaptador Bluetooth",
+            "title": "L'adaptador Bluetooth USB s'ha de desconnectar i tornar a connectar manualment"
+        }
+    },
+    "options": {
+        "abort": {
+            "local_adapters_no_passive_support": "No es poden configurar els adaptadors Bluetooth locals que no admeten l'escaneig passiu.",
+            "remote_adapters_not_supported": "La configuraci\u00f3 Bluetooth no \u00e9s compatible amb adaptadors remots."
+        },
+        "step": {
+            "init": {
+                "data": {
+                    "mode": "Mode d'escaneig"
+                },
+                "data_description": {
+                    "mode": "Es recomana el mode autom\u00e0tic per a la majoria de configuracions. Estalvia bateria als dispositius Bluetooth i, alhora, detecta r\u00e0pidament els dispositius nous i les actualitzacions."
+                }
+            }
+        }
+    },
+    "selector": {
+        "mode": {
+            "options": {
+                "auto": "Autom\u00e0tic (recomanat, estalvia bateria del dispositiu)",
+                "passive": "Passiu (m\u00ednim consum de bateria del dispositiu, pot faltar algun detall)"
+            }
+        }
     }
 }

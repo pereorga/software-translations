@@ -1,4 +1,9 @@
 {
+    "conditions": {
+        "restart_required": {
+            "name": "Cal reiniciar"
+        }
+    },
     "config": {
         "abort": {
             "cloud_not_connected": "No connectat a Home Assistant Cloud.",
@@ -158,6 +163,11 @@
             "user": "Usuari",
             "version": "Versi\u00f3",
             "virtualenv": "Entorn virtual"
+        }
+    },
+    "triggers": {
+        "restart_required": {
+            "name": "Cal reiniciar"
         }
     }
 }

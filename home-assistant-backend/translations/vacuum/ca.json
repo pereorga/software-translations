@@ -7,6 +7,7 @@
     },
     "conditions": {
         "is_cleaning": {
+            "description": "Comprova si un o m\u00e9s aspiradors estan netejant.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -14,9 +15,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "L'aspirador est\u00e0 netejant"
         },
         "is_docked": {
+            "description": "Comprova si un o m\u00e9s aspiradors estan a la base.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -24,9 +27,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "L'aspirador est\u00e0 a la base"
         },
         "is_encountering_an_error": {
+            "description": "Comprova si un o m\u00e9s aspiradors tenen un error.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -34,9 +39,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "L'aspirador t\u00e9 un error"
         },
         "is_paused": {
+            "description": "Comprova si un o m\u00e9s aspiradors estan en pausa.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -44,9 +51,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "L'aspirador est\u00e0 en pausa"
         },
         "is_returning": {
+            "description": "Comprova si un o m\u00e9s aspiradors estan tornant a la base.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -54,7 +63,8 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "L'aspirador est\u00e0 tornant a la base"
         }
     },
     "device_automation": {
@@ -89,21 +99,50 @@
             }
         }
     },
+    "exceptions": {
+        "area_mapping_not_configured": {
+            "message": "L'assignaci\u00f3 d'\u00e0rees no est\u00e0 configurada per a `{entity_id}`. Configura l'assignaci\u00f3 de segments a \u00e0rees abans d'utilitzar aquesta acci\u00f3."
+        },
+        "areas_not_mapped": {
+            "message": "Les \u00e0rees seg\u00fcents no estan assignades a cap segment dels aspiradors objectiu: {areas}"
+        }
+    },
+    "issues": {
+        "segments_changed": {
+            "title": "Els segments de l'aspirador {entity_id} han canviat"
+        }
+    },
     "services": {
         "clean_area": {
+            "description": "Indica a un aspirador que netegi una o m\u00e9s \u00e0rees.",
             "fields": {
                 "cleaning_area_id": {
                     "description": "\u00c0rees a netejar.",
                     "name": "\u00c0rees"
                 }
-            }
+            },
+            "name": "Neteja \u00e0rees amb l'aspirador"
+        },
+        "clean_spot": {
+            "description": "Indica a un aspirador que faci una neteja localitzada.",
+            "name": "Neteja una zona amb l'aspirador"
+        },
+        "locate": {
+            "description": "Localitza un aspirador.",
+            "name": "Localitza l'aspirador"
         },
         "pause": {
+            "description": "Posa en pausa la tasca actual d'un aspirador.",
             "name": "Pausa aspirador/a"
         },
+        "return_to_base": {
+            "description": "Fa tornar un aspirador a la seva base."
+        },
         "send_command": {
+            "description": "Envia una ordre a un aspirador.",
             "fields": {
                 "command": {
+                    "description": "Ordre a executar. Les ordres s\u00f3n espec\u00edfiques de la integraci\u00f3.",
                     "name": "Comanda"
                 },
                 "params": {
@@ -130,6 +169,7 @@
     "title": "Aspirador",
     "triggers": {
         "errored": {
+            "description": "Es dispara quan un o m\u00e9s aspiradors tenen un error.",
             "fields": {
                 "behavior": {
                     "name": "Dispara quan"
@@ -137,9 +177,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "L'aspirador ha tingut un error"
         },
         "paused_cleaning": {
+            "description": "Es dispara quan un o m\u00e9s aspiradors posen en pausa la neteja.",
             "fields": {
                 "behavior": {
                     "name": "Dispara quan"
@@ -147,9 +189,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "L'aspirador ha posat en pausa la neteja"
         },
         "returned_to_dock": {
+            "description": "Es dispara quan un o m\u00e9s aspiradors han tornat a la base.",
             "fields": {
                 "behavior": {
                     "name": "Dispara quan"
@@ -157,9 +201,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "L'aspirador ha tornat a la base"
         },
         "started_cleaning": {
+            "description": "Es dispara quan un o m\u00e9s aspiradors comencen a netejar.",
             "fields": {
                 "behavior": {
                     "name": "Dispara quan"
@@ -167,9 +213,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "L'aspirador ha comen\u00e7at a netejar"
         },
         "started_returning": {
+            "description": "Es dispara quan un o m\u00e9s aspiradors comencen a tornar a la base.",
             "fields": {
                 "behavior": {
                     "name": "Dispara quan"
@@ -177,7 +225,8 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "L'aspirador ha comen\u00e7at a tornar a la base"
         }
     }
 }

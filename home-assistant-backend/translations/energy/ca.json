@@ -1,5 +1,40 @@
 {
+    "entity": {
+        "sensor": {
+            "battery_power": {
+                "name": "Pot\u00e8ncia de bateria"
+            },
+            "compensation": {
+                "name": "Compensaci\u00f3 de {energy_name}"
+            },
+            "cost": {
+                "name": "Cost de {energy_name}"
+            },
+            "grid_power": {
+                "name": "Pot\u00e8ncia de xarxa"
+            },
+            "power_inverted": {
+                "name": "{source_name} invertit"
+            }
+        }
+    },
     "issues": {
+        "battery_from_grid_without_grid_import": {
+            "description": "Les entitats seg\u00fcents mesuren la c\u00e0rrega de la bateria des de la xarxa, per\u00f2 no hi ha cap comptador d'importaci\u00f3 de xarxa configurat. Afegeix-ne un perqu\u00e8 el panell d'energia pugui mostrar d'on prov\u00e9 aquesta energia:",
+            "title": "C\u00e0rrega de la bateria des de la xarxa sense importaci\u00f3 de xarxa"
+        },
+        "battery_from_solar_without_solar": {
+            "description": "Les entitats seg\u00fcents mesuren la c\u00e0rrega de la bateria amb energia solar, per\u00f2 no hi ha cap producci\u00f3 solar configurada. Afegeix les plaques solars perqu\u00e8 el panell d'energia pugui mostrar d'on prov\u00e9 aquesta energia:",
+            "title": "C\u00e0rrega de la bateria amb energia solar sense producci\u00f3 solar"
+        },
+        "battery_to_grid_without_grid_export": {
+            "description": "Les entitats seg\u00fcents mesuren la desc\u00e0rrega de la bateria cap a la xarxa, per\u00f2 no hi ha cap comptador d'exportaci\u00f3 de xarxa configurat. Afegeix-ne un perqu\u00e8 el panell d'energia pugui mostrar on va aquesta energia:",
+            "title": "Desc\u00e0rrega de la bateria cap a la xarxa sense exportaci\u00f3 de xarxa"
+        },
+        "entity_gas_price_unit_mismatch": {
+            "description": "Utilitza un preu per unitat d'energia (com ara kWh) per a un sensor de gas que mesura energia, o un preu per unitat de volum (com ara m\u00b3) per a un sensor de gas que mesura volum. Fins aleshores, no es calcular\u00e0 el cost del gas. Les entitats de preu seg\u00fcents no coincideixen amb la unitat del seu sensor de gas:",
+            "title": "La unitat del preu del gas no coincideix amb el sensor de gas"
+        },
         "entity_negative_state": {
             "description": "Les entitats seg\u00fcents tenen un estat negatiu, nom\u00e9s s'esperen estats positius:",
             "title": "L'entitat t\u00e9 un estat negatiu"
@@ -44,7 +79,12 @@
             "description": "Les entitats seg\u00fcents no tenen la unitat de mesura esperada {price_units}:",
             "title": "Unitat de mesura inesperada"
         },
+        "entity_unexpected_unit_power": {
+            "description": "Les entitats seg\u00fcents no tenen la unitat de mesura esperada ({power_units}):",
+            "title": "Unitat de mesura inesperada"
+        },
         "entity_unexpected_unit_volume_flow_rate": {
+            "description": "Les entitats seg\u00fcents no tenen la unitat de mesura esperada ({flow_rate_units}):",
             "title": "Unitat de mesura inesperada"
         },
         "entity_unexpected_unit_water": {
@@ -58,6 +98,10 @@
         "recorder_untracked": {
             "description": "L'Enregistrador de Home Assistant s'ha configurat per excloure les seg\u00fcents entitats:",
             "title": "Entitat sense seguiment"
+        },
+        "statistics_not_defined": {
+            "description": "Algunes entitats encara no tenen metadades d'estad\u00edstiques. Si s'acaben de crear, les metadades de les entitats seg\u00fcents poden trigar fins a 5 minuts a generar-se:",
+            "title": "Estad\u00edstiques no definides"
         }
     },
     "title": "Energia"

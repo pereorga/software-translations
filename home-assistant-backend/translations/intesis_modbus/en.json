@@ -3,7 +3,7 @@
         "abort": {
             "already_configured": "Device is already configured",
             "unload_failed": "The gateway could not be stopped to try the new settings. Restart Home Assistant and reconfigure the gateway again.",
-            "unsupported_brand": "This is a {brand} gateway. Its code and error tables are not written yet, so it cannot be set up. See the intesis-gw-modbus library for how to contribute them."
+            "unsupported_brand": "This is a {brand} gateway, which is not supported yet."
         },
         "error": {
             "cannot_connect": "Failed to connect",
@@ -119,7 +119,7 @@
             "message": "The gateway did not accept the command."
         },
         "wrong_model": {
-            "message": "The gateway on this port reports another device ID than the model this entry was set up as. Remove the entry and set the gateway up again."
+            "message": "The device at this address reports another device ID than the model this entry was set up as. Reconfigure the entry to check the connection and the Modbus unit ID."
         }
     }
 }

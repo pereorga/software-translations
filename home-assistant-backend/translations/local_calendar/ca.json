@@ -4,12 +4,30 @@
             "already_configured": "El servei ja est\u00e0 configurat"
         },
         "step": {
+            "import_ics_file": {
+                "data": {
+                    "ics_file": "Fitxer ICS"
+                },
+                "description": "Pots importar esdeveniments en format iCal (fitxer .ics)."
+            },
             "user": {
                 "data": {
-                    "calendar_name": "Nom del calendari"
+                    "calendar_name": "Nom del calendari",
+                    "import": "Dades inicials"
                 },
                 "description": "Tria un nom per al nou calendari"
             }
+        }
+    },
+    "exceptions": {
+        "delete_event_error": {
+            "message": "S'ha produ\u00eft un error en eliminar l'esdeveniment"
+        },
+        "load_file_error": {
+            "message": "No s'ha pogut carregar el fitxer {path}"
+        },
+        "update_event_error": {
+            "message": "S'ha produ\u00eft un error en actualitzar l'esdeveniment"
         }
     },
     "selector": {

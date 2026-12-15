@@ -5,6 +5,7 @@
     },
     "conditions": {
         "all_completed": {
+            "description": "Comprova si tots els elements de tasca estan completats en una o m\u00e9s llistes de tasques.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -12,9 +13,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "Tots els elements de tasca completats"
         },
         "incomplete": {
+            "description": "Comprova el nombre d'elements de tasca pendents en una o m\u00e9s llistes de tasques.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -22,7 +25,8 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "Elements de tasca pendents"
         }
     },
     "entity_component": {
@@ -95,5 +99,19 @@
             }
         }
     },
-    "title": "Llista de tasques"
+    "title": "Llista de tasques",
+    "triggers": {
+        "item_added": {
+            "description": "Es dispara quan s'afegeixen un o m\u00e9s elements a una llista de tasques.",
+            "name": "Element de tasca afegit"
+        },
+        "item_completed": {
+            "description": "Es dispara quan un o m\u00e9s elements de tasca es marquen com a fets.",
+            "name": "Element de tasca completat"
+        },
+        "item_removed": {
+            "description": "Es dispara quan s'eliminen un o m\u00e9s elements d'una llista de tasques.",
+            "name": "Element de tasca eliminat"
+        }
+    }
 }

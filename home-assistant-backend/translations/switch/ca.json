@@ -7,6 +7,7 @@
     },
     "conditions": {
         "is_off": {
+            "description": "Comprova si un o m\u00e9s interruptors estan desactivats.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -14,9 +15,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "L'interruptor est\u00e0 desactivat"
         },
         "is_on": {
+            "description": "Comprova si un o m\u00e9s interruptors estan activats.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -24,7 +27,8 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "L'interruptor est\u00e0 activat"
         }
     },
     "device_automation": {
@@ -91,7 +95,8 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "L'interruptor s'ha desactivat"
         },
         "turned_on": {
             "fields": {
@@ -101,7 +106,8 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "L'interruptor s'ha activat"
         }
     }
 }

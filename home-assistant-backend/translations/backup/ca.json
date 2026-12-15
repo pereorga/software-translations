@@ -3,8 +3,26 @@
         "event": {
             "automatic_backup_event": {
                 "state_attributes": {
-                    "failed_reason": {
+                    "backup_stage": {
+                        "name": "Fase de la c\u00f2pia de seguretat"
+                    },
+                    "event_type": {
                         "state": {
+                            "completed": "Completada correctament"
+                        }
+                    },
+                    "failed_reason": {
+                        "name": "Motiu de l'error",
+                        "state": {
+                            "backup_agent_error": "Error de l'agent de c\u00f2pies de seguretat",
+                            "backup_agent_unreachable": "Agent de c\u00f2pies de seguretat inaccessible",
+                            "backup_manager_error": "Error del gestor de c\u00f2pies de seguretat",
+                            "backup_not_found": "No s'ha trobat la c\u00f2pia de seguretat",
+                            "backup_reader_writer_error": "Error del lector/escriptor de c\u00f2pies de seguretat",
+                            "decrypt_on_download_not_supported": "No s'admet el desxifratge en baixar",
+                            "invalid_backup_filename": "Nom de fitxer de la c\u00f2pia de seguretat no v\u00e0lid",
+                            "multiple_errors": "Diversos errors",
+                            "password_incorrect": "Contrasenya incorrecta",
                             "upload_failed": "No s'ha pogut pujar"
                         }
                     }
@@ -13,16 +31,77 @@
         },
         "sensor": {
             "backup_manager_state": {
+                "name": "Estat del gestor de c\u00f2pies de seguretat",
                 "state": {
-                    "idle": "Inactiu"
+                    "blocked": "Bloquejat",
+                    "create_backup": "Creant una c\u00f2pia de seguretat",
+                    "idle": "Inactiu",
+                    "receive_backup": "Rebent una c\u00f2pia de seguretat",
+                    "restore_backup": "Restaurant una c\u00f2pia de seguretat"
                 }
+            },
+            "last_attempted_automatic_backup": {
+                "name": "\u00daltim intent de c\u00f2pia de seguretat autom\u00e0tica"
+            },
+            "last_successful_automatic_backup": {
+                "name": "\u00daltima c\u00f2pia de seguretat autom\u00e0tica correcta"
+            },
+            "last_successful_automatic_backup_size": {
+                "name": "Mida de l'\u00faltima c\u00f2pia de seguretat autom\u00e0tica correcta"
+            },
+            "next_scheduled_automatic_backup": {
+                "name": "Pr\u00f2xima c\u00f2pia de seguretat autom\u00e0tica programada"
             }
+        }
+    },
+    "exceptions": {
+        "agent_authentication_failed": {
+            "message": "Ha fallat l'autenticaci\u00f3 amb la ubicaci\u00f3 de les c\u00f2pies de seguretat"
+        },
+        "agent_operation_failed": {
+            "message": "Ha fallat l'operaci\u00f3 de c\u00f2pia de seguretat"
+        },
+        "agent_operation_timed_out": {
+            "message": "S'ha esgotat el temps d'espera de l'operaci\u00f3 de c\u00f2pia de seguretat"
+        },
+        "backup_not_found": {
+            "message": "No s'ha trobat la c\u00f2pia de seguretat {backup_id}"
+        }
+    },
+    "issues": {
+        "automatic_backup_agents_unavailable": {
+            "description": "La ubicaci\u00f3 de c\u00f2pies de seguretat `{agent_id}` no est\u00e0 disponible, per\u00f2 encara est\u00e0 configurada per a les c\u00f2pies de seguretat autom\u00e0tiques.\n\nVisita la [p\u00e0gina de configuraci\u00f3 de les c\u00f2pies de seguretat autom\u00e0tiques]({backup_settings}) per revisar i actualitzar les ubicacions de les c\u00f2pies de seguretat. Les c\u00f2pies de seguretat no es pujaran a les ubicacions seleccionades que no estiguin disponibles.",
+            "title": "La ubicaci\u00f3 de c\u00f2pies de seguretat {agent_id} no est\u00e0 disponible"
+        },
+        "automatic_backup_failed_addons": {
+            "description": "No s'han pogut incloure les aplicacions {failed_addons} a la c\u00f2pia de seguretat autom\u00e0tica. Consulta els registres del Supervisor per a m\u00e9s informaci\u00f3. Es tornar\u00e0 a intentar a la pr\u00f2xima hora programada si hi ha configurada una programaci\u00f3 de c\u00f2pies de seguretat.",
+            "title": "No s'han pogut incloure totes les aplicacions a la c\u00f2pia de seguretat autom\u00e0tica"
+        },
+        "automatic_backup_failed_agents_addons_folders": {
+            "description": "La c\u00f2pia de seguretat autom\u00e0tica s'ha creat amb errors:\n* Ubicacions on no s'ha pogut pujar la c\u00f2pia de seguretat: {failed_agents}\n* Aplicacions de les quals no s'ha pogut fer c\u00f2pia de seguretat: {failed_addons}\n* Carpetes de les quals no s'ha pogut fer c\u00f2pia de seguretat: {failed_folders}\n\nConsulta els registres del Core i del Supervisor per a m\u00e9s informaci\u00f3. Es tornar\u00e0 a intentar a la pr\u00f2xima hora programada si hi ha configurada una programaci\u00f3 de c\u00f2pies de seguretat.",
+            "title": "La c\u00f2pia de seguretat autom\u00e0tica s'ha creat amb errors"
+        },
+        "automatic_backup_failed_create": {
+            "description": "No s'ha pogut crear la c\u00f2pia de seguretat autom\u00e0tica. Consulta els registres per a m\u00e9s informaci\u00f3. Es tornar\u00e0 a intentar a la pr\u00f2xima hora programada si hi ha configurada una programaci\u00f3 de c\u00f2pies de seguretat.",
+            "title": "No s'ha pogut crear la c\u00f2pia de seguretat autom\u00e0tica"
+        },
+        "automatic_backup_failed_folders": {
+            "description": "No s'han pogut incloure les carpetes {failed_folders} a la c\u00f2pia de seguretat autom\u00e0tica. Consulta els registres del Supervisor per a m\u00e9s informaci\u00f3. Es tornar\u00e0 a intentar a la pr\u00f2xima hora programada si hi ha configurada una programaci\u00f3 de c\u00f2pies de seguretat.",
+            "title": "No s'han pogut incloure totes les carpetes a la c\u00f2pia de seguretat autom\u00e0tica"
+        },
+        "automatic_backup_failed_upload_agents": {
+            "description": "No s'ha pogut pujar la c\u00f2pia de seguretat autom\u00e0tica a les ubicacions configurades {failed_agents}. Consulta els registres per a m\u00e9s informaci\u00f3. Es tornar\u00e0 a intentar a la pr\u00f2xima hora programada si hi ha configurada una programaci\u00f3 de c\u00f2pies de seguretat.",
+            "title": "No s'ha pogut pujar la c\u00f2pia de seguretat autom\u00e0tica a les ubicacions configurades"
         }
     },
     "services": {
         "create": {
             "description": "Crea una nova c\u00f2pia de seguretat.",
             "name": "Fer una c\u00f2pia de seguretat"
+        },
+        "create_automatic": {
+            "description": "Crea una nova c\u00f2pia de seguretat amb la configuraci\u00f3 de les c\u00f2pies de seguretat autom\u00e0tiques.",
+            "name": "Crea una c\u00f2pia de seguretat autom\u00e0tica"
         }
     }
 }

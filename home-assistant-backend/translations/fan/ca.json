@@ -8,6 +8,7 @@
     },
     "conditions": {
         "is_off": {
+            "description": "Comprova si un o m\u00e9s ventiladors estan apagats.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -15,9 +16,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El ventilador est\u00e0 apagat"
         },
         "is_on": {
+            "description": "Comprova si un o m\u00e9s ventiladors estan engegats.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -25,7 +28,8 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El ventilador est\u00e0 engegat"
         }
     },
     "device_automation": {
@@ -91,6 +95,13 @@
     },
     "services": {
         "decrease_speed": {
+            "description": "Redueix la velocitat d'un ventilador.",
+            "fields": {
+                "percentage_step": {
+                    "description": "Pas percentual en qu\u00e8 s'ha de reduir la velocitat."
+                }
+            },
+            "name": "Redueix la velocitat del ventilador",
             "sections": {
                 "additional_fields": {
                     "name": "Opcions addicionals"
@@ -161,6 +172,7 @@
     "title": "Ventilador",
     "triggers": {
         "turned_off": {
+            "description": "Es dispara quan un o m\u00e9s ventiladors s'apaguen.",
             "fields": {
                 "behavior": {
                     "name": "Dispara quan"
@@ -168,9 +180,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El ventilador s'ha apagat"
         },
         "turned_on": {
+            "description": "Es dispara quan un o m\u00e9s ventiladors s'engeguen.",
             "fields": {
                 "behavior": {
                     "name": "Dispara quan"
@@ -178,7 +192,8 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El ventilador s'ha engegat"
         }
     }
 }

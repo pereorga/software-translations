@@ -7,6 +7,7 @@
             "is_cold": "{entity_name} est\u00e0 fred",
             "is_connected": "{entity_name} est\u00e0 connectat",
             "is_gas": "{entity_name} est\u00e0 detectant gas",
+            "is_glass_break": "{entity_name} est\u00e0 detectant trencament de vidre",
             "is_hot": "{entity_name} est\u00e0 calent",
             "is_light": "{entity_name} est\u00e0 detectant llum",
             "is_locked": "{entity_name} est\u00e0 bloquejat",
@@ -15,6 +16,7 @@
             "is_moving": "{entity_name} s'est\u00e0 movent",
             "is_no_co": "{entity_name} no est\u00e0 detectant mon\u00f2xid de carboni",
             "is_no_gas": "{entity_name} no detecta gas",
+            "is_no_glass_break": "{entity_name} no detecta trencament de vidre",
             "is_no_light": "{entity_name} no detecta llum",
             "is_no_motion": "{entity_name} no detecta moviment",
             "is_no_problem": "{entity_name} no est\u00e0 detectant cap problema",
@@ -64,6 +66,7 @@
             "cold": "{entity_name} es torna fred",
             "connected": "{entity_name} est\u00e0 connectat",
             "gas": "{entity_name} ha comen\u00e7at a detectar gas",
+            "glass_break": "{entity_name} ha detectat trencament de vidre",
             "hot": "{entity_name} es torna calent",
             "light": "{entity_name} ha comen\u00e7at a detectar llum",
             "locked": "{entity_name} est\u00e0 bloquejat",
@@ -72,6 +75,7 @@
             "moving": "{entity_name} ha comen\u00e7at a moure's",
             "no_co": "{entity_name} ha deixat de detectar mon\u00f2xid de carboni",
             "no_gas": "{entity_name} ha deixat de detectar gas",
+            "no_glass_break": "{entity_name} ha deixat de detectar trencament de vidre",
             "no_light": "{entity_name} ha deixat de detectar llum",
             "no_motion": "{entity_name} ha deixat de detectar moviment",
             "no_problem": "{entity_name} ha deixat de detectar un problema",
@@ -174,6 +178,13 @@
             "state": {
                 "off": "Lliure",
                 "on": "Detectat"
+            }
+        },
+        "glass_break": {
+            "name": "Trencament de vidre",
+            "state": {
+                "off": "Lliure",
+                "on": "Trencament de vidre detectat"
             }
         },
         "heat": {

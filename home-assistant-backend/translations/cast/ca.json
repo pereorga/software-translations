@@ -2,6 +2,9 @@
     "config": {
         "step": {
             "config": {
+                "data_description": {
+                    "known_hosts": "Noms d'amfitri\u00f3 o adreces IP dels dispositius Cast; utilitza-ho si el descobriment mDNS no funciona"
+                },
                 "title": "Configuraci\u00f3 de Google Cast"
             },
             "confirm": {
@@ -9,9 +12,28 @@
             }
         }
     },
+    "exceptions": {
+        "app_not_supported": {
+            "message": "L'aplicaci\u00f3 {app_name} no \u00e9s compatible"
+        },
+        "not_loaded": {
+            "message": "Google Cast no est\u00e0 carregat."
+        }
+    },
     "options": {
         "step": {
             "init": {
+                "data_description": {
+                    "known_hosts": "Noms d'amfitri\u00f3 o adreces IP dels dispositius Cast; utilitza-ho si el descobriment mDNS no funciona"
+                },
+                "sections": {
+                    "more_options": {
+                        "data_description": {
+                            "ignore_cec": "Llista, separada per comes, dels Chromecast que han d'ignorar les dades CEC per determinar l'entrada activa. Es passar\u00e0 a pychromecast.IGNORE_CEC.",
+                            "uuid": "Llista, separada per comes, dels UUID dels dispositius Cast per afegir a Home Assistant. Utilitza-ho nom\u00e9s si no vols afegir tots els dispositius Cast disponibles."
+                        }
+                    }
+                },
                 "title": "Configuraci\u00f3 de Google Cast"
             }
         }

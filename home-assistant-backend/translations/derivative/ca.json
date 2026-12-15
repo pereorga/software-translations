@@ -11,6 +11,7 @@
                     "unit_time": "Unitat de temps"
                 },
                 "data_description": {
+                    "max_sub_interval": "Si es defineix, la derivada es recalcula autom\u00e0ticament quan la font no s'ha actualitzat durant aquest temps.",
                     "round": "Controla el nombre de d\u00edgits decimals a la sortida.",
                     "unit_prefix": "La sortida s'escalar\u00e0 segons el prefix m\u00e8tric i la unitat de temps de la derivada seleccionats."
                 },
@@ -30,6 +31,7 @@
                     "unit_time": "Unitat de temps"
                 },
                 "data_description": {
+                    "max_sub_interval": "Si es defineix, la derivada es recalcula autom\u00e0ticament quan la font no s'ha actualitzat durant aquest temps.",
                     "round": "Controla el nombre de d\u00edgits decimals a la sortida.",
                     "unit_prefix": "La sortida s'escalar\u00e0 segons el prefix m\u00e8tric i la unitat de temps de la derivada seleccionats."
                 }
@@ -53,6 +55,7 @@
     },
     "services": {
         "reload": {
+            "description": "Recarrega els sensors derivatius des de la configuraci\u00f3 YAML.",
             "name": "Torna a carregar sensors derivatius"
         }
     },

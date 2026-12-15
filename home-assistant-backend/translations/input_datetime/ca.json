@@ -40,8 +40,20 @@
             "name": "Torna a carregar entrades de data i hora"
         },
         "set_datetime": {
+            "description": "Estableix la data, l'hora o totes dues d'una entrada de data i hora.",
             "fields": {
+                "date": {
+                    "description": "La data objectiu."
+                },
+                "datetime": {
+                    "description": "La data i hora objectiu.",
+                    "name": "Data i hora"
+                },
+                "time": {
+                    "description": "L'hora objectiu."
+                },
                 "timestamp": {
+                    "description": "La data i hora objectiu, expressada com a marca de temps UNIX.",
                     "name": "Marca de temps"
                 }
             }

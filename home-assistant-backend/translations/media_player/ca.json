@@ -7,7 +7,24 @@
         "trigger_for_name": "Durant almenys"
     },
     "conditions": {
+        "is_current_source": {
+            "description": "Comprova si un o m\u00e9s reproductors multim\u00e8dia tenen seleccionada una font espec\u00edfica.",
+            "fields": {
+                "behavior": {
+                    "name": "Es continua si"
+                },
+                "for": {
+                    "name": "Durant almenys"
+                },
+                "source": {
+                    "description": "Fonts que cal comprovar.",
+                    "name": "Font"
+                }
+            },
+            "name": "Font actual del reproductor multim\u00e8dia"
+        },
         "is_muted": {
+            "description": "Comprova si un o m\u00e9s reproductors multim\u00e8dia estan silenciats.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -15,9 +32,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El reproductor multim\u00e8dia est\u00e0 silenciat"
         },
         "is_not_playing": {
+            "description": "Comprova si un o m\u00e9s reproductors multim\u00e8dia no estan reproduint.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -25,9 +44,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El reproductor multim\u00e8dia no est\u00e0 reproduint"
         },
         "is_off": {
+            "description": "Comprova si un o m\u00e9s reproductors multim\u00e8dia estan apagats.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -35,9 +56,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El reproductor multim\u00e8dia est\u00e0 apagat"
         },
         "is_on": {
+            "description": "Comprova si un o m\u00e9s reproductors multim\u00e8dia estan encesos.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -45,9 +68,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El reproductor multim\u00e8dia est\u00e0 enc\u00e8s"
         },
         "is_paused": {
+            "description": "Comprova si un o m\u00e9s reproductors multim\u00e8dia estan en pausa.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -55,9 +80,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El reproductor multim\u00e8dia est\u00e0 en pausa"
         },
         "is_playing": {
+            "description": "Comprova si un o m\u00e9s reproductors multim\u00e8dia estan reproduint.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -65,9 +92,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El reproductor multim\u00e8dia est\u00e0 reproduint"
         },
         "is_unmuted": {
+            "description": "Comprova si un o m\u00e9s reproductors multim\u00e8dia no estan silenciats.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -75,9 +104,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El reproductor multim\u00e8dia no est\u00e0 silenciat"
         },
         "is_volume": {
+            "description": "Comprova el volum d'un o m\u00e9s reproductors multim\u00e8dia.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -256,6 +287,14 @@
             "name": "TV"
         }
     },
+    "exceptions": {
+        "no_url_available": {
+            "message": "No s'ha pogut determinar l'adre\u00e7a URL de Home Assistant que cal enviar al dispositiu."
+        },
+        "no_url_available_configure_urls": {
+            "message": "No s'ha pogut determinar l'adre\u00e7a URL de Home Assistant que cal enviar al dispositiu. Configura l'adre\u00e7a URL interna i l'externa a la configuraci\u00f3 general."
+        }
+    },
     "selector": {
         "enqueue": {
             "options": {
@@ -275,40 +314,172 @@
     },
     "services": {
         "browse_media": {
+            "description": "Explora el contingut multim\u00e8dia disponible.",
             "fields": {
                 "media_content_id": {
+                    "description": "ID del contingut que es vol explorar. Dep\u00e8n de la integraci\u00f3.",
                     "name": "ID de contingut"
                 },
                 "media_content_type": {
+                    "description": "Tipus de contingut que es vol explorar, com ara imatge, m\u00fasica, programa de televisi\u00f3, v\u00eddeo, episodi, canal o llista de reproducci\u00f3.",
                     "name": "Tipus de contingut"
                 }
             }
+        },
+        "join": {
+            "description": "Agrupa reproductors multim\u00e8dia per a una reproducci\u00f3 sincronitzada. Nom\u00e9s funciona amb sistemes d'\u00e0udio multisala compatibles.",
+            "fields": {
+                "group_members": {
+                    "description": "Reproductors que se sincronitzaran amb la reproducci\u00f3 especificada a 'Objectius'."
+                }
+            },
+            "name": "Uneix reproductors multim\u00e8dia"
+        },
+        "media_next_track": {
+            "description": "Selecciona la pista seg\u00fcent en un reproductor multim\u00e8dia."
         },
         "media_pause": {
+            "description": "Posa en pausa la reproducci\u00f3 en un reproductor multim\u00e8dia.",
             "name": "Pausa multim\u00e8dia"
         },
+        "media_play": {
+            "description": "Inicia la reproducci\u00f3 en un reproductor multim\u00e8dia."
+        },
+        "media_play_pause": {
+            "name": "Reprodueix/pausa multim\u00e8dia"
+        },
+        "media_previous_track": {
+            "description": "Selecciona la pista anterior en un reproductor multim\u00e8dia."
+        },
+        "media_seek": {
+            "description": "Permet anar a una altra part del contingut multim\u00e8dia que s'est\u00e0 reproduint en un reproductor multim\u00e8dia.",
+            "fields": {
+                "seek_position": {
+                    "description": "Posici\u00f3 objectiu dins del contingut que s'est\u00e0 reproduint. El format dep\u00e8n de la plataforma."
+                }
+            },
+            "name": "Canvia la posici\u00f3 de reproducci\u00f3"
+        },
         "media_stop": {
+            "description": "Atura la reproducci\u00f3 en un reproductor multim\u00e8dia.",
             "name": "Atura multim\u00e8dia"
         },
+        "play_media": {
+            "description": "Comen\u00e7a a reproduir el contingut multim\u00e8dia especificat en un reproductor multim\u00e8dia.",
+            "fields": {
+                "announce": {
+                    "description": "Si el contingut s'ha de reproduir com a anunci.",
+                    "name": "Anuncia"
+                },
+                "enqueue": {
+                    "description": "Si el contingut s'ha de reproduir ara o s'ha d'afegir a la cua.",
+                    "name": "Posa en cua"
+                },
+                "media": {
+                    "description": "Contingut multim\u00e8dia seleccionat per reproduir."
+                }
+            }
+        },
+        "repeat_set": {
+            "description": "Estableix el mode de repetici\u00f3 d'un reproductor multim\u00e8dia.",
+            "fields": {
+                "repeat": {
+                    "description": "Si el contingut (un element o tots) s'ha de reproduir en bucle o no."
+                }
+            },
+            "name": "Estableix la repetici\u00f3 del reproductor multim\u00e8dia"
+        },
         "search_media": {
+            "description": "Cerca en el contingut multim\u00e8dia disponible.",
             "fields": {
                 "media_content_id": {
+                    "description": "ID del contingut que es vol explorar. Dep\u00e8n de la integraci\u00f3.",
                     "name": "ID de contingut"
                 },
                 "media_content_type": {
+                    "description": "Tipus de contingut que es vol explorar, com ara imatge, m\u00fasica, programa de televisi\u00f3, v\u00eddeo, episodi, canal o llista de reproducci\u00f3.",
                     "name": "Tipus de contingut"
+                },
+                "media_filter_classes": {
+                    "description": "Llista de classes multim\u00e8dia per filtrar els resultats de la cerca.",
+                    "name": "Filtre de classe multim\u00e8dia"
+                },
+                "search_query": {
+                    "description": "Terme que es vol cercar.",
+                    "name": "Consulta de cerca"
                 }
-            }
+            },
+            "name": "Cerca multim\u00e8dia"
+        },
+        "select_sound_mode": {
+            "description": "Selecciona un mode de so espec\u00edfic d'un reproductor multim\u00e8dia.",
+            "fields": {
+                "sound_mode": {
+                    "description": "Nom del mode de so al qual es vol canviar."
+                }
+            },
+            "name": "Selecciona el mode de so del reproductor multim\u00e8dia"
+        },
+        "select_source": {
+            "description": "Envia a un reproductor multim\u00e8dia l'ordre de canviar la font d'entrada.",
+            "fields": {
+                "source": {
+                    "description": "Nom de la font a la qual es vol canviar. Dep\u00e8n de la plataforma."
+                }
+            },
+            "name": "Selecciona la font del reproductor multim\u00e8dia"
+        },
+        "shuffle_set": {
+            "description": "Activa o desactiva el mode aleatori d'un reproductor multim\u00e8dia.",
+            "fields": {
+                "shuffle": {
+                    "description": "Si el contingut s'ha de reproduir en ordre aleatori o no.",
+                    "name": "Mode aleatori"
+                }
+            },
+            "name": "Estableix el mode aleatori del reproductor multim\u00e8dia"
         },
         "toggle": {
             "description": "Activa o desactiva un reproductor multim\u00e8dia.",
             "name": "Commuta reproductor multim\u00e8dia"
         },
         "turn_off": {
+            "description": "Apaga un reproductor multim\u00e8dia.",
             "name": "Apaga reproductor multim\u00e8dia"
         },
         "turn_on": {
+            "description": "Enc\u00e9n un reproductor multim\u00e8dia.",
             "name": "Enc\u00e9n reproductor multim\u00e8dia"
+        },
+        "unjoin": {
+            "description": "Treu un reproductor multim\u00e8dia d'un grup. Nom\u00e9s funciona en plataformes compatibles amb grups de reproductors.",
+            "name": "Desuneix reproductor multim\u00e8dia"
+        },
+        "volume_down": {
+            "description": "Abaixa el volum d'un reproductor multim\u00e8dia.",
+            "name": "Abaixa el volum del reproductor multim\u00e8dia"
+        },
+        "volume_mute": {
+            "description": "Silencia o activa el so d'un reproductor multim\u00e8dia.",
+            "fields": {
+                "is_volume_muted": {
+                    "description": "Defineix si est\u00e0 silenciat o no."
+                }
+            },
+            "name": "Silencia/activa el so del reproductor multim\u00e8dia"
+        },
+        "volume_set": {
+            "description": "Estableix el nivell de volum d'un reproductor multim\u00e8dia.",
+            "fields": {
+                "volume_level": {
+                    "description": "Volum. 0 \u00e9s inaudible i 1 \u00e9s el volum m\u00e0xim."
+                }
+            },
+            "name": "Estableix el volum del reproductor multim\u00e8dia"
+        },
+        "volume_up": {
+            "description": "Apuja el volum d'un reproductor multim\u00e8dia.",
+            "name": "Apuja el volum del reproductor multim\u00e8dia"
         }
     },
     "title": "Reproductor multim\u00e8dia",
@@ -321,9 +492,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El reproductor multim\u00e8dia s'ha silenciat"
         },
         "paused_playing": {
+            "description": "Es dispara quan un o m\u00e9s reproductors multim\u00e8dia posen en pausa la reproducci\u00f3.",
             "fields": {
                 "behavior": {
                     "name": "Dispara quan"
@@ -331,9 +504,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El reproductor multim\u00e8dia ha posat en pausa la reproducci\u00f3"
         },
         "started_playing": {
+            "description": "Es dispara quan un o m\u00e9s reproductors multim\u00e8dia comencen a reproduir.",
             "fields": {
                 "behavior": {
                     "name": "Dispara quan"
@@ -341,9 +516,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El reproductor multim\u00e8dia ha comen\u00e7at a reproduir"
         },
         "stopped_playing": {
+            "description": "Es dispara quan un o m\u00e9s reproductors multim\u00e8dia deixen de reproduir.",
             "fields": {
                 "behavior": {
                     "name": "Dispara quan"
@@ -351,9 +528,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El reproductor multim\u00e8dia ha deixat de reproduir"
         },
         "turned_off": {
+            "description": "Es dispara quan un o m\u00e9s reproductors multim\u00e8dia s'apaguen.",
             "fields": {
                 "behavior": {
                     "name": "Dispara quan"
@@ -361,9 +540,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El reproductor multim\u00e8dia s'ha apagat"
         },
         "turned_on": {
+            "description": "Es dispara quan un o m\u00e9s reproductors multim\u00e8dia s'encenen.",
             "fields": {
                 "behavior": {
                     "name": "Dispara quan"
@@ -371,7 +552,8 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El reproductor multim\u00e8dia s'ha enc\u00e8s"
         },
         "unmuted": {
             "fields": {
@@ -381,7 +563,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "S'ha activat el so del reproductor multim\u00e8dia"
+        },
+        "volume_changed": {
+            "name": "El volum del reproductor multim\u00e8dia ha canviat"
         },
         "volume_crossed_threshold": {
             "fields": {
@@ -391,7 +577,8 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El volum del reproductor multim\u00e8dia ha creuat un llindar"
         }
     }
 }

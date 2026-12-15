@@ -1,6 +1,14 @@
 {
     "common": {
-        "condition_threshold_name": "Tipus de llindar"
+        "condition_threshold_name": "Tipus de llindar",
+        "period_description": "El moment del dia que cal tenir en compte: el mat\u00ed, el vespre o qualsevol dels dos.",
+        "period_name": "Per\u00edode",
+        "trigger_for_name": "Durant almenys",
+        "trigger_offset_description": "Temps abans o despr\u00e9s de l'esdeveniment solar en qu\u00e8 s'ha de disparar.",
+        "trigger_offset_name": "Difer\u00e8ncia",
+        "trigger_threshold_name": "Tipus de llindar",
+        "twilight_type_description": "La fase del crepuscle.",
+        "twilight_type_name": "Tipus de crepuscle"
     },
     "conditions": {
         "elevation": {
@@ -16,13 +24,61 @@
             "description": "Comprova si el sol est\u00e0 ascendint.",
             "name": "El sol est\u00e0 pujant"
         },
+        "is_blue_hour": {
+            "description": "Comprova si \u00e9s l'hora blava, opcionalment en un per\u00edode espec\u00edfic.",
+            "fields": {
+                "period": {
+                    "description": "El moment del dia que cal tenir en compte: el mat\u00ed, el vespre o qualsevol dels dos.",
+                    "name": "Per\u00edode"
+                }
+            },
+            "name": "\u00c9s l'hora blava"
+        },
         "is_descending": {
             "description": "Comprova si el sol est\u00e0 descendint.",
             "name": "El sol est\u00e0 baixant"
         },
+        "is_evening_twilight": {
+            "description": "Comprova si \u00e9s el crepuscle vespert\u00ed, opcionalment d'un tipus espec\u00edfic.",
+            "fields": {
+                "type": {
+                    "description": "La fase del crepuscle.",
+                    "name": "Tipus de crepuscle"
+                }
+            },
+            "name": "\u00c9s el crepuscle vespert\u00ed"
+        },
+        "is_golden_hour": {
+            "description": "Comprova si \u00e9s l'hora daurada, opcionalment en un per\u00edode espec\u00edfic.",
+            "fields": {
+                "period": {
+                    "description": "El moment del dia que cal tenir en compte: el mat\u00ed, el vespre o qualsevol dels dos.",
+                    "name": "Per\u00edode"
+                }
+            },
+            "name": "\u00c9s l'hora daurada"
+        },
+        "is_midnight_sun": {
+            "description": "Comprova si hi ha sol de mitjanit.",
+            "name": "Hi ha sol de mitjanit"
+        },
+        "is_morning_twilight": {
+            "description": "Comprova si \u00e9s el crepuscle matut\u00ed, opcionalment d'un tipus espec\u00edfic.",
+            "fields": {
+                "type": {
+                    "description": "La fase del crepuscle.",
+                    "name": "Tipus de crepuscle"
+                }
+            },
+            "name": "\u00c9s el crepuscle matut\u00ed"
+        },
         "is_night": {
             "description": "Comprova si \u00e9s de nit.",
             "name": "\u00c9s de nit"
+        },
+        "is_polar_night": {
+            "description": "Comprova si \u00e9s la nit polar.",
+            "name": "\u00c9s la nit polar"
         },
         "is_set": {
             "description": "Comprova si el sol s'ha post.",
@@ -38,6 +94,11 @@
             "user": {
                 "description": "Vols comen\u00e7ar la configuraci\u00f3?"
             }
+        }
+    },
+    "device": {
+        "sun": {
+            "name": "Sol"
         }
     },
     "entity": {
@@ -85,6 +146,13 @@
         }
     },
     "selector": {
+        "period": {
+            "options": {
+                "any": "Qualsevol",
+                "evening": "Vespre",
+                "morning": "Mat\u00ed"
+            }
+        },
         "twilight_type": {
             "options": {
                 "any": "Qualsevol",
@@ -96,20 +164,189 @@
     },
     "title": "Sol",
     "triggers": {
+        "blue_hour_ended": {
+            "description": "Es dispara quan acaba l'hora blava, al mat\u00ed, al vespre o en tots dos casos.",
+            "fields": {
+                "offset": {
+                    "description": "Temps abans o despr\u00e9s de l'esdeveniment solar en qu\u00e8 s'ha de disparar.",
+                    "name": "Difer\u00e8ncia"
+                },
+                "period": {
+                    "description": "El moment del dia que cal tenir en compte: el mat\u00ed, el vespre o qualsevol dels dos.",
+                    "name": "Per\u00edode"
+                }
+            },
+            "name": "L'hora blava ha acabat"
+        },
+        "blue_hour_started": {
+            "description": "Es dispara quan comen\u00e7a l'hora blava, al mat\u00ed, al vespre o en tots dos casos.",
+            "fields": {
+                "offset": {
+                    "description": "Temps abans o despr\u00e9s de l'esdeveniment solar en qu\u00e8 s'ha de disparar.",
+                    "name": "Difer\u00e8ncia"
+                },
+                "period": {
+                    "description": "El moment del dia que cal tenir en compte: el mat\u00ed, el vespre o qualsevol dels dos.",
+                    "name": "Per\u00edode"
+                }
+            },
+            "name": "L'hora blava ha comen\u00e7at"
+        },
+        "dawn": {
+            "description": "Es dispara a l'alba, quan comen\u00e7a el crepuscle civil, n\u00e0utic o astron\u00f2mic.",
+            "fields": {
+                "offset": {
+                    "description": "Temps abans o despr\u00e9s de l'esdeveniment solar en qu\u00e8 s'ha de disparar.",
+                    "name": "Difer\u00e8ncia"
+                },
+                "type": {
+                    "description": "La fase del crepuscle.",
+                    "name": "Tipus de crepuscle"
+                }
+            },
+            "name": "Alba"
+        },
+        "dusk": {
+            "description": "Es dispara al capvespre, quan acaba el crepuscle civil, n\u00e0utic o astron\u00f2mic.",
+            "fields": {
+                "offset": {
+                    "description": "Temps abans o despr\u00e9s de l'esdeveniment solar en qu\u00e8 s'ha de disparar.",
+                    "name": "Difer\u00e8ncia"
+                },
+                "type": {
+                    "description": "La fase del crepuscle.",
+                    "name": "Tipus de crepuscle"
+                }
+            },
+            "name": "Capvespre"
+        },
+        "elevation_changed": {
+            "description": "Es dispara cada vegada que canvia l'elevaci\u00f3 del sol, opcionalment limitat a un llindar o un interval que defineixis.",
+            "fields": {
+                "threshold": {
+                    "name": "Tipus de llindar"
+                }
+            },
+            "name": "L'elevaci\u00f3 del sol ha canviat"
+        },
+        "elevation_crossed_threshold": {
+            "description": "Es dispara quan l'elevaci\u00f3 del sol creua un llindar que defineixis.",
+            "fields": {
+                "for": {
+                    "name": "Durant almenys"
+                },
+                "threshold": {
+                    "name": "Tipus de llindar"
+                }
+            },
+            "name": "L'elevaci\u00f3 del sol ha creuat un llindar"
+        },
+        "golden_hour_ended": {
+            "description": "Es dispara quan acaba l'hora daurada, al mat\u00ed, al vespre o en tots dos casos.",
+            "fields": {
+                "offset": {
+                    "description": "Temps abans o despr\u00e9s de l'esdeveniment solar en qu\u00e8 s'ha de disparar.",
+                    "name": "Difer\u00e8ncia"
+                },
+                "period": {
+                    "description": "El moment del dia que cal tenir en compte: el mat\u00ed, el vespre o qualsevol dels dos.",
+                    "name": "Per\u00edode"
+                }
+            },
+            "name": "L'hora daurada ha acabat"
+        },
+        "golden_hour_started": {
+            "description": "Es dispara quan comen\u00e7a l'hora daurada, al mat\u00ed, al vespre o en tots dos casos.",
+            "fields": {
+                "offset": {
+                    "description": "Temps abans o despr\u00e9s de l'esdeveniment solar en qu\u00e8 s'ha de disparar.",
+                    "name": "Difer\u00e8ncia"
+                },
+                "period": {
+                    "description": "El moment del dia que cal tenir en compte: el mat\u00ed, el vespre o qualsevol dels dos.",
+                    "name": "Per\u00edode"
+                }
+            },
+            "name": "L'hora daurada ha comen\u00e7at"
+        },
+        "midnight_sun_ended": {
+            "description": "Es dispara quan acaba el per\u00edode de sol de mitjanit i el sol es torna a pondre.",
+            "fields": {
+                "offset": {
+                    "description": "Temps abans o despr\u00e9s de l'esdeveniment solar en qu\u00e8 s'ha de disparar.",
+                    "name": "Difer\u00e8ncia"
+                }
+            },
+            "name": "El sol de mitjanit ha acabat"
+        },
+        "midnight_sun_started": {
+            "description": "Es dispara quan comen\u00e7a el per\u00edode de sol de mitjanit i el sol deixa de pondre's.",
+            "fields": {
+                "offset": {
+                    "description": "Temps abans o despr\u00e9s de l'esdeveniment solar en qu\u00e8 s'ha de disparar.",
+                    "name": "Difer\u00e8ncia"
+                }
+            },
+            "name": "El sol de mitjanit ha comen\u00e7at"
+        },
+        "polar_night_ended": {
+            "description": "Es dispara quan acaba el per\u00edode de nit polar i el sol torna a sortir.",
+            "fields": {
+                "offset": {
+                    "description": "Temps abans o despr\u00e9s de l'esdeveniment solar en qu\u00e8 s'ha de disparar.",
+                    "name": "Difer\u00e8ncia"
+                }
+            },
+            "name": "La nit polar ha acabat"
+        },
+        "polar_night_started": {
+            "description": "Es dispara quan comen\u00e7a el per\u00edode de nit polar i el sol deixa de sortir.",
+            "fields": {
+                "offset": {
+                    "description": "Temps abans o despr\u00e9s de l'esdeveniment solar en qu\u00e8 s'ha de disparar.",
+                    "name": "Difer\u00e8ncia"
+                }
+            },
+            "name": "La nit polar ha comen\u00e7at"
+        },
         "solar_midnight": {
             "description": "Es dispara quan el sol arriba al seu punt m\u00e9s baix.",
+            "fields": {
+                "offset": {
+                    "description": "Temps abans o despr\u00e9s de l'esdeveniment solar en qu\u00e8 s'ha de disparar.",
+                    "name": "Difer\u00e8ncia"
+                }
+            },
             "name": "Mitjanit solar"
         },
         "solar_noon": {
             "description": "Es dispara quan el sol arriba al seu punt m\u00e9s alt.",
+            "fields": {
+                "offset": {
+                    "description": "Temps abans o despr\u00e9s de l'esdeveniment solar en qu\u00e8 s'ha de disparar.",
+                    "name": "Difer\u00e8ncia"
+                }
+            },
             "name": "Migdia/tr\u00e0nsit solar"
         },
         "sunrise": {
             "description": "Es dispara quan surt el sol.",
+            "fields": {
+                "offset": {
+                    "description": "Temps abans o despr\u00e9s de l'esdeveniment solar en qu\u00e8 s'ha de disparar.",
+                    "name": "Difer\u00e8ncia"
+                }
+            },
             "name": "Sortida del sol"
         },
         "sunset": {
             "description": "Es dispara quan es pon el sol.",
+            "fields": {
+                "offset": {
+                    "description": "Temps abans o despr\u00e9s de l'esdeveniment solar en qu\u00e8 s'ha de disparar.",
+                    "name": "Difer\u00e8ncia"
+                }
+            },
             "name": "Posta de sol"
         }
     }

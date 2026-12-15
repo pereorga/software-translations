@@ -9,18 +9,28 @@
         "step": {
             "user": {
                 "data": {
-                    "elevation": "Altitud"
+                    "elevation": "Altitud",
+                    "location": "Ubicaci\u00f3"
                 },
                 "description": "Meteorologisk institutt",
                 "title": "Ubicaci\u00f3"
             }
         }
     },
+    "exceptions": {
+        "no_home_location": {
+            "message": "No s'ha establert cap ubicaci\u00f3 de casa"
+        },
+        "update_failed": {
+            "message": "Ha fallat l'actualitzaci\u00f3 de les dades del lloc web: {error}"
+        }
+    },
     "options": {
         "step": {
             "init": {
                 "data": {
-                    "elevation": "Altitud"
+                    "elevation": "Altitud",
+                    "location": "Ubicaci\u00f3"
                 },
                 "title": "Ubicaci\u00f3"
             }

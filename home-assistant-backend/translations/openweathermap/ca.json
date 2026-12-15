@@ -15,6 +15,13 @@
                     "location": "Ubicaci\u00f3",
                     "mode": "Mode",
                     "name": "Nom"
+                },
+                "data_description": {
+                    "api_key": "Clau API de la integraci\u00f3 OpenWeatherMap",
+                    "language": "Idioma del contingut d'OpenWeatherMap",
+                    "location": "Ubicaci\u00f3 de la qual s'obtindran les dades meteorol\u00f2giques",
+                    "mode": "Mode de l'API d'OpenWeatherMap",
+                    "name": "Nom d'aquesta ubicaci\u00f3 d'OpenWeatherMap"
                 }
             }
         }
@@ -30,6 +37,15 @@
             "feels_like_temperature": {
                 "name": "Temperatura aparent"
             },
+            "precipitation_kind": {
+                "name": "Tipus de precipitaci\u00f3"
+            },
+            "rain": {
+                "name": "Intensitat de la pluja"
+            },
+            "snow": {
+                "name": "Intensitat de la neu"
+            },
             "uv_index": {
                 "name": "\u00cdndex UV"
             },
@@ -39,9 +55,20 @@
             "weather": {
                 "name": "Temps"
             },
+            "weather_code": {
+                "name": "Codi meteorol\u00f2gic"
+            },
             "wind_gust": {
                 "name": "Velocitat de les r\u00e0fegues de vent"
             }
+        }
+    },
+    "exceptions": {
+        "service_minute_forecast_mode": {
+            "message": "La previsi\u00f3 per minuts nom\u00e9s est\u00e0 disponible quan el mode de {name} \u00e9s v3.0"
+        },
+        "update_error": {
+            "message": "S'ha produ\u00eft un error en obtenir les dades d'OpenWeatherMap"
         }
     },
     "issues": {
@@ -50,8 +77,15 @@
                 "error": {
                     "cannot_connect": "No s'ha pogut connectar: {error}",
                     "invalid_api_key": "Clau API inv\u00e0lida"
+                },
+                "step": {
+                    "migrate": {
+                        "description": "L'API v2.5 d'OWM es tancar\u00e0 el juny de 2024.\nHas de migrar totes les integracions d'OpenWeatherMap a la v3.0.\n\nAbans de la migraci\u00f3, has de tenir una subscripci\u00f3 activa (tingues en compte que l'activaci\u00f3 de la subscripci\u00f3 pot trigar fins a 2 h). Un cop activada la subscripci\u00f3, selecciona **Envia** per migrar la integraci\u00f3 a l'API V3.0. Llegeix la documentaci\u00f3 per a m\u00e9s informaci\u00f3.",
+                        "title": "API V2.5 d'OpenWeatherMap obsoleta"
+                    }
                 }
-            }
+            },
+            "title": "API V2.5 d'OpenWeatherMap obsoleta"
         }
     },
     "options": {
@@ -60,8 +94,18 @@
                 "data": {
                     "language": "Idioma",
                     "mode": "Mode"
+                },
+                "data_description": {
+                    "language": "Idioma del contingut d'OpenWeatherMap",
+                    "mode": "Mode de l'API d'OpenWeatherMap"
                 }
             }
+        }
+    },
+    "services": {
+        "get_minute_forecast": {
+            "description": "Obt\u00e9 una previsi\u00f3 meteorol\u00f2gica minut a minut per a una hora.",
+            "name": "Obt\u00e9n la previsi\u00f3 per minuts"
         }
     }
 }

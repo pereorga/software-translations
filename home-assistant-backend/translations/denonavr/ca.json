@@ -1,12 +1,24 @@
 {
     "config": {
         "abort": {
-            "already_configured": "El dispositiu ja est\u00e0 configurat"
+            "already_configured": "El dispositiu ja est\u00e0 configurat",
+            "unique_id_mismatch": "El receptor d'aquesta adre\u00e7a IP no \u00e9s el receptor configurat per a aquesta entrada."
+        },
+        "error": {
+            "cannot_connect": "No s'ha pogut connectar, torna-ho a provar. Pot ajudar desconnectar l'alimentaci\u00f3 el\u00e8ctrica i els cables Ethernet i tornar-los a connectar"
         },
         "flow_title": "{name}",
         "step": {
             "confirm": {
                 "description": "Confirma l'addici\u00f3 del receptor"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Adre\u00e7a IP"
+                },
+                "data_description": {
+                    "host": "Adre\u00e7a IP del receptor."
+                }
             },
             "select": {
                 "data": {
@@ -42,8 +54,10 @@
     },
     "services": {
         "get_command": {
+            "description": "Envia una ordre HTTP GET gen\u00e8rica.",
             "fields": {
                 "command": {
+                    "description": "Punt final ('endpoint') de l'ordre, inclosos els par\u00e0metres associats.",
                     "name": "Comanda"
                 }
             },
@@ -53,9 +67,15 @@
             "description": "Activa o desactiva DynamicEQ.",
             "fields": {
                 "dynamic_eq": {
+                    "description": "Indica si s'ha d'activar o desactivar DynamicEQ.",
                     "name": "Equalitzador din\u00e0mic"
                 }
-            }
+            },
+            "name": "Configura l'equalitzador din\u00e0mic"
+        },
+        "update_audyssey": {
+            "description": "Actualitza la configuraci\u00f3 d'Audyssey.",
+            "name": "Actualitza Audyssey"
         }
     }
 }

@@ -16,6 +16,9 @@
                 "data": {
                     "pin": "Codi PIN"
                 },
+                "data_description": {
+                    "pin": "El PIN que es mostra al televisor."
+                },
                 "description": "Introdueix el PIN que es mostra a {device}."
             },
             "reauth_confirm": {
@@ -25,6 +28,9 @@
                 "data": {
                     "pin": "Codi PIN"
                 },
+                "data_description": {
+                    "pin": "El PIN que es mostra al televisor."
+                },
                 "description": "Introdueix el PIN que es mostra a {device}."
             },
             "reconfigure": {
@@ -33,7 +39,8 @@
                 },
                 "data_description": {
                     "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP del televisor."
-                }
+                },
+                "description": "Actualitza el nom d'amfitri\u00f3 o l'adre\u00e7a IP del televisor Samsung."
             },
             "user": {
                 "data": {
@@ -41,7 +48,8 @@
                     "name": "Nom"
                 },
                 "data_description": {
-                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP del televisor."
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP del televisor.",
+                    "name": "El nom del televisor. S'utilitzar\u00e0 per identificar el dispositiu a Home Assistant."
                 }
             }
         }
@@ -49,6 +57,38 @@
     "device_automation": {
         "trigger_type": {
             "samsungtv.turn_on": "Es demani que el dispositiu s'engegui"
+        }
+    },
+    "exceptions": {
+        "encrypted_mode_auth_failed": {
+            "message": "En mode xifrat calen el token i l'ID de sessi\u00f3."
+        },
+        "error_sending_command": {
+            "message": "No s'ha pogut enviar l'ordre a {host}: {error}"
+        },
+        "error_set_volume": {
+            "message": "No s'ha pogut establir el nivell de volum a {host}: {error}"
+        },
+        "invalid_device": {
+            "message": "El dispositiu amb l'ID {device_id} no \u00e9s v\u00e0lid o no s'ha trobat."
+        },
+        "media_id_invalid": {
+            "message": "L'ID del contingut multim\u00e8dia ha de ser un nombre enter positiu."
+        },
+        "send_command_failed": {
+            "message": "No s'ha pogut enviar l'ordre a {host}."
+        },
+        "service_unsupported": {
+            "message": "No es pot engegar {entity} perqu\u00e8 no t\u00e9 cap automatitzaci\u00f3 configurada."
+        },
+        "source_unsupported": {
+            "message": "L'entitat {entity} no admet la font {source}."
+        },
+        "unhandled_trigger_type": {
+            "message": "Tipus de disparador no gestionat: {trigger_type}."
+        },
+        "upnp_not_available": {
+            "message": "No s'ha pogut establir el nivell de volum a {host} perqu\u00e8 els serveis UPnP no estan disponibles."
         }
     }
 }

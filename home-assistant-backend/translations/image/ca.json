@@ -4,13 +4,26 @@
             "name": "Imatge"
         }
     },
+    "exceptions": {
+        "entity_not_found": {
+            "message": "No s'ha trobat l'entitat d'imatge {entity_id}."
+        },
+        "image_unavailable": {
+            "message": "No s'ha pogut obtenir la imatge de {entity_id}."
+        },
+        "path_not_allowed": {
+            "message": "No es pot escriure a {filename} perqu\u00e8 l'acc\u00e9s a aquesta ruta no est\u00e0 perm\u00e8s. Pot ser que calgui ajustar `allowlist_external_dirs` a `configuration.yaml`."
+        }
+    },
     "services": {
         "snapshot": {
+            "description": "Fa una instant\u00e0nia d'una imatge.",
             "fields": {
                 "filename": {
                     "name": "Nom del fitxer"
                 }
-            }
+            },
+            "name": "Fes una instant\u00e0nia de la imatge"
         }
     },
     "title": "Imatge"

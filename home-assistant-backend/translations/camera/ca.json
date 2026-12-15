@@ -34,6 +34,37 @@
             }
         }
     },
+    "exceptions": {
+        "camera_not_found": {
+            "message": "No s'ha trobat la c\u00e0mera {entity_id}."
+        },
+        "camera_off": {
+            "message": "La c\u00e0mera {entity_id} est\u00e0 desactivada."
+        },
+        "image_unavailable": {
+            "message": "No s'ha pogut obtenir la imatge."
+        },
+        "path_not_allowed": {
+            "message": "No es pot escriure a {filename} perqu\u00e8 l'acc\u00e9s a aquesta ruta no est\u00e0 perm\u00e8s. Pot ser que calgui ajustar `allowlist_external_dirs` a `configuration.yaml`."
+        },
+        "record_not_supported": {
+            "message": "La c\u00e0mera {entity_id} no admet la gravaci\u00f3."
+        },
+        "snapshot_timeout": {
+            "message": "No s'ha pogut obtenir la instant\u00e0nia: s'ha esgotat el temps d'espera despr\u00e9s de {timeout} segons."
+        },
+        "stream_not_supported": {
+            "message": "La c\u00e0mera {entity_id} no admet la transmissi\u00f3 de v\u00eddeo."
+        }
+    },
+    "preview_features": {
+        "two_way_audio": {
+            "description": "Parla amb les persones que hi ha a prop de les teves c\u00e0meres i timbres mentre mires el flux en directe.\n\nFunciona amb les c\u00e0meres que admeten \u00e0udio bidireccional i la integraci\u00f3 de les quals ha afegit aquesta funcionalitat. Quan es compleixen les dues condicions, apareix un bot\u00f3 per parlar al flux en directe; si no el veus a la teva c\u00e0mera, vol dir que la c\u00e0mera o la seva integraci\u00f3 encara no admeten l'\u00e0udio bidireccional.\nAra com ara, l'\u00e0udio bidireccional nom\u00e9s est\u00e0 disponible quan s'obre Home Assistant per HTTPS, perqu\u00e8 els navegadors requereixen una connexi\u00f3 segura per accedir al micr\u00f2fon. Estem treballant per oferir-lo tamb\u00e9 a les aplicacions de Home Assistant per HTTP.",
+            "disable_confirmation": "L'\u00e0udio bidireccional es desactivar\u00e0 per a totes les c\u00e0meres.",
+            "enable_confirmation": "Aquesta funcionalitat encara est\u00e0 en desenvolupament i pot canviar. L'\u00e0udio bidireccional nom\u00e9s funciona quan s'obre Home Assistant per HTTPS.",
+            "name": "\u00c0udio bidireccional"
+        }
+    },
     "services": {
         "play_stream": {
             "fields": {

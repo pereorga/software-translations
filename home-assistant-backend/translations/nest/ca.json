@@ -2,14 +2,18 @@
     "config": {
         "abort": {
             "already_configured": "El compte ja est\u00e0 configurat",
+            "cannot_connect": "Ha fallat la connexi\u00f3",
             "invalid_access_token": "Token d'acc\u00e9s inv\u00e0lid",
-            "missing_configuration": "El component no est\u00e0 configurat. Mira'n la documentaci\u00f3."
+            "missing_configuration": "El component no est\u00e0 configurat. Mira'n la documentaci\u00f3.",
+            "pubsub_api_error": "Error desconegut en comunicar-se amb Cloud Pub/Sub, consulta els registres"
         },
         "create_entry": {
             "default": "Autenticaci\u00f3 exitosa"
         },
         "error": {
             "bad_project_id": "Introdueix un ID de projecte Cloud v\u00e0lid (consulta Cloud Console)",
+            "no_pubsub_topics": "No s'ha trobat cap t\u00f2pic de Pub/Sub elegible; assegura't que Device Access Console tingui un t\u00f2pic de Pub/Sub.",
+            "pubsub_api_error": "Error desconegut en comunicar-se amb Cloud Pub/Sub, consulta els registres",
             "subscriber_error": "Error de subscriptor desconegut, consulta els registres",
             "wrong_project_id": "Introdueix un ID de projecte Cloud v\u00e0lid (era el mateix que l'ID de projecte Device Access)"
         },
@@ -17,6 +21,9 @@
             "cloud_project": {
                 "data": {
                     "cloud_project_id": "ID de projecte Google Cloud"
+                },
+                "data_description": {
+                    "cloud_project_id": "L'ID del projecte de Google Cloud, que pots obtenir a Cloud Console"
                 },
                 "description": "Introdueix l'identificador de projecte Cloud a continuaci\u00f3, per exemple, *exemple-projecte-12345*. Consulta [Google Cloud Console]({cloud_console_url}) o la [documentaci\u00f3]({more_info_url}) per a m\u00e9s informaci\u00f3.",
                 "title": "Nest: introdueix l'identificador del projecte Cloud"
@@ -28,7 +35,13 @@
                 "data": {
                     "project_id": "ID de projecte Device Access"
                 },
+                "data_description": {
+                    "project_id": "L'ID del projecte de Device Access, que pots obtenir a Device Access Console"
+                },
                 "title": "Nest: crea un projecte Device Access"
+            },
+            "oauth_discovery": {
+                "description": "Home Assistant ha trobat un dispositiu Google Nest a la teva xarxa. Tingues en compte que la configuraci\u00f3 de Google Nest \u00e9s m\u00e9s complicada que la de la majoria d'integracions i requereix configurar un projecte de Nest Device Access, que **requereix pagar a Google una taxa de 5 $ (EUA)**. Prem **Envia** per continuar configurant Google Nest."
             },
             "pick_implementation": {
                 "data": {
@@ -38,6 +51,30 @@
                     "implementation": "Les credencials que vols fer servir per autenticar."
                 },
                 "title": "Selecciona el m\u00e8tode d'autenticaci\u00f3"
+            },
+            "pubsub_subscription": {
+                "data": {
+                    "subscription_name": "Nom de la subscripci\u00f3 de Pub/Sub"
+                },
+                "data_description": {
+                    "subscription_name": "El nom de la subscripci\u00f3 de Pub/Sub per rebre les actualitzacions dels dispositius Nest"
+                },
+                "description": "Home Assistant rep les actualitzacions en temps real dels dispositius Nest mitjan\u00e7ant una subscripci\u00f3 de Cloud Pub/Sub al t\u00f2pic `{topic}`.\n\nSelecciona a continuaci\u00f3 una subscripci\u00f3 existent, si n'hi ha alguna, o el pas seg\u00fcent en crear\u00e0 una de nova per tu. Consulta la documentaci\u00f3 de la integraci\u00f3 per a [m\u00e9s informaci\u00f3]({more_info_url}).",
+                "title": "Configura la subscripci\u00f3 de Cloud Pub/Sub"
+            },
+            "pubsub_topic": {
+                "data": {
+                    "topic_name": "Nom del t\u00f2pic de Pub/Sub"
+                },
+                "data_description": {
+                    "topic_name": "El nom del t\u00f2pic de Pub/Sub configurat a Device Access Console"
+                },
+                "description": "Els dispositius Nest publiquen les actualitzacions en un t\u00f2pic de Cloud Pub/Sub. Pots seleccionar un t\u00f2pic existent, si n'hi ha algun, o triar crear-ne un de nou, i el pas seg\u00fcent el crear\u00e0 per tu amb els permisos necessaris. Consulta la documentaci\u00f3 de la integraci\u00f3 per a [m\u00e9s informaci\u00f3]({more_info_url}).",
+                "title": "Configura el t\u00f2pic de Cloud Pub/Sub"
+            },
+            "pubsub_topic_confirm": {
+                "description": "Cal configurar Nest Device Access Console perqu\u00e8 publiqui els esdeveniments dels dispositius al teu t\u00f2pic de Pub/Sub.\n\n1. Visita [Device Access Console]({device_access_console_url}).\n2. Obre el projecte.\n3. Si els *Events* ja estan activats amb un t\u00f2pic diferent, desactiva'ls primer.\n4. Activa els *Events* i estableix `{topic_name}` com a nom del t\u00f2pic de Pub/Sub.\n5. Fes clic a *Add & Validate* per verificar que el t\u00f2pic est\u00e0 configurat correctament.\n\nConsulta la documentaci\u00f3 de la integraci\u00f3 per a [m\u00e9s informaci\u00f3]({more_info_url}).",
+                "title": "Activa els esdeveniments"
             },
             "reauth_confirm": {
                 "description": "La integraci\u00f3 de Nest ha de tornar a autenticar-se amb el teu compte",
@@ -69,6 +106,64 @@
                     }
                 }
             }
+        },
+        "sensor": {
+            "fan_timer_timeout": {
+                "name": "Fi del temporitzador del ventilador"
+            }
+        }
+    },
+    "exceptions": {
+        "device_api_error": {
+            "message": "Error en comunicar-se amb l'API de Device Access; consulta els registres per a m\u00e9s detalls."
+        },
+        "legacy_entry": {
+            "message": "Aquesta entrada de configuraci\u00f3 utilitza l'API heretada de Nest i s'eliminar\u00e0"
+        },
+        "reauth_required": {
+            "message": "Cal tornar a autenticar-se; segueix les instruccions de la interf\u00edcie d'usuari per tornar a autenticar el teu compte."
+        },
+        "subscriber_configuration_error": {
+            "message": "Error de configuraci\u00f3 al subscriptor de Nest"
+        },
+        "subscriber_error": {
+            "message": "El subscriptor no s'ha pogut connectar a Google; consulta els registres per a m\u00e9s detalls."
+        },
+        "subscriber_timeout": {
+            "message": "S'ha esgotat el temps d'espera del subscriptor en intentar connectar-se a Google. Comprova la connexi\u00f3 de xarxa i, si escau, la configuraci\u00f3 d'IPv6."
+        }
+    },
+    "issues": {
+        "legacy_pubsub_topic": {
+            "description": "La teva integraci\u00f3 de Nest (**\u00ab{entry_title}\u00bb**) s'ha de reconfigurar abans del **30 de novembre de 2026** per continuar rebent actualitzacions en temps real, esdeveniments de les c\u00e0meres i pulsacions del timbre. Actualment utilitza un t\u00f2pic de Cloud Pub/Sub heretat allotjat per Google, que Google retirar\u00e0 en favor d'un t\u00f2pic de Pub/Sub al teu propi projecte de Google Cloud.\n\nPer actualitzar-la, v\u00e9s a **Configuraci\u00f3 > Dispositius i serveis > Nest**, obre el men\u00fa que hi ha al costat de **\u00ab{entry_title}\u00bb** i selecciona **Reconfigura**. Home Assistant crear\u00e0 el nou t\u00f2pic de Pub/Sub al teu projecte de Google Cloud i et guiar\u00e0 per actualitzar Nest Device Access Console.",
+            "title": "Cal migrar el t\u00f2pic de Pub/Sub de Nest"
+        },
+        "pubsub_subscription_not_found": {
+            "description": "L'entrada **{entry_title}** de la integraci\u00f3 de Nest no s'ha pogut connectar a la seva subscripci\u00f3 de Pub/Sub. \u00c9s possible que la subscripci\u00f3 o el seu t\u00f2pic s'hagin eliminat o estiguin mal configurats.\n\nPer solucionar-ho, v\u00e9s a **Configuraci\u00f3 > Dispositius i serveis > Nest**, obre el men\u00fa de l'entrada i selecciona **Reconfigura** per seleccionar o crear un t\u00f2pic i una subscripci\u00f3 de Pub/Sub.",
+            "title": "No s'ha trobat la subscripci\u00f3 de Pub/Sub de Nest"
+        }
+    },
+    "selector": {
+        "subscription_name": {
+            "options": {
+                "create_new_subscription": "Crea una subscripci\u00f3 nova"
+            }
+        },
+        "topic_name": {
+            "options": {
+                "create_new_topic": "Crea un t\u00f2pic nou"
+            }
+        }
+    },
+    "services": {
+        "set_fan_timer": {
+            "description": "Fa funcionar el ventilador durant un temps determinat.",
+            "fields": {
+                "duration": {
+                    "description": "Durant quant de temps ha de funcionar el ventilador."
+                }
+            },
+            "name": "Configura el temporitzador del ventilador"
         }
     }
 }

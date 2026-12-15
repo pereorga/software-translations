@@ -7,11 +7,22 @@
             "config": {
                 "data": {
                     "discovery_prefix": "Prefix del topic de descoberta (discovery)"
+                },
+                "data_description": {
+                    "discovery_prefix": "Canvia-ho nom\u00e9s si utilitzes un binari personalitzat de Tasmota que no fa servir el prefix del topic de descoberta per defecte `tasmota/discovery`"
                 }
             },
             "confirm": {
                 "description": "Vols configurar Tasmota?"
             }
+        }
+    },
+    "exceptions": {
+        "camera_image_error": {
+            "message": "S'ha produ\u00eft un error en obtenir una imatge nova de la c\u00e0mera de {entity_id}"
+        },
+        "camera_image_timeout": {
+            "message": "Temps d'espera esgotat en obtenir la imatge de la c\u00e0mera de {entity_id}"
         }
     },
     "issues": {

@@ -19,6 +19,9 @@
                 "data": {
                     "host": "Amfitri\u00f3",
                     "port": "Port"
+                },
+                "data_description": {
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP de l'amfitri\u00f3 deCONZ."
                 }
             },
             "user": {
@@ -86,6 +89,23 @@
             "remote_turned_clockwise": "Dispositiu girat en sentit horari"
         }
     },
+    "exceptions": {
+        "configure_failed": {
+            "message": "No s'ha pogut configurar el dispositiu"
+        },
+        "device_refresh_failed": {
+            "message": "No s'han pogut actualitzar els dispositius"
+        },
+        "entity_not_found": {
+            "message": "No s'ha pogut trobar l'entitat {entity_id}"
+        },
+        "gateway_not_found": {
+            "message": "No s'ha pogut trobar la passarel\u00b7la {bridge_id}"
+        },
+        "no_master_gateway": {
+            "message": "No hi ha cap passarel\u00b7la principal disponible"
+        }
+    },
     "options": {
         "step": {
             "deconz_devices": {
@@ -101,32 +121,46 @@
     },
     "services": {
         "configure": {
+            "description": "Configura atributs d'un punt final ('endpoint') d'un dispositiu a deCONZ o del mateix servei deCONZ.",
             "fields": {
                 "bridgeid": {
+                    "description": "Cadena \u00fanica per a cada maquinari deCONZ. Es pot trobar com a part del nom de la integraci\u00f3. \u00c9s \u00fatil si tens diverses integracions deCONZ.",
                     "name": "Identificador de l'enlla\u00e7"
                 },
+                "data": {
+                    "description": "Objecte JSON amb les dades que vols modificar.",
+                    "name": "Dades de configuraci\u00f3"
+                },
                 "entity": {
+                    "description": "Representa un punt final espec\u00edfic d'un dispositiu a deCONZ.",
                     "name": "Entitat"
                 },
                 "field": {
+                    "description": "Cadena que representa una ruta completa a un punt final de deCONZ (quan no s'especifica l'entitat) o una subruta de la ruta del dispositiu de l'entitat (quan s'especifica l'entitat).",
                     "name": "Ruta"
                 }
             },
             "name": "Configura"
         },
         "device_refresh": {
+            "description": "Actualitza els dispositius disponibles des de deCONZ.",
             "fields": {
                 "bridgeid": {
+                    "description": "Cadena \u00fanica per a cada maquinari deCONZ. Es pot trobar com a part del nom de la integraci\u00f3. \u00c9s \u00fatil si tens diverses integracions deCONZ.",
                     "name": "Identificador de l'enlla\u00e7"
                 }
-            }
+            },
+            "name": "Actualitzaci\u00f3 de dispositius"
         },
         "remove_orphaned_entries": {
+            "description": "Neteja les entrades del registre de dispositius i entitats que deCONZ ha deixat \u00f2rfenes.",
             "fields": {
                 "bridgeid": {
+                    "description": "Cadena \u00fanica per a cada maquinari deCONZ. Es pot trobar com a part del nom de la integraci\u00f3. \u00c9s \u00fatil si tens diverses integracions deCONZ.",
                     "name": "Identificador de l'enlla\u00e7"
                 }
-            }
+            },
+            "name": "Elimina les entrades \u00f2rfenes"
         }
     }
 }

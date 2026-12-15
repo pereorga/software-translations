@@ -12,11 +12,17 @@
                 "data": {
                     "2fa": "Codi de dos factors"
                 },
+                "data_description": {
+                    "2fa": "Codi de verificaci\u00f3 del compte rebut pel m\u00e8tode seleccionat a la configuraci\u00f3 del teu compte de Ring."
+                },
                 "title": "Autenticaci\u00f3 de dos factors"
             },
             "reauth_confirm": {
                 "data": {
                     "password": "Contrasenya"
+                },
+                "data_description": {
+                    "password": "La contrasenya del teu compte de Ring."
                 },
                 "description": "La integraci\u00f3 Ring ha de tornar a autenticar-se amb el teu compte {username}",
                 "title": "L'autenticaci\u00f3 de {name} ha caducat"
@@ -24,12 +30,21 @@
             "reconfigure": {
                 "data": {
                     "password": "Contrasenya"
-                }
+                },
+                "data_description": {
+                    "password": "La contrasenya del teu compte de Ring."
+                },
+                "description": "Es crear\u00e0 un nou dispositiu autoritzat per a {username} a ring.com",
+                "title": "Reconfigura la integraci\u00f3 de Ring"
             },
             "user": {
                 "data": {
                     "password": "Contrasenya",
                     "username": "Nom d'usuari"
+                },
+                "data_description": {
+                    "password": "La contrasenya del teu compte de Ring.",
+                    "username": "El nom d'usuari del teu compte de Ring."
                 }
             }
         }
@@ -38,6 +53,19 @@
         "button": {
             "open_door": {
                 "name": "Obre la porta"
+            }
+        },
+        "camera": {
+            "last_recording": {
+                "name": "\u00daltima gravaci\u00f3"
+            },
+            "live_view": {
+                "name": "Visualitzaci\u00f3 en directe"
+            }
+        },
+        "event": {
+            "intercom_unlock": {
+                "name": "Desbloqueig de l'int\u00e8rfon"
             }
         },
         "light": {
@@ -63,6 +91,9 @@
             "last_activity": {
                 "name": "\u00daltima activitat"
             },
+            "last_recording": {
+                "name": "\u00daltima gravaci\u00f3"
+            },
             "wifi_signal_category": {
                 "name": "Categoria del senyal Wi-Fi"
             }
@@ -73,14 +104,32 @@
             }
         },
         "switch": {
+            "in_home_chime": {
+                "name": "Timbre interior"
+            },
             "motion_detection": {
                 "name": "Detecci\u00f3 de moviment"
             }
         }
     },
     "exceptions": {
+        "api_authentication": {
+            "message": "Error d'autenticaci\u00f3 en comunicar-se amb l'API de Ring"
+        },
+        "api_error": {
+            "message": "Error en comunicar-se amb l'API de Ring"
+        },
+        "api_timeout": {
+            "message": "S'ha esgotat el temps d'espera en comunicar-se amb l'API de Ring"
+        },
+        "chime_type_unknown": {
+            "message": "El tipus de timbre interior ha canviat i ja no \u00e9s compatible. Torna a carregar la integraci\u00f3 de Ring."
+        },
         "no_subscription": {
             "message": "Cal tenir la subscripci\u00f3 Ring Protect per a prendre imatges"
+        },
+        "sdp_m_line_index_required": {
+            "message": "Error en negociar el flux de {device}"
         }
     }
 }

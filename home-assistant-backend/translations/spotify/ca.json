@@ -2,7 +2,10 @@
     "config": {
         "abort": {
             "already_configured": "El compte ja est\u00e0 configurat",
-            "missing_configuration": "La integraci\u00f3 Spotify no est\u00e0 configurada. Mira'n la documentaci\u00f3."
+            "connection_error": "No s'ha pogut obtenir la informaci\u00f3 del compte. L'usuari est\u00e0 registrat al Spotify Developer Dashboard?",
+            "missing_configuration": "La integraci\u00f3 Spotify no est\u00e0 configurada. Mira'n la documentaci\u00f3.",
+            "unique_id_mismatch": "El compte de Spotify amb qu\u00e8 t'has autenticat no coincideix amb el compte d'aquesta entrada.",
+            "user_not_premium": "L'API de Spotify ha canviat i les aplicacions de desenvolupador creades amb un compte gratu\u00eft ja no hi poden accedir. Per continuar utilitzant la integraci\u00f3 Spotify, has d'utilitzar una aplicaci\u00f3 de Spotify Developer creada amb un compte Spotify Premium o passar a Spotify Premium."
         },
         "create_entry": {
             "default": "Autenticaci\u00f3 exitosa amb Spotify."
@@ -24,6 +27,35 @@
                 "description": "La integraci\u00f3 de Spotify ha de tornar a autenticar-se amb el compte de Spotify: {account}",
                 "title": "L'autenticaci\u00f3 de {name} ha caducat"
             }
+        }
+    },
+    "exceptions": {
+        "invalid_account": {
+            "message": "S'ha especificat un compte de Spotify no v\u00e0lid"
+        },
+        "invalid_url": {
+            "message": "S'ha especificat un URL de Spotify no v\u00e0lid"
+        },
+        "media_not_found": {
+            "message": "No s'ha trobat el contingut multim\u00e8dia de Spotify: {media_content_type} / {media_content_id}"
+        },
+        "missing_scopes": {
+            "message": "Al token d'acc\u00e9s de Spotify li falten permisos necessaris. Torna a autenticar-te"
+        },
+        "token_refresh_failed": {
+            "message": "S'ha produ\u00eft un error en actualitzar el token d'acc\u00e9s de Spotify: {error}"
+        },
+        "update_failed": {
+            "message": "S'ha produ\u00eft un error en comunicar-se amb Spotify: {error}"
+        },
+        "user_not_premium": {
+            "message": "La integraci\u00f3 Spotify requereix un compte Spotify Premium"
+        }
+    },
+    "issues": {
+        "user_not_premium": {
+            "description": "L'API de Spotify ha canviat i les aplicacions de desenvolupador creades amb un compte gratu\u00eft ja no hi poden accedir. Per continuar utilitzant la integraci\u00f3 Spotify, has d'utilitzar una aplicaci\u00f3 de Spotify Developer creada amb un compte Spotify Premium o passar a Spotify Premium.",
+            "title": "La integraci\u00f3 Spotify requereix un compte Spotify Premium"
         }
     },
     "system_health": {

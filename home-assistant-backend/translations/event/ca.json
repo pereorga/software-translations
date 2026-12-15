@@ -12,7 +12,27 @@
             }
         },
         "button": {
-            "name": "Bot\u00f3"
+            "name": "Bot\u00f3",
+            "state_attributes": {
+                "event_type": {
+                    "state": {
+                        "long_press_end": "Fi de pulsaci\u00f3 llarga",
+                        "long_press_start": "Inici de pulsaci\u00f3 llarga",
+                        "multi_press": "Premut diverses vegades",
+                        "multi_press_end": "Fi de pulsaci\u00f3 m\u00faltiple",
+                        "multi_press_ongoing": "Pulsaci\u00f3 m\u00faltiple en curs",
+                        "press_end": "Fi de pulsaci\u00f3",
+                        "press_start": "Inici de pulsaci\u00f3",
+                        "single_press": "Premut una vegada"
+                    }
+                },
+                "multi_press_count": {
+                    "name": "Nombre de pulsacions m\u00faltiples"
+                },
+                "press_count": {
+                    "name": "Nombre de pulsacions"
+                }
+            }
         },
         "doorbell": {
             "name": "Timbre"
@@ -21,5 +41,16 @@
             "name": "Moviment"
         }
     },
-    "title": "Esdeveniment"
+    "title": "Esdeveniment",
+    "triggers": {
+        "received": {
+            "description": "Es dispara quan una o m\u00e9s entitats d'esdeveniment reben un esdeveniment coincident.",
+            "fields": {
+                "event_type": {
+                    "description": "Els tipus d'esdeveniment amb els quals disparar."
+                }
+            },
+            "name": "Esdeveniment rebut"
+        }
+    }
 }

@@ -32,11 +32,32 @@
                 "data": {
                     "host": "Amfitri\u00f3",
                     "timeout": "Temps m\u00e0xim d'espera"
+                },
+                "data_description": {
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP del dispositiu Broadlink."
                 }
             }
         }
     },
     "entity": {
+        "binary_sensor": {
+            "heating": {
+                "name": "Escalfant"
+            }
+        },
+        "infrared": {
+            "infrared_emitter": {
+                "name": "Emissor IR"
+            }
+        },
+        "number": {
+            "max_temp": {
+                "name": "Consigna m\u00e0xima"
+            },
+            "min_temp": {
+                "name": "Consigna m\u00ednima"
+            }
+        },
         "radio_frequency": {
             "rf_transmitter": {
                 "name": "Transmissor RF"
@@ -69,6 +90,59 @@
             "total_consumption": {
                 "name": "Consum total"
             }
+        }
+    },
+    "exceptions": {
+        "command_not_found": {
+            "message": "No s'ha trobat l'ordre: {command}"
+        },
+        "commands_not_found": {
+            "message": "No s'han trobat les ordres: {commands}"
+        },
+        "connect_failed": {
+            "message": "No s'ha pogut connectar amb el dispositiu de {host}: {error}"
+        },
+        "device_not_found": {
+            "message": "No s'ha trobat el dispositiu: {device}"
+        },
+        "frequency_not_supported": {
+            "message": "Els dispositius Broadlink no poden transmetre a {frequency} MHz"
+        },
+        "invalid_command": {
+            "message": "Ordre inv\u00e0lida: {error}"
+        },
+        "invalid_rf_timings": {
+            "message": "Els dispositius Broadlink no poden transmetre aquestes temporitzacions RF"
+        },
+        "learn_command_failed": {
+            "message": "No s'ha pogut aprendre l'ordre {command}: {error}"
+        },
+        "learn_commands_failed": {
+            "message": "No s'han pogut aprendre les ordres {commands}: {error}"
+        },
+        "rf_not_supported": {
+            "message": "{entity_id} no admet ordres RF"
+        },
+        "send_command_failed": {
+            "message": "No s'ha pogut enviar l'ordre: {error}"
+        },
+        "setpoint_limits_inverted": {
+            "message": "La consigna m\u00ednima ({min_temp} \u00b0C) no pot ser superior a la consigna m\u00e0xima ({max_temp} \u00b0C)"
+        },
+        "setup_failed": {
+            "message": "No s'ha pogut configurar el dispositiu de {host}"
+        },
+        "timing_too_long": {
+            "message": "Els dispositius Broadlink no poden transmetre una temporitzaci\u00f3 RF de {duration} s; el m\u00e0xim \u00e9s d'uns 2 s"
+        },
+        "transmit_failed": {
+            "message": "No s'ha pogut transmetre l'ordre RF: {error}"
+        },
+        "unload_failed": {
+            "message": "No s'ha pogut descarregar el dispositiu"
+        },
+        "update_failed": {
+            "message": "No s'ha pogut actualitzar el dispositiu"
         }
     }
 }

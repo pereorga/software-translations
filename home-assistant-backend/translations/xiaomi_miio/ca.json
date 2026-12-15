@@ -3,10 +3,12 @@
         "abort": {
             "already_configured": "[%key::common::config_flow::abort::already_configured_device%]",
             "incomplete_info": "Informaci\u00f3 incompleta per configurar el dispositiu, no s'ha proporcionat cap amfitri\u00f3 o token.",
+            "unique_id_mismatch": "El dispositiu d'aquesta adre\u00e7a no \u00e9s el dispositiu que es va configurar originalment.",
             "unknown": "Error inesperat"
         },
         "error": {
             "cannot_connect": "Ha fallat la connexi\u00f3",
+            "unknown": "Error inesperat",
             "unknown_device": "No es reconeix el model del dispositiu, no es pot configurar el dispositiu mitjan\u00e7ant el flux de configuraci\u00f3.",
             "wrong_token": "Error de verificaci\u00f3, token erroni"
         },
@@ -33,6 +35,13 @@
             "reauth_confirm": {
                 "title": "L'autenticaci\u00f3 de {name} ha caducat"
             },
+            "reconfigure": {
+                "data": {
+                    "host": "Adre\u00e7a IP",
+                    "token": "Token d'API"
+                },
+                "description": "Necessitar\u00e0s el token d'API de 32 car\u00e0cters; consulta {retrieving_token_url} per veure'n les instruccions. Tingues en compte que aquest token d'API \u00e9s diferent de la clau que utilitza la integraci\u00f3 Xiaomi Aqara."
+            },
             "select": {
                 "data": {
                     "select_device": "Dispositiu"
@@ -41,6 +50,34 @@
         }
     },
     "entity": {
+        "binary_sensor": {
+            "powersupply_attached": {
+                "name": "Font d'alimentaci\u00f3"
+            },
+            "ptc_status": {
+                "name": "Estat de l'escalfador auxiliar"
+            },
+            "water_tank_detached": {
+                "name": "Dip\u00f2sit d'aigua"
+            }
+        },
+        "button": {
+            "reset_dust_filter": {
+                "name": "Restableix el filtre de pols"
+            },
+            "reset_upper_filter": {
+                "name": "Restableix el filtre superior"
+            },
+            "reset_vacuum_main_brush": {
+                "name": "Restableix el raspall principal"
+            },
+            "reset_vacuum_sensor_dirty": {
+                "name": "Restableix la neteja dels sensors"
+            },
+            "reset_vacuum_side_brush": {
+                "name": "Restableix el raspall lateral"
+            }
+        },
         "fan": {
             "generic_fan": {
                 "state_attributes": {
@@ -53,6 +90,32 @@
                 }
             }
         },
+        "number": {
+            "angle": {
+                "name": "Angle d'oscil\u00b7laci\u00f3"
+            },
+            "delay_off_countdown": {
+                "name": "Compte enrere d'apagada retardada"
+            },
+            "fan_level": {
+                "name": "Nivell del ventilador"
+            },
+            "favorite_level": {
+                "name": "Nivell preferit"
+            },
+            "favorite_rpm": {
+                "name": "Velocitat preferida del motor"
+            },
+            "led_brightness": {
+                "name": "Brillantor del LED"
+            },
+            "led_brightness_level": {
+                "name": "Brillantor del LED"
+            },
+            "motor_speed": {
+                "name": "Velocitat del motor"
+            }
+        },
         "select": {
             "airpurifier_mode": {
                 "name": "Mode",
@@ -63,6 +126,7 @@
                 }
             },
             "display_orientation": {
+                "name": "Orientaci\u00f3 de la pantalla",
                 "state": {
                     "forward": "Endavant",
                     "left": "Esquerra",
@@ -78,6 +142,7 @@
                 }
             },
             "ptc_level": {
+                "name": "Nivell de l'escalfador auxiliar",
                 "state": {
                     "high": "Alt/a",
                     "low": "Baix/a",
@@ -86,23 +151,166 @@
             }
         },
         "sensor": {
+            "actual_speed": {
+                "name": "Velocitat real"
+            },
+            "area": {
+                "name": "\u00c0rea de l'\u00faltima neteja"
+            },
+            "clean_area": {
+                "name": "\u00c0rea de la neteja actual"
+            },
+            "clean_time": {
+                "name": "Durada de la neteja actual"
+            },
+            "control_speed": {
+                "name": "Velocitat de control"
+            },
+            "count": {
+                "name": "Nombre total de neteges"
+            },
+            "dnd_end": {
+                "name": "Final de no molestar"
+            },
+            "dnd_start": {
+                "name": "Inici de no molestar"
+            },
+            "duration": {
+                "name": "Durada de l'\u00faltima neteja"
+            },
+            "dust_collection_count": {
+                "name": "Nombre total de recollides de pols"
+            },
+            "dust_filter_life_remaining": {
+                "name": "Vida restant del filtre de pols"
+            },
+            "dust_filter_life_remaining_days": {
+                "name": "Dies de vida restants del filtre de pols"
+            },
+            "favorite_speed": {
+                "name": "Velocitat preferida"
+            },
+            "filter_hours_used": {
+                "name": "\u00das del filtre"
+            },
+            "filter_left": {
+                "name": "Vida restant del filtre"
+            },
+            "filter_left_time": {
+                "name": "Vida \u00fatil restant del filtre"
+            },
+            "filter_life_remaining": {
+                "name": "Vida restant del filtre"
+            },
             "illuminance": {
                 "name": "Il\u00b7luminaci\u00f3"
+            },
+            "last_clean_start": {
+                "name": "Inici de l'\u00faltima neteja"
+            },
+            "main_brush_left": {
+                "name": "Vida restant del raspall principal"
+            },
+            "motor2_speed": {
+                "name": "Velocitat del segon motor"
+            },
+            "motor_speed": {
+                "name": "Velocitat del motor"
+            },
+            "purify_volume": {
+                "name": "Volum purificat"
+            },
+            "sensor_dirty_left": {
+                "name": "Temps restant per netejar els sensors"
+            },
+            "side_brush_left": {
+                "name": "Vida restant del raspall lateral"
+            },
+            "total_area": {
+                "name": "\u00c0rea total netejada"
+            },
+            "upper_filter_life_remaining": {
+                "name": "Vida restant del filtre superior"
+            },
+            "upper_filter_life_remaining_days": {
+                "name": "Dies de vida restants del filtre superior"
+            },
+            "use_time": {
+                "name": "Temps d'\u00fas"
             }
         },
         "switch": {
+            "auto_detect": {
+                "name": "Detecci\u00f3 autom\u00e0tica"
+            },
+            "buzzer": {
+                "name": "Brunzidor"
+            },
+            "clean_mode": {
+                "name": "Mode de neteja"
+            },
+            "display": {
+                "name": "Pantalla"
+            },
+            "dry": {
+                "name": "Mode d'assecat"
+            },
+            "learn_mode": {
+                "name": "Mode d'aprenentatge"
+            },
             "led": {
                 "name": "LED"
+            },
+            "ptc": {
+                "name": "Escalfador auxiliar"
             }
         }
     },
+    "exceptions": {
+        "invalid_fan_speed": {
+            "message": "No es reconeix la velocitat del ventilador {fan_speed}. Les velocitats v\u00e0lides s\u00f3n: {fan_speeds}."
+        },
+        "unsupported_model": {
+            "message": "Model de dispositiu Xiaomi Miio no compatible: {model}"
+        }
+    },
     "services": {
+        "fan_reset_filter": {
+            "description": "Restableix la vida \u00fatil i l'\u00fas del filtre.",
+            "name": "Restableix el filtre del ventilador"
+        },
         "fan_set_extra_features": {
+            "description": "Manipula un registre d'emmagatzematge que anuncia funcions addicionals. L'aplicaci\u00f3 Mi Home n'avalua el valor. Amb el valor 1, es desbloqueja a l'aplicaci\u00f3 una funci\u00f3 anomenada \u00abmode turbo\u00bb.",
             "fields": {
                 "features": {
+                    "description": "Nombre enter; els valors coneguts s\u00f3n 0 (per defecte) i 1 (mode turbo).",
                     "name": "Caracter\u00edstiques"
                 }
-            }
+            },
+            "name": "Configura les funcions addicionals del ventilador"
+        },
+        "light_eyecare_mode_off": {
+            "description": "Desactiva el mode de cura ocular d'un llum (NOM\u00c9S EYECARE SMART LAMP 2).",
+            "name": "Desactiva el mode de cura ocular del llum"
+        },
+        "light_eyecare_mode_on": {
+            "name": "Activa el mode de cura ocular del llum"
+        },
+        "light_night_light_mode_off": {
+            "description": "Desactiva el mode de llum nocturna d'un llum (NOM\u00c9S EYECARE SMART LAMP 2).",
+            "name": "Desactiva el mode de llum nocturna del llum"
+        },
+        "light_night_light_mode_on": {
+            "description": "Activa el mode de llum nocturna d'un llum (NOM\u00c9S EYECARE SMART LAMP 2).",
+            "name": "Activa el mode de llum nocturna del llum"
+        },
+        "light_reminder_off": {
+            "description": "Desactiva el recordatori/notificaci\u00f3 de fatiga ocular (NOM\u00c9S EYECARE SMART LAMP 2).",
+            "name": "Desactiva el recordatori del llum"
+        },
+        "light_reminder_on": {
+            "description": "Activa el recordatori/notificaci\u00f3 de fatiga ocular (NOM\u00c9S EYECARE SMART LAMP 2).",
+            "name": "Activa el recordatori del llum"
         },
         "light_set_delayed_turn_off": {
             "fields": {
@@ -113,19 +321,24 @@
             "name": "Configura desactivaci\u00f3 retardada"
         },
         "light_set_scene": {
+            "description": "Configura una escena fixa.",
             "fields": {
                 "scene": {
+                    "description": "N\u00famero de l'escena fixa.",
                     "name": "Escena"
                 }
-            }
+            },
+            "name": "Configura l'escena del llum"
         },
         "remote_learn_command": {
+            "description": "Apr\u00e8n una ordre IR. Selecciona **Realitza acci\u00f3**, apunta el comandament a dist\u00e0ncia cap al dispositiu IR i l'ordre apresa es mostrar\u00e0 com a notificaci\u00f3 a Visi\u00f3 general.",
             "fields": {
                 "slot": {
                     "description": "Defineix la ranura utilitzada per desar la comanda IR.",
                     "name": "Ranura"
                 },
                 "timeout": {
+                    "description": "Defineix el temps m\u00e0xim d'espera dins del qual s'ha d'aprendre l'ordre.",
                     "name": "Temps m\u00e0xim d'espera"
                 }
             },
@@ -149,6 +362,12 @@
         },
         "switch_set_power_price": {
             "description": "Configura el preu de l'electricitat.",
+            "fields": {
+                "price": {
+                    "description": "Preu de l'electricitat.",
+                    "name": "Preu"
+                }
+            },
             "name": "Configura preu de l'electricitat"
         },
         "switch_set_wifi_led_off": {

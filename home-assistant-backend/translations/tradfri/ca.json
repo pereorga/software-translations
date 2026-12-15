@@ -1,10 +1,12 @@
 {
     "config": {
         "abort": {
-            "already_configured": "El dispositiu ja est\u00e0 configurat"
+            "already_configured": "El dispositiu ja est\u00e0 configurat",
+            "wrong_gateway": "La passarel\u00b7la d'aquesta adre\u00e7a no \u00e9s la passarel\u00b7la que es va configurar."
         },
         "error": {
             "cannot_connect": "Ha fallat la connexi\u00f3",
+            "invalid_security_code": "No s'ha pogut registrar amb el codi proporcionat. Si continua passant, prova de reiniciar la passarel\u00b7la.",
             "timeout": "S'ha acabat el temps d'espera durant la validaci\u00f3 del codi."
         },
         "step": {
@@ -17,6 +19,14 @@
                 },
                 "description": "Pots trobar el codi de seguretat a la part posterior de la teva passarel\u00b7la d'enlla\u00e7.",
                 "title": "Introdueix el codi de seguretat"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Amfitri\u00f3"
+                },
+                "data_description": {
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP de la passarel\u00b7la Tr\u00e5dfri."
+                }
             }
         }
     },

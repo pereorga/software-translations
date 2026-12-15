@@ -7,6 +7,9 @@
                     "entities": "Membres",
                     "hide_members": "Amaga membres",
                     "name": "Nom"
+                },
+                "data_description": {
+                    "all": "Si s'activa, l'estat del grup nom\u00e9s \u00e9s activat si tots els membres estan activats. Si es desactiva, l'estat del grup \u00e9s activat si algun membre est\u00e0 activat."
                 }
             },
             "button": {
@@ -15,6 +18,14 @@
                     "hide_members": "Amaga membres",
                     "name": "Nom"
                 }
+            },
+            "calendar": {
+                "data": {
+                    "entities": "Membres",
+                    "hide_members": "Amaga membres",
+                    "name": "Nom"
+                },
+                "title": "Afegeix grup"
             },
             "cover": {
                 "data": {
@@ -43,6 +54,9 @@
                     "entities": "Membres",
                     "hide_members": "Amaga membres",
                     "name": "Nom"
+                },
+                "data_description": {
+                    "all": "Si s'activa, l'estat del grup nom\u00e9s \u00e9s activat si tots els membres estan activats. Si es desactiva, l'estat del grup \u00e9s activat si algun membre est\u00e0 activat."
                 }
             },
             "lock": {
@@ -76,6 +90,9 @@
                     "round_digits": "Arrodoneix el valor a un nombre de decimals",
                     "state_class": "Classe d'estat",
                     "type": "Tipus"
+                },
+                "data_description": {
+                    "ignore_non_numeric": "Si s'activa, l'estat del grup es calcula si almenys un membre t\u00e9 un valor num\u00e8ric. Si es desactiva, l'estat del grup nom\u00e9s es calcula si tots els membres del grup tenen valors num\u00e8rics."
                 }
             },
             "switch": {
@@ -84,6 +101,9 @@
                     "entities": "Membres",
                     "hide_members": "Amaga membres",
                     "name": "Nom"
+                },
+                "data_description": {
+                    "all": "Si s'activa, l'estat del grup nom\u00e9s \u00e9s activat si tots els membres estan activats. Si es desactiva, l'estat del grup \u00e9s activat si algun membre est\u00e0 activat."
                 }
             },
             "user": {
@@ -91,13 +111,17 @@
                 "menu_options": {
                     "binary_sensor": "Grup de sensors binaris",
                     "button": "Grup de botons",
+                    "calendar": "Grup de calendaris",
                     "cover": "Grup de cobertes",
+                    "event": "Grup d'esdeveniments",
                     "fan": "Grup de ventiladors",
                     "light": "Grup de llums",
                     "lock": "Grup de panys",
                     "media_player": "Grup de reproductors multim\u00e8dia",
+                    "notify": "Grup de notificacions",
                     "sensor": "Grup de sensors",
-                    "switch": "Grup de commutadors"
+                    "switch": "Grup de commutadors",
+                    "valve": "Grup de v\u00e0lvules"
                 }
             },
             "valve": {
@@ -106,6 +130,9 @@
                     "entities": "Membres",
                     "hide_members": "Amaga membres",
                     "name": "Nom"
+                },
+                "data_description": {
+                    "all": "Si s'activa, l'estat del grup nom\u00e9s \u00e9s activat si tots els membres estan activats. Si es desactiva, l'estat del grup \u00e9s activat si algun membre est\u00e0 activat."
                 }
             }
         }
@@ -132,6 +159,24 @@
             }
         }
     },
+    "issues": {
+        "device_classes_not_matching": {
+            "description": "Les classes de dispositiu `{device_classes}` de les entitats d'origen `{source_entities}` han de ser id\u00e8ntiques per al grup de sensors `{entity_id}`.\n\nCorregeix les classes de dispositiu de les entitats d'origen i torna a carregar el sensor de grup per resoldre aquesta incid\u00e8ncia.",
+            "title": "Les classes de dispositiu no s\u00f3n correctes"
+        },
+        "state_classes_not_matching": {
+            "description": "Les classes d'estat `{state_classes}` de les entitats d'origen `{source_entities}` han de ser id\u00e8ntiques per al grup de sensors `{entity_id}`.\n\nCorregeix les classes d'estat de les entitats d'origen i torna a carregar el sensor de grup per resoldre aquesta incid\u00e8ncia.",
+            "title": "Les classes d'estat no s\u00f3n correctes"
+        },
+        "uoms_not_matching_device_class": {
+            "description": "Les unitats de mesura `{uoms}` dels sensors d'entrada `{source_entities}` no s\u00f3n compatibles i no es poden convertir amb la classe de dispositiu `{device_class}` del grup de sensors `{entity_id}`.\n\nCorregeix la unitat de mesura de les entitats d'origen i torna a carregar el sensor de grup per resoldre aquesta incid\u00e8ncia.",
+            "title": "Les unitats de mesura no s\u00f3n correctes"
+        },
+        "uoms_not_matching_no_device_class": {
+            "description": "Les unitats de mesura `{uoms}` dels sensors d'entrada `{source_entities}` no s\u00f3n compatibles si no s'utilitza cap classe de dispositiu al grup de sensors `{entity_id}`.\n\nCorregeix la unitat de mesura de les entitats d'origen o defineix una classe de dispositiu adequada al grup de sensors i torna a carregar el sensor de grup per resoldre aquesta incid\u00e8ncia.",
+            "title": "Les unitats de mesura no s\u00f3n correctes"
+        }
+    },
     "options": {
         "step": {
             "binary_sensor": {
@@ -139,9 +184,18 @@
                     "all": "Totes les entitats",
                     "entities": "Membres",
                     "hide_members": "Amaga membres"
+                },
+                "data_description": {
+                    "all": "Si s'activa, l'estat del grup nom\u00e9s \u00e9s activat si tots els membres estan activats. Si es desactiva, l'estat del grup \u00e9s activat si algun membre est\u00e0 activat."
                 }
             },
             "button": {
+                "data": {
+                    "entities": "Membres",
+                    "hide_members": "Amaga membres"
+                }
+            },
+            "calendar": {
                 "data": {
                     "entities": "Membres",
                     "hide_members": "Amaga membres"
@@ -164,6 +218,9 @@
                     "all": "Totes les entitats",
                     "entities": "Membres",
                     "hide_members": "Amaga membres"
+                },
+                "data_description": {
+                    "all": "Si s'activa, l'estat del grup nom\u00e9s \u00e9s activat si tots els membres estan activats. Si es desactiva, l'estat del grup \u00e9s activat si algun membre est\u00e0 activat."
                 }
             },
             "lock": {
@@ -194,6 +251,9 @@
                     "state_class": "Classe d'estat",
                     "type": "Tipus",
                     "unit_of_measurement": "Unitat de mesura"
+                },
+                "data_description": {
+                    "ignore_non_numeric": "Si s'activa, l'estat del grup es calcula si almenys un membre t\u00e9 un valor num\u00e8ric. Si es desactiva, l'estat del grup nom\u00e9s es calcula si tots els membres del grup tenen valors num\u00e8rics."
                 }
             },
             "switch": {
@@ -201,6 +261,9 @@
                     "all": "Totes les entitats",
                     "entities": "Membres",
                     "hide_members": "Amaga membres"
+                },
+                "data_description": {
+                    "all": "Si s'activa, l'estat del grup nom\u00e9s \u00e9s activat si tots els membres estan activats. Si es desactiva, l'estat del grup \u00e9s activat si algun membre est\u00e0 activat."
                 }
             },
             "valve": {
@@ -208,6 +271,9 @@
                     "all": "Totes les entitats",
                     "entities": "Membres",
                     "hide_members": "Amaga membres"
+                },
+                "data_description": {
+                    "all": "Si s'activa, l'estat del grup nom\u00e9s \u00e9s activat si tots els membres estan activats. Si es desactiva, l'estat del grup \u00e9s activat si algun membre est\u00e0 activat."
                 }
             }
         }
@@ -215,6 +281,7 @@
     "selector": {
         "type": {
             "options": {
+                "first_available": "Primer disponible",
                 "last": "Actualitzats m\u00e9s recentment",
                 "max": "M\u00e0xim",
                 "mean": "Mitjana aritm\u00e8tica",
@@ -270,7 +337,8 @@
                     "description": "Llista de membres a eliminar d'un grup. No es pot utilitzar en combinaci\u00f3 amb `Entitats` o `Afegeix entitats`.",
                     "name": "Elimina entitats"
                 }
-            }
+            },
+            "name": "Defineix grup"
         }
     },
     "title": "Grup"

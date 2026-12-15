@@ -1,18 +1,23 @@
 {
     "device_automation": {
         "condition_type": {
+            "is_absolute_humidity": "Humitat absoluta actual de {entity_name}",
             "is_apparent_power": "Pot\u00e8ncia aparent actual de {entity_name}",
             "is_aqi": "\u00cdndex de qualitat de l'aire actual de {entity_name}",
+            "is_area": "\u00c0rea actual de {entity_name}",
             "is_atmospheric_pressure": "Pressi\u00f3 atmosf\u00e8rica actual de {entity_name}",
             "is_battery_level": "Nivell de bateria actual de {entity_name}",
+            "is_blood_glucose_concentration": "Concentraci\u00f3 de glucosa en sang actual de {entity_name}",
             "is_carbon_dioxide": "Concentraci\u00f3 actual de di\u00f2xid de carboni de {entity_name}",
             "is_carbon_monoxide": "Concentraci\u00f3 actual de mon\u00f2xid de carboni de {entity_name}",
+            "is_conductivity": "Conductivitat actual de {entity_name}",
             "is_current": "Intensitat actual de {entity_name}",
             "is_data_rate": "Taxa de dades actual de {entity_name}",
             "is_data_size": "Mida de dades actual de {entity_name}",
             "is_distance": "Dist\u00e0ncia actual de {entity_name}",
             "is_duration": "Durada actual de {entity_name}",
             "is_energy": "Energia actual de {entity_name}",
+            "is_energy_distance": "Energia per dist\u00e0ncia actual de {entity_name}",
             "is_frequency": "Freq\u00fc\u00e8ncia actual de {entity_name}",
             "is_gas": "Gas actual de {entity_name}",
             "is_humidity": "Humitat actual de {entity_name}",
@@ -27,24 +32,30 @@
             "is_pm1": "Concentraci\u00f3 actual de PM1 de {entity_name}",
             "is_pm10": "Concentraci\u00f3 actual de PM10 de {entity_name}",
             "is_pm25": "Concentraci\u00f3 actual de PM2.5 de {entity_name}",
+            "is_pm4": "Concentraci\u00f3 actual de PM4 de {entity_name}",
             "is_power": "Pot\u00e8ncia actual de {entity_name}",
             "is_power_factor": "Factor de pot\u00e8ncia actual de {entity_name}",
             "is_precipitation": "Precipitaci\u00f3 actual de {entity_name}",
             "is_precipitation_intensity": "Intensitat de precipitaci\u00f3 actual de {entity_name}",
             "is_pressure": "Pressi\u00f3 actual de {entity_name}",
+            "is_radon": "Concentraci\u00f3 actual de rad\u00f3 de {entity_name}",
+            "is_reactive_energy": "Energia reactiva actual de {entity_name}",
             "is_reactive_power": "Pot\u00e8ncia reactiva actual de {entity_name}",
             "is_signal_strength": "Pot\u00e8ncia de senyal actual de {entity_name}",
             "is_sound_pressure": "Pressi\u00f3 del so actual de {entity_name}",
             "is_speed": "Velocitat actual de {entity_name}",
             "is_sulphur_dioxide": "Concentraci\u00f3 actual de di\u00f2xid de sofre de {entity_name}",
             "is_temperature": "Temperatura actual de {entity_name}",
+            "is_temperature_delta": "Interval de temperatura actual de {entity_name}",
             "is_value": "Valor actual de {entity_name}",
             "is_volatile_organic_compounds": "Concentraci\u00f3 actual de compostos org\u00e0nics vol\u00e0tils de {entity_name}",
             "is_volatile_organic_compounds_parts": "Concentraci\u00f3 actual de compostos org\u00e0nics vol\u00e0tils de {entity_name}",
             "is_voltage": "Tensi\u00f3 actual de {entity_name}",
             "is_volume": "Volum actual de {entity_name}",
+            "is_volume_flow_rate": "Cabal volum\u00e8tric actual de {entity_name}",
             "is_water": "Aigua actual de {entity_name}",
             "is_weight": "Pes actual de {entity_name}",
+            "is_wind_direction": "Direcci\u00f3 del vent actual de {entity_name}",
             "is_wind_speed": "Velocitat del vent actual de {entity_name}"
         },
         "extra_fields": {
@@ -53,18 +64,23 @@
             "for": "Durada"
         },
         "trigger_type": {
+            "absolute_humidity": "Canvia la humitat absoluta de {entity_name}",
             "apparent_power": "Canvia la pot\u00e8ncia aparent de {entity_name}",
             "aqi": "Canvia l'\u00edndex de qualitat de l'aire de {entity_name}",
+            "area": "Canvia l'\u00e0rea de {entity_name}",
             "atmospheric_pressure": "Canvia la pressi\u00f3 atmosf\u00e8rica de {entity_name}",
             "battery_level": "Canvia el nivell de bateria de {entity_name}",
+            "blood_glucose_concentration": "Canvia la concentraci\u00f3 de glucosa en sang de {entity_name}",
             "carbon_dioxide": "Canvia la concentraci\u00f3 de di\u00f2xid de carboni de {entity_name}",
             "carbon_monoxide": "Canvia la concentraci\u00f3 de mon\u00f2xid de carboni de {entity_name}",
+            "conductivity": "Canvia la conductivitat de {entity_name}",
             "current": "Canvia la intensitat de {entity_name}",
             "data_rate": "Canvia la taxa de dades de {entity_name}",
             "data_size": "Canvia la mida de dades de {entity_name}",
             "distance": "Canvia la dist\u00e0ncia de {entity_name}",
             "duration": "Canvia la durada de {entity_name}",
             "energy": "Canvia l'energia de {entity_name}",
+            "energy_distance": "Canvia l'energia per dist\u00e0ncia de {entity_name}",
             "frequency": "Canvia la freq\u00fc\u00e8ncia de {entity_name}",
             "gas": "Canvia el gas de {entity_name}",
             "humidity": "Canvia la humitat de {entity_name}",
@@ -79,24 +95,30 @@
             "pm1": "Canvia la concentraci\u00f3 de PM1 de {entity_name}",
             "pm10": "Canvia la concentraci\u00f3 de PM10 de {entity_name}",
             "pm25": "Canvia la concentraci\u00f3 de PM2.5 de {entity_name}",
+            "pm4": "Canvia la concentraci\u00f3 de PM4 de {entity_name}",
             "power": "Canvia la pot\u00e8ncia de {entity_name}",
             "power_factor": "Canvia el factor de pot\u00e8ncia de {entity_name}",
             "precipitation": "Canvia la precipitaci\u00f3 de {entity_name}",
             "precipitation_intensity": "Canvia la intensitat de precipitaci\u00f3 de {entity_name}",
             "pressure": "Canvia la pressi\u00f3 de {entity_name}",
+            "radon": "Canvia la concentraci\u00f3 de rad\u00f3 de {entity_name}",
+            "reactive_energy": "Canvia l'energia reactiva de {entity_name}",
             "reactive_power": "Canvia la pot\u00e8ncia reactiva de {entity_name}",
             "signal_strength": "Canvia la pot\u00e8ncia de senyal de {entity_name}",
             "sound_pressure": "Canvia la pressi\u00f3 del so de {entity_name}",
             "speed": "Canvia la velocitat de {entity_name}",
             "sulphur_dioxide": "Canvia la concentraci\u00f3 de di\u00f2xid de sofre de {entity_name}",
             "temperature": "Canvia la temperatura de {entity_name}",
+            "temperature_delta": "Canvia l'interval de temperatura de {entity_name}",
             "value": "Canvia el valor de {entity_name}",
             "volatile_organic_compounds": "Canvia la concentraci\u00f3 de compostos org\u00e0nics vol\u00e0tils de {entity_name}",
             "volatile_organic_compounds_parts": "Canvia la concentraci\u00f3 de compostos org\u00e0nics vol\u00e0tils de {entity_name}",
             "voltage": "La tensi\u00f3 de {entity_name} canvia",
             "volume": "Canvia el volum de {entity_name}",
+            "volume_flow_rate": "Canvia el cabal volum\u00e8tric de {entity_name}",
             "water": "Canvia l'aigua de {entity_name}",
             "weight": "Canvia el pes de {entity_name}",
+            "wind_direction": "Canvia la direcci\u00f3 del vent de {entity_name}",
             "wind_speed": "Canvia la velocitat del vent de {entity_name}"
         }
     },
@@ -118,6 +140,7 @@
                     "name": "Classe d'estat",
                     "state": {
                         "measurement": "Mesura",
+                        "measurement_angle": "Mesura angular",
                         "total": "Total",
                         "total_increasing": "Total creixent"
                     }
@@ -138,6 +161,9 @@
         },
         "battery": {
             "name": "Bateria"
+        },
+        "blood_glucose_concentration": {
+            "name": "Concentraci\u00f3 de glucosa en sang"
         },
         "carbon_dioxide": {
             "name": "Di\u00f2xid de carboni"
@@ -168,6 +194,9 @@
         },
         "energy": {
             "name": "Energia"
+        },
+        "energy_distance": {
+            "name": "Energia per dist\u00e0ncia"
         },
         "energy_storage": {
             "name": "Energia emmagatzemada"
@@ -217,6 +246,9 @@
         "pm25": {
             "name": "PM2.5"
         },
+        "pm4": {
+            "name": "PM4"
+        },
         "power": {
             "name": "Pot\u00e8ncia"
         },
@@ -231,6 +263,12 @@
         },
         "pressure": {
             "name": "Pressi\u00f3"
+        },
+        "radon": {
+            "name": "Rad\u00f3"
+        },
+        "reactive_energy": {
+            "name": "Energia reactiva"
         },
         "reactive_power": {
             "name": "Pot\u00e8ncia reactiva"
@@ -249,6 +287,9 @@
         },
         "temperature": {
             "name": "Temperatura"
+        },
+        "temperature_delta": {
+            "name": "Difer\u00e8ncia de temperatura"
         },
         "timestamp": {
             "name": "Marca de temps"
@@ -276,6 +317,9 @@
         }
     },
     "issues": {
+        "mean_type_changed": {
+            "title": "El tipus de mitjana de {statistic_id} ha canviat"
+        },
         "state_class_removed": {
             "title": "{statistic_id} ja no t\u00e9 classe d'estat"
         },

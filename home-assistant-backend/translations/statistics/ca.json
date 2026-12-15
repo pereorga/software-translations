@@ -3,6 +3,10 @@
         "abort": {
             "already_configured": "El compte ja est\u00e0 configurat"
         },
+        "error": {
+            "missing_keep_last_sample": "La configuraci\u00f3 del sensor ha d'indicar \u00abAntiguitat m\u00e0xima\u00bb si \u00abConserva l'\u00faltima mostra\u00bb est\u00e0 activat",
+            "missing_max_age_or_sampling_size": "La configuraci\u00f3 del sensor ha d'indicar \u00abAntiguitat m\u00e0xima\u00bb, \u00abMida de mostreig\u00bb o totes dues"
+        },
         "step": {
             "options": {
                 "data": {
@@ -16,9 +20,14 @@
                 },
                 "data_description": {
                     "entity_id": "Entitat de la qual obtenir estad\u00edstiques.",
+                    "keep_last_sample": "Defineix si s'ha de conservar el valor mostrejat m\u00e9s recent independentment del par\u00e0metre \u00abAntiguitat m\u00e0xima\u00bb.",
                     "max_age": "Antiguitat m\u00e0xima de les mesures desades del sensor font.",
+                    "percentile": "Nom\u00e9s \u00e9s rellevant en combinaci\u00f3 amb la caracter\u00edstica \u00abPercentil\u00bb. Ha de ser un valor entre 1 i 99.",
+                    "precision": "Defineix el nombre de decimals del valor calculat del sensor.",
+                    "sampling_size": "Nombre m\u00e0xim de mesures del sensor font que es desen.",
                     "state_characteristic": "Caracter\u00edstics estad\u00edstica a utilitzar per a l'estat del sensor."
-                }
+                },
+                "description": "Llegeix la documentaci\u00f3 per a m\u00e9s detalls sobre com configurar el sensor d'estad\u00edstiques amb aquestes opcions."
             },
             "state_characteristic": {
                 "data": {
@@ -26,7 +35,8 @@
                 },
                 "data_description": {
                     "state_characteristic": "Caracter\u00edstics estad\u00edstica a utilitzar per a l'estat del sensor."
-                }
+                },
+                "description": "Llegeix la documentaci\u00f3 per a m\u00e9s detalls sobre les opcions disponibles i com utilitzar-les."
             },
             "user": {
                 "data": {
@@ -44,6 +54,10 @@
         "abort": {
             "already_configured": "El compte ja est\u00e0 configurat"
         },
+        "error": {
+            "missing_keep_last_sample": "La configuraci\u00f3 del sensor ha d'indicar \u00abAntiguitat m\u00e0xima\u00bb si \u00abConserva l'\u00faltima mostra\u00bb est\u00e0 activat",
+            "missing_max_age_or_sampling_size": "La configuraci\u00f3 del sensor ha d'indicar \u00abAntiguitat m\u00e0xima\u00bb, \u00abMida de mostreig\u00bb o totes dues"
+        },
         "step": {
             "init": {
                 "data": {
@@ -57,17 +71,33 @@
                 },
                 "data_description": {
                     "entity_id": "Entitat de la qual obtenir estad\u00edstiques.",
+                    "keep_last_sample": "Defineix si s'ha de conservar el valor mostrejat m\u00e9s recent independentment del par\u00e0metre \u00abAntiguitat m\u00e0xima\u00bb.",
                     "max_age": "Antiguitat m\u00e0xima de les mesures desades del sensor font.",
+                    "percentile": "Nom\u00e9s \u00e9s rellevant en combinaci\u00f3 amb la caracter\u00edstica \u00abPercentil\u00bb. Ha de ser un valor entre 1 i 99.",
+                    "precision": "Defineix el nombre de decimals del valor calculat del sensor.",
+                    "sampling_size": "Nombre m\u00e0xim de mesures del sensor font que es desen.",
                     "state_characteristic": "Caracter\u00edstics estad\u00edstica a utilitzar per a l'estat del sensor."
-                }
+                },
+                "description": "Llegeix la documentaci\u00f3 per a m\u00e9s detalls sobre com configurar el sensor d'estad\u00edstiques amb aquestes opcions."
             }
         }
     },
     "selector": {
         "state_characteristic": {
             "options": {
+                "average_linear": "Mitjana lineal",
+                "average_step": "Mitjana esglaonada",
+                "average_timeless": "Mitjana atemporal",
+                "change_sample": "Canvi per mostra",
+                "change_second": "Canvi per segon",
+                "count_off": "Recompte d'apagats",
+                "count_on": "Recompte d'encesos",
                 "datetime_newest": "Data i hora m\u00e9s recent",
                 "datetime_oldest": "Data i hora m\u00e9s antiga",
+                "datetime_value_max": "Data i hora del valor m\u00e0xim",
+                "datetime_value_min": "Data i hora del valor m\u00ednim",
+                "distance_95_percent_of_values": "Dist\u00e0ncia del 95% dels valors",
+                "distance_99_percent_of_values": "Dist\u00e0ncia del 99% dels valors",
                 "distance_absolute": "Dist\u00e0ncia absoluta",
                 "mean": "Mitjana",
                 "mean_circular": "Mitjana circular",

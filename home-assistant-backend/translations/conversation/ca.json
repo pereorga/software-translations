@@ -4,10 +4,20 @@
             "done": "Fet"
         }
     },
+    "exceptions": {
+        "no_response": {
+            "message": "No s'ha pogut obtenir resposta."
+        },
+        "process_failed": {
+            "message": "Error en processar {text}: {error}"
+        }
+    },
     "services": {
         "process": {
+            "description": "Envia text a un agent de conversa perqu\u00e8 el processi.",
             "fields": {
                 "agent_id": {
+                    "description": "Agent de conversa que processar\u00e0 la sol\u00b7licitud. L'agent de conversa \u00e9s el cervell de l'assistent. Processa les ordres de text entrants.",
                     "name": "Agent"
                 },
                 "conversation_id": {
@@ -15,20 +25,25 @@
                     "name": "ID de conversa"
                 },
                 "language": {
+                    "description": "Idioma del text. Per defecte, l'idioma del servidor.",
                     "name": "Idioma"
                 },
                 "text": {
+                    "description": "Text d'entrada transcrit.",
                     "name": "Text"
                 }
-            }
+            },
+            "name": "Processa la conversa"
         },
         "reload": {
+            "description": "Torna a carregar la configuraci\u00f3 d'intencions dels agents de conversa.",
             "fields": {
                 "agent_id": {
                     "description": "Agent de conversa a tornar a carregar.",
                     "name": "Agent"
                 },
                 "language": {
+                    "description": "Idioma del qual s'esborraran les intencions de la mem\u00f2ria cau. Per defecte, l'idioma del servidor.",
                     "name": "Idioma"
                 }
             },

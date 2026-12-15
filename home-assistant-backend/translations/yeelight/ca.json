@@ -2,7 +2,8 @@
     "config": {
         "abort": {
             "already_configured": "El dispositiu ja est\u00e0 configurat",
-            "no_devices_found": "No s'han trobat dispositius a la xarxa"
+            "no_devices_found": "No s'han trobat dispositius a la xarxa",
+            "unique_id_mismatch": "No s'ha pogut confirmar que el dispositiu d'aquest amfitri\u00f3 sigui la mateixa bombeta Yeelight."
         },
         "error": {
             "cannot_connect": "Ha fallat la connexi\u00f3"
@@ -17,9 +18,20 @@
                     "device": "Dispositiu"
                 }
             },
+            "reconfigure": {
+                "data": {
+                    "host": "Amfitri\u00f3"
+                },
+                "data_description": {
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP de la bombeta Wi-Fi Yeelight."
+                }
+            },
             "user": {
                 "data": {
                     "host": "Amfitri\u00f3"
+                },
+                "data_description": {
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP de la bombeta Wi-Fi Yeelight."
                 },
                 "description": "Si deixes l'amfitri\u00f3 buit, s'utilitzar\u00e0 el descobriment per cercar dispositius."
             }
@@ -40,6 +52,11 @@
             }
         }
     },
+    "exceptions": {
+        "set_music_mode_failed": {
+            "message": "No s'ha pogut configurar el mode m\u00fasica per a {name}: {error}. Considera desactivar l'opci\u00f3 de mode m\u00fasica."
+        }
+    },
     "options": {
         "step": {
             "init": {
@@ -56,12 +73,15 @@
     "selector": {
         "action": {
             "options": {
-                "off": "OFF"
+                "off": "OFF",
+                "recover": "Recupera"
             }
         },
         "mode": {
             "options": {
+                "color_flow": "Flux de colors",
                 "hsv": "HSV",
+                "moonlight": "Llum de lluna",
                 "normal": "Normal",
                 "rgb": "RGB"
             }
@@ -69,27 +89,38 @@
     },
     "services": {
         "set_auto_delay_off_scene": {
+            "description": "Enc\u00e9n el llum amb la lluminositat especificada i configura un temporitzador per tornar-lo a apagar al cap del nombre de minuts indicat. Si el llum est\u00e0 apagat, s'encendr\u00e0.",
             "fields": {
                 "brightness": {
                     "description": "Valor de lluminositat a configurar.",
                     "name": "Lluminositat"
                 },
                 "minutes": {
+                    "description": "Temps d'espera abans d'apagar autom\u00e0ticament el llum.",
                     "name": "Minuts"
                 }
-            }
+            },
+            "name": "Configura escena d'apagada autom\u00e0tica amb retard"
         },
         "set_color_flow_scene": {
+            "description": "Inicia un flux de colors. Si el llum est\u00e0 apagat, s'encendr\u00e0.",
             "fields": {
                 "action": {
+                    "description": "Acci\u00f3 que s'executar\u00e0 quan s'aturi el flux.",
                     "name": "Acci\u00f3"
                 },
+                "count": {
+                    "description": "Nombre de vegades que s'executar\u00e0 aquest flux (0 per executar-lo indefinidament)."
+                },
                 "transitions": {
+                    "description": "Llista de transicions per a l'efecte desitjat. Exemples: {examples_url}.",
                     "name": "Transicions"
                 }
-            }
+            },
+            "name": "Configura escena de flux de colors"
         },
         "set_color_scene": {
+            "description": "Canvia el llum al color RGB i la lluminositat especificats. Si el llum est\u00e0 apagat, s'encendr\u00e0.",
             "fields": {
                 "brightness": {
                     "description": "Valor de lluminositat a configurar.",
@@ -98,9 +129,11 @@
                 "rgb_color": {
                     "name": "Color RGB"
                 }
-            }
+            },
+            "name": "Configura escena de color"
         },
         "set_color_temp_scene": {
+            "description": "Canvia el llum a la temperatura de color especificada. Si el llum est\u00e0 apagat, s'encendr\u00e0.",
             "fields": {
                 "brightness": {
                     "description": "Valor de lluminositat a configurar.",
@@ -110,9 +143,11 @@
                     "description": "Temperatura de color de la llum en Kelvin.",
                     "name": "Kelvin"
                 }
-            }
+            },
+            "name": "Configura escena de temperatura de color"
         },
         "set_hsv_scene": {
+            "description": "Canvia el llum al color HSV i la lluminositat especificats. Si el llum est\u00e0 apagat, s'encendr\u00e0.",
             "fields": {
                 "brightness": {
                     "description": "Valor de lluminositat a configurar.",
@@ -143,14 +178,21 @@
             "name": "Configura el mode m\u00fasica"
         },
         "start_flow": {
+            "description": "Inicia un flux personalitzat amb transicions de {flow_objects_urls}.",
             "fields": {
                 "action": {
+                    "description": "Acci\u00f3 que s'executar\u00e0 quan s'aturi el flux.",
                     "name": "Acci\u00f3"
                 },
+                "count": {
+                    "description": "Nombre de vegades que s'executar\u00e0 aquest flux (0 per executar-lo indefinidament)."
+                },
                 "transitions": {
+                    "description": "Llista de transicions per a l'efecte desitjat. Exemples: {examples_url}.",
                     "name": "Transicions"
                 }
-            }
+            },
+            "name": "Inicia el flux"
         }
     }
 }

@@ -40,12 +40,33 @@
                         "gps": "GPS",
                         "router": "Encaminador (router)"
                     }
+                },
+                "tracking_type": {
+                    "name": "Tipus de seguiment"
                 }
             }
         }
     },
+    "issues": {
+        "associated_zone_missing": {
+            "description": "L'entitat d'esc\u00e0ner `{entity_id}` est\u00e0 associada a la zona `{zone}`, per\u00f2 aquesta zona s'ha eliminat.\n\nPer solucionar-ho, reconfigura l'esc\u00e0ner perqu\u00e8 utilitzi una altra zona o torna a crear la zona que falta.",
+            "title": "L'esc\u00e0ner est\u00e0 associat a una zona eliminada"
+        },
+        "deprecated_see_action": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "description": "L'acci\u00f3 `device_tracker.see` est\u00e0 obsoleta i s'eliminar\u00e0 a Home Assistant Core 2027.5.\n\nUtilitza un [seguidor de dispositiu de plantilla]({docs_url}) en el seu lloc; despr\u00e9s, elimina qualsevol \u00fas d'aquesta acci\u00f3 de les automatitzacions i els scripts i selecciona **Envia** per tancar aquesta incid\u00e8ncia.",
+                        "title": "S'ha detectat l'\u00fas de l'acci\u00f3 obsoleta device_tracker.see"
+                    }
+                }
+            },
+            "title": "S'ha detectat l'\u00fas de l'acci\u00f3 obsoleta device_tracker.see"
+        }
+    },
     "services": {
         "see": {
+            "description": "Actualitza manualment els registres d'un seguidor de dispositiu antic detectat al fitxer known_devices.yaml.",
             "fields": {
                 "battery": {
                     "description": "Nivell de bateria del dispositiu.",
@@ -68,13 +89,15 @@
                     "name": "Nom d'amfitri\u00f3"
                 },
                 "location_name": {
+                    "description": "Nom de la ubicaci\u00f3 on es troba el dispositiu. Les opcions s\u00f3n: `home`, `not_home` o el nom de la zona.",
                     "name": "Ubicaci\u00f3"
                 },
                 "mac": {
                     "description": "Adre\u00e7a MAC del dispositiu.",
                     "name": "Adre\u00e7a MAC"
                 }
-            }
+            },
+            "name": "Registra un seguidor de dispositiu detectat"
         }
     },
     "title": "Seguiment de dispositiu"

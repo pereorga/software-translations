@@ -9,6 +9,7 @@
             "fix_flow": {
                 "step": {
                     "confirm": {
+                        "description": "Les accions `notify` de {integration_title} s'han migrat. Ara hi ha disponible una nova entitat `notify` per substituir cada acci\u00f3 `notify` heretada.\n\nActualitza totes les automatitzacions perqu\u00e8 utilitzin la nova acci\u00f3 `notify.send_message` exposada amb aquesta nova entitat. Un cop fet aix\u00f2, soluciona aquesta incid\u00e8ncia i reinicia Home Assistant.",
                         "title": "Migra l'acci\u00f3 de notificaci\u00f3 heretada de {integration_title} del domini `{domain}`"
                     }
                 }
@@ -28,12 +29,20 @@
     },
     "services": {
         "notify": {
+            "description": "Envia un missatge de notificaci\u00f3 als destinataris seleccionats.",
             "fields": {
+                "data": {
+                    "description": "Algunes integracions ofereixen funcionalitats addicionals mitjan\u00e7ant aquest camp. Per a m\u00e9s informaci\u00f3, consulta la documentaci\u00f3 de la integraci\u00f3."
+                },
                 "message": {
                     "description": "Missatge/cos de la notificaci\u00f3.",
                     "name": "Missatge"
                 },
+                "target": {
+                    "description": "Algunes integracions et permeten especificar els destinataris que reben la notificaci\u00f3. Per a m\u00e9s informaci\u00f3, consulta la documentaci\u00f3 de la integraci\u00f3."
+                },
                 "title": {
+                    "description": "T\u00edtol de la notificaci\u00f3.",
                     "name": "T\u00edtol"
                 }
             },
@@ -43,12 +52,14 @@
             "description": "Envia una notificaci\u00f3 visible al panell de notificacions.",
             "fields": {
                 "data": {
+                    "description": "Algunes integracions ofereixen funcionalitats addicionals mitjan\u00e7ant aquest camp. Per a m\u00e9s informaci\u00f3, consulta la documentaci\u00f3 de la integraci\u00f3.",
                     "name": "Dades"
                 },
                 "message": {
                     "name": "Missatge"
                 },
                 "title": {
+                    "description": "T\u00edtol de la notificaci\u00f3.",
                     "name": "T\u00edtol"
                 }
             },

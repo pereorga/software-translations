@@ -5,12 +5,15 @@
             "already_configured": "Aquest servidor Plex ja est\u00e0 configurat",
             "reauth_successful": "Re-autenticaci\u00f3 realitzada correctament",
             "token_request_timeout": "S'ha acabat el temps d'espera durant l'obtenci\u00f3 del token.",
+            "unique_id_mismatch": "El servidor Plex d'aquesta adre\u00e7a no \u00e9s el servidor configurat per a aquesta entrada.",
             "unknown": "Error inesperat"
         },
         "error": {
             "no_servers": "No hi ha servidors vinculats amb el compte de Plex",
             "not_found": "No s'ha trobat el servidor Plex",
-            "ssl_error": "Problema amb el certificat SSL"
+            "server_not_found": "El servidor Plex d'aquesta entrada no est\u00e0 vinculat amb aquest compte de Plex",
+            "ssl_error": "Problema amb el certificat SSL",
+            "unknown": "Error inesperat"
         },
         "flow_title": "{name} ({host})",
         "step": {
@@ -23,13 +26,35 @@
                     "verify_ssl": "Verifica el certificat SSL"
                 }
             },
+            "reconfigure": {
+                "data": {
+                    "host": "Amfitri\u00f3",
+                    "port": "Port",
+                    "ssl": "Utilitza un certificat SSL",
+                    "verify_ssl": "Verifica el certificat SSL"
+                },
+                "description": "Canvia l'adre\u00e7a que s'utilitza per connectar amb el teu servidor Plex. Es mant\u00e9 el token existent."
+            },
             "select_server": {
                 "description": "Hi ha diversos servidors disponibles, selecciona'n un:",
                 "title": "Selecciona servidor Plex"
+            },
+            "user": {
+                "menu_options": {
+                    "website_auth": "Vincula el compte de Plex (recomanat)"
+                }
+            },
+            "website_auth": {
+                "description": "Alguna cosa ha fallat en connectar amb Plex. Torna-ho a provar."
             }
         }
     },
     "entity": {
+        "button": {
+            "scan_clients": {
+                "name": "Cerca clients"
+            }
+        },
         "update": {
             "server_update": {
                 "name": "Actualitza"
@@ -49,11 +74,14 @@
     },
     "services": {
         "refresh_library": {
+            "description": "Actualitza una biblioteca de Plex per cercar-hi contingut multim\u00e8dia nou i actualitzat.",
             "fields": {
                 "library_name": {
+                    "description": "Nom de la biblioteca de Plex que s'ha d'actualitzar.",
                     "name": "Nom de la biblioteca"
                 },
                 "server_name": {
+                    "description": "Nom d'un servidor Plex, si n'hi ha diversos de configurats.",
                     "name": "Nom del servidor"
                 }
             },

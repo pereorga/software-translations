@@ -15,6 +15,7 @@
         "error": {
             "already_configured": "El dispositiu ja est\u00e0 configurat",
             "invalid_auth": "Autenticaci\u00f3 inv\u00e0lida",
+            "invalid_pin": "PIN inv\u00e0lid",
             "no_devices_found": "No s'han trobat dispositius a la xarxa",
             "unknown": "Error inesperat"
         },
@@ -58,6 +59,36 @@
             }
         }
     },
+    "entity": {
+        "binary_sensor": {
+            "keyboard_focused": {
+                "name": "Focus del teclat"
+            }
+        }
+    },
+    "exceptions": {
+        "command_failed": {
+            "message": "No s'ha pogut enviar l'ordre a l'Apple TV"
+        },
+        "keyboard_error": {
+            "message": "S'ha produ\u00eft un error en enviar el text a l'Apple TV"
+        },
+        "keyboard_not_available": {
+            "message": "Aquest dispositiu no admet l'entrada de teclat"
+        },
+        "keyboard_not_focused": {
+            "message": "Ara mateix no hi ha cap camp d'entrada de text amb el focus a l'Apple TV"
+        },
+        "not_connected": {
+            "message": "L'Apple TV no est\u00e0 connectada"
+        },
+        "stream_failed": {
+            "message": "No s'ha pogut transmetre el contingut multim\u00e8dia a l'Apple TV"
+        },
+        "streaming_not_supported": {
+            "message": "No es pot transmetre el contingut multim\u00e8dia sol\u00b7licitat"
+        }
+    },
     "options": {
         "step": {
             "init": {
@@ -66,6 +97,41 @@
                 },
                 "description": "Configuraci\u00f3 dels par\u00e0metres generals del dispositiu"
             }
+        }
+    },
+    "services": {
+        "append_keyboard_text": {
+            "description": "Afegeix text al final del camp d'entrada de text que t\u00e9 el focus en una Apple TV.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "L'Apple TV a la qual s'ha d'enviar el text."
+                },
+                "text": {
+                    "description": "El text que s'ha d'afegir."
+                }
+            },
+            "name": "Afegeix text al teclat"
+        },
+        "clear_keyboard_text": {
+            "description": "Esborra el text del camp d'entrada de text que t\u00e9 el focus en una Apple TV.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "L'Apple TV a la qual s'ha d'enviar el text."
+                }
+            },
+            "name": "Esborra el text del teclat"
+        },
+        "set_keyboard_text": {
+            "description": "Estableix el text del camp d'entrada de text que t\u00e9 el focus en una Apple TV.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "L'Apple TV a la qual s'ha d'enviar el text."
+                },
+                "text": {
+                    "description": "El text que s'ha d'establir."
+                }
+            },
+            "name": "Estableix el text del teclat"
         }
     }
 }

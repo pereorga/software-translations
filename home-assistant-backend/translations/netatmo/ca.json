@@ -46,6 +46,14 @@
         }
     },
     "entity": {
+        "binary_sensor": {
+            "boiler_status": {
+                "name": "Caldera"
+            },
+            "furniture": {
+                "name": "Moble"
+            }
+        },
         "button": {
             "preferred_position": {
                 "name": "Posici\u00f3 preferida"
@@ -62,8 +70,17 @@
                 }
             }
         },
+        "select": {
+            "schedule": {
+                "name": "Programaci\u00f3"
+            }
+        },
         "sensor": {
+            "gust_angle": {
+                "name": "Angle de les r\u00e0fegues"
+            },
             "gust_direction": {
+                "name": "Direcci\u00f3 de les r\u00e0fegues",
                 "state": {
                     "e": "Est",
                     "n": "Nord",
@@ -71,16 +88,33 @@
                     "w": "Oest"
                 }
             },
+            "gust_strength": {
+                "name": "For\u00e7a de les r\u00e0fegues"
+            },
             "health_idx": {
+                "name": "\u00cdndex de salut",
                 "state": {
+                    "fair": "Regular",
                     "fine": "B\u00e9",
                     "healthy": "Saludable",
                     "poor": "Pobre",
                     "unhealthy": "No saludable"
                 }
             },
+            "heating_power_request": {
+                "name": "Demanda de pot\u00e8ncia de calefacci\u00f3"
+            },
             "noise": {
                 "name": "Soroll"
+            },
+            "reachable": {
+                "name": "Accessibilitat"
+            },
+            "rf_strength": {
+                "name": "Pot\u00e8ncia del senyal RF"
+            },
+            "setpoint_end_time": {
+                "name": "Hora de finalitzaci\u00f3 de la consigna"
             },
             "sum_rain_1": {
                 "name": "Precipitaci\u00f3 \u00faltima hora"
@@ -90,6 +124,18 @@
             },
             "temp_trend": {
                 "name": "Tend\u00e8ncia de temperatura"
+            },
+            "therm_setpoint_mode": {
+                "name": "Mode de consigna",
+                "state": {
+                    "away": "Fora",
+                    "hg": "Protecci\u00f3 contra gelades",
+                    "home": "A casa",
+                    "manual": "Manual",
+                    "max": "M\u00e0xim",
+                    "off": "OFF",
+                    "schedule": "Programaci\u00f3"
+                }
             },
             "wind_angle": {
                 "name": "Angle del vent"
@@ -105,6 +151,29 @@
             }
         }
     },
+    "exceptions": {
+        "entry_not_loaded": {
+            "message": "La integraci\u00f3 Netatmo no est\u00e0 carregada. Configura-la abans de cridar aquesta acci\u00f3."
+        },
+        "homes_unavailable": {
+            "message": "No s'han pogut obtenir les cases de l'API de Netatmo."
+        },
+        "missing_scopes": {
+            "message": "Al token de Netatmo li falten els \u00e0mbits necessaris: {scopes}."
+        },
+        "no_floodlight": {
+            "message": "{device_type} <{device_name}> no t\u00e9 focus."
+        },
+        "persons_not_registered": {
+            "message": "Persones no registrades: {persons}."
+        }
+    },
+    "issues": {
+        "deprecated_webhook_service": {
+            "description": "Les accions `register_webhook` i `unregister_webhook` estan obsoletes i s'eliminaran en una versi\u00f3 futura. Netatmo gestiona el webhook autom\u00e0ticament, de manera que aquestes accions ja no s\u00f3n necess\u00e0ries. Elimina-les de les teves automatitzacions i scripts.",
+            "title": "Les accions de webhook de Netatmo estan obsoletes"
+        }
+    },
     "options": {
         "step": {
             "public_weather": {
@@ -112,6 +181,15 @@
                     "area_name": "Nom de l'\u00e0rea",
                     "mode": "C\u00e0lcul",
                     "show_on_map": "Mostra al mapa"
+                },
+                "data_description": {
+                    "area_name": "Nom utilitzat per identificar aquesta \u00e0rea meteorol\u00f2gica.",
+                    "lat_ne": "Latitud de l'extrem nord-est de l'\u00e0rea.",
+                    "lat_sw": "Latitud de l'extrem sud-oest de l'\u00e0rea.",
+                    "lon_ne": "Longitud de l'extrem nord-est de l'\u00e0rea.",
+                    "lon_sw": "Longitud de l'extrem sud-oest de l'\u00e0rea.",
+                    "mode": "Com s'agreguen els valors de les diverses estacions de l'\u00e0rea.",
+                    "show_on_map": "Si s'han de mostrar els sensors al mapa."
                 },
                 "description": "Configura un sensor meteorol\u00f2gic p\u00fablic per a una \u00e0rea.",
                 "title": "Sensor meteorol\u00f2gic p\u00fablic de Netatmo"
@@ -121,6 +199,10 @@
                     "new_area": "Nom d'\u00e0rea",
                     "weather_areas": "\u00c0rees meteorol\u00f2giques"
                 },
+                "data_description": {
+                    "new_area": "Nom de l'\u00e0rea meteorol\u00f2gica nova que vols afegir.",
+                    "weather_areas": "\u00c0rees meteorol\u00f2giques configurades que vols editar o eliminar."
+                },
                 "description": "Configura sensors meteorol\u00f2gics p\u00fablics.",
                 "title": "Sensor meteorol\u00f2gic p\u00fablic de Netatmo"
             }
@@ -128,7 +210,22 @@
     },
     "services": {
         "clear_temperature_setting": {
-            "description": "Esborra qualsevol configuraci\u00f3 de temperatura d'un dispositiu de clima Netatmo tornant-la a la preconfiguraci\u00f3 o programaci\u00f3 actual."
+            "description": "Esborra qualsevol configuraci\u00f3 de temperatura d'un dispositiu de clima Netatmo tornant-la a la preconfiguraci\u00f3 o programaci\u00f3 actual.",
+            "name": "Esborra la configuraci\u00f3 de temperatura"
+        },
+        "register_webhook": {
+            "description": "Registra el webhook al servidor de Netatmo. Obsoleta: el webhook es gestiona autom\u00e0ticament i aquesta acci\u00f3 s'eliminar\u00e0 a la versi\u00f3 2027.2.0.",
+            "name": "Registra el webhook"
+        },
+        "set_camera_light": {
+            "description": "Configura el mode de llum d'un llum de c\u00e0mera Netatmo Outdoor.",
+            "fields": {
+                "camera_light_mode": {
+                    "description": "Mode de llum de la c\u00e0mera exterior.",
+                    "name": "Mode de llum de la c\u00e0mera"
+                }
+            },
+            "name": "Configura el mode de llum de la c\u00e0mera"
         },
         "set_person_away": {
             "description": "Configura una persona com a fora. Si no es configura cap persona, la casa es marcar\u00e0 com a buida. El nom de les persones ha de coincidir amb els noms coneguts per la c\u00e0mera Netatmo interior (de benvinguda).",
@@ -165,28 +262,45 @@
             "name": "Configura el mode preconfiguraci\u00f3 amb la data i hora de finalitzaci\u00f3"
         },
         "set_schedule": {
+            "description": "Configura la programaci\u00f3 de calefacci\u00f3 d'un dispositiu de clima Netatmo. El nom de la programaci\u00f3 ha de coincidir amb una programaci\u00f3 configurada a Netatmo.",
             "fields": {
                 "schedule_name": {
+                    "description": "Nom de la programaci\u00f3.",
                     "name": "Programaci\u00f3"
                 }
-            }
+            },
+            "name": "Configura la programaci\u00f3 de calefacci\u00f3"
         },
         "set_temperature_with_end_datetime": {
+            "description": "Configura la temperatura objectiu d'un dispositiu de clima Netatmo amb una data i hora de finalitzaci\u00f3.",
             "fields": {
                 "end_datetime": {
+                    "description": "Data i hora fins a la qual la temperatura objectiu estar\u00e0 activa.",
                     "name": "Data i hora final"
                 },
                 "target_temperature": {
+                    "description": "Temperatura objectiu del dispositiu.",
                     "name": "Temperatura objectiu"
                 }
-            }
+            },
+            "name": "Configura la temperatura amb data i hora de finalitzaci\u00f3"
         },
         "set_temperature_with_time_period": {
+            "description": "Configura la temperatura objectiu d'un dispositiu de clima Netatmo durant un per\u00edode de temps.",
             "fields": {
                 "target_temperature": {
+                    "description": "Temperatura objectiu del dispositiu.",
                     "name": "Temperatura objectiu"
+                },
+                "time_period": {
+                    "description": "Per\u00edode de temps durant el qual la configuraci\u00f3 de temperatura estar\u00e0 activa."
                 }
-            }
+            },
+            "name": "Configura la temperatura durant un per\u00edode de temps"
+        },
+        "unregister_webhook": {
+            "description": "Elimina el registre del webhook al servidor de Netatmo. Obsoleta: el webhook es gestiona autom\u00e0ticament i aquesta acci\u00f3 s'eliminar\u00e0 a la versi\u00f3 2027.2.0.",
+            "name": "Elimina el registre del webhook"
         }
     }
 }

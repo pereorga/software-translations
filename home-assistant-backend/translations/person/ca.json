@@ -25,6 +25,20 @@
             }
         }
     },
+    "exceptions": {
+        "invalid_picture": {
+            "message": "La imatge s'ha d'haver pujat a Home Assistant."
+        },
+        "no_person_linked": {
+            "message": "El teu usuari no est\u00e0 vinculat a cap persona. Demana a un administrador que primer el vinculi a una persona."
+        },
+        "person_not_editable": {
+            "message": "La teva persona est\u00e0 configurada en YAML i no es pot canviar des de la interf\u00edcie d'usuari."
+        },
+        "system_generated_user": {
+            "message": "Els usuaris generats pel sistema no poden canviar el seu perfil."
+        }
+    },
     "services": {
         "reload": {
             "description": "Recarrega les persones des de la configuraci\u00f3 YAML",

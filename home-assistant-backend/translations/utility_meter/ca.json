@@ -1,8 +1,12 @@
 {
     "config": {
+        "error": {
+            "tariffs_not_unique": "Les tarifes han de ser \u00faniques"
+        },
         "step": {
             "user": {
                 "data": {
+                    "always_available": "Sensor sempre disponible",
                     "cycle": "Cicle de reinici del comptador",
                     "delta_values": "Valors delta",
                     "name": "Nom",
@@ -13,6 +17,7 @@
                     "tariffs": "Tarifes suportades"
                 },
                 "data_description": {
+                    "always_available": "Si s'activa, el sensor sempre mostrar\u00e0 l'\u00faltim valor conegut, encara que l'entitat font no estigui disponible o sigui desconeguda.",
                     "delta_values": "Activa-ho si les lectures s\u00f3n valors delta des de l'\u00faltima lectura en lloc de valors absoluts.",
                     "net_consumption": "Activa-ho si \u00e9s un comptador net, \u00e9s a dir, pot augmentar i disminuir.",
                     "offset": "Despla\u00e7a el dia de restabliment mensual del comptador.",
@@ -23,14 +28,21 @@
             }
         }
     },
+    "exceptions": {
+        "unknown_entity": {
+            "message": "No s'ha pogut configurar utility_meter per a l'entitat desconeguda {entity_id}"
+        }
+    },
     "options": {
         "step": {
             "init": {
                 "data": {
+                    "always_available": "Sensor sempre disponible",
                     "periodically_resetting": "Restabliment peri\u00f2dic",
                     "source": "Sensor d'entrada"
                 },
                 "data_description": {
+                    "always_available": "Si s'activa, el sensor sempre mostrar\u00e0 l'\u00faltim valor conegut, encara que l'entitat font no estigui disponible o sigui desconeguda.",
                     "periodically_resetting": "Activa-ho si la font es pot restablir peri\u00f2dicament a 0, per exemple en l'arrencada del dispositiu de mesura. Si est\u00e0 desactivat, les noves lectures s'enregistraran directament despr\u00e9s de les faltes de dades."
                 }
             }

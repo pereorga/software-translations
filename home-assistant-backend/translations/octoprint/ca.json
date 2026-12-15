@@ -4,6 +4,7 @@
             "already_configured": "El dispositiu ja est\u00e0 configurat",
             "cannot_connect": "Ha fallat la connexi\u00f3",
             "reauth_successful": "Re-autenticaci\u00f3 realitzada correctament",
+            "unique_id_mismatch": "La inst\u00e0ncia d'OctoPrint d'aquesta adre\u00e7a no \u00e9s la que es va configurar originalment.",
             "unknown": "Error inesperat"
         },
         "error": {
@@ -16,6 +17,18 @@
                     "username": "Nom d'usuari"
                 }
             },
+            "reconfigure": {
+                "data": {
+                    "host": "Amfitri\u00f3",
+                    "path": "Ruta de l'aplicaci\u00f3",
+                    "port": "Port",
+                    "ssl": "Utilitza un certificat SSL",
+                    "verify_ssl": "Verifica el certificat SSL"
+                },
+                "data_description": {
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP de la impressora."
+                }
+            },
             "user": {
                 "data": {
                     "host": "Amfitri\u00f3",
@@ -23,27 +36,83 @@
                     "ssl": "Utilitza un certificat SSL",
                     "username": "Nom d'usuari",
                     "verify_ssl": "Verifica el certificat SSL"
+                },
+                "data_description": {
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP de la impressora."
                 }
             }
         }
     },
     "entity": {
+        "number": {
+            "bed_temperature": {
+                "name": "Temperatura del llit"
+            },
+            "extruder_n_temperature": {
+                "name": "Temperatura de l'extrusor {n}"
+            },
+            "extruder_temperature": {
+                "name": "Temperatura de l'extrusor"
+            }
+        },
         "sensor": {
+            "file_name": {
+                "name": "Fitxer actual"
+            },
             "status": {
+                "name": "Estat actual",
                 "state": {
+                    "detect_serial": "Detectant la connexi\u00f3 s\u00e8rie",
                     "error": "Error",
-                    "paused": "Pausat/ada"
+                    "finishing": "Finalitzant",
+                    "offline_after_error": "Fora de l\u00ednia despr\u00e9s d'un error",
+                    "open_serial": "Obrint la connexi\u00f3 s\u00e8rie",
+                    "paused": "Pausat/ada",
+                    "printing_sd": "Imprimint des de la targeta SD",
+                    "printing_streaming": "Enviant el fitxer a la targeta SD",
+                    "resuming": "Reprenent",
+                    "starting_sd": "Iniciant la impressi\u00f3 des de la targeta SD",
+                    "starting_streaming": "Comen\u00e7ant a enviar el fitxer a la targeta SD",
+                    "transferring_file": "Transferint el fitxer a la targeta SD"
                 }
             }
         }
     },
+    "exceptions": {
+        "error_setting_temperature": {
+            "message": "Error en establir la temperatura objectiu de {tool}"
+        }
+    },
+    "issues": {
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "La configuraci\u00f3 de {integration_title} mitjan\u00e7ant YAML s'est\u00e0 eliminant, per\u00f2 no s'ha pogut accedir a la impressora en importar la configuraci\u00f3 YAML. Assegura't que la impressora estigui en funcionament i reinicia Home Assistant per tornar a provar la importaci\u00f3, o elimina la configuraci\u00f3 de `{domain}` del fitxer `configuration.yaml` i configura la integraci\u00f3 des de la interf\u00edcie d'usuari.",
+            "title": "La importaci\u00f3 de la configuraci\u00f3 YAML de {integration_title} ha fallat"
+        },
+        "deprecated_yaml_import_issue_unknown": {
+            "description": "La configuraci\u00f3 de {integration_title} mitjan\u00e7ant YAML s'est\u00e0 eliminant, per\u00f2 s'ha produ\u00eft un error desconegut en importar la configuraci\u00f3 YAML. Reinicia Home Assistant per tornar a provar la importaci\u00f3, o elimina la configuraci\u00f3 de `{domain}` del fitxer `configuration.yaml` i configura la integraci\u00f3 des de la interf\u00edcie d'usuari.",
+            "title": "La importaci\u00f3 de la configuraci\u00f3 YAML de {integration_title} ha fallat"
+        }
+    },
     "services": {
         "printer_connect": {
+            "description": "Indica al servidor OctoPrint que es connecti a una impressora.",
             "fields": {
                 "baudrate": {
+                    "description": "Velocitat de transmissi\u00f3 en bauds.",
                     "name": "Velocitat de transmissi\u00f3 (bauds)"
+                },
+                "device_id": {
+                    "description": "El servidor que s'ha de connectar."
+                },
+                "port": {
+                    "description": "Nom del port pel qual s'ha de connectar."
+                },
+                "profile_name": {
+                    "description": "Perfil d'impressora amb qu\u00e8 s'ha de connectar.",
+                    "name": "Nom del perfil"
                 }
-            }
+            },
+            "name": "Connecta a una impressora"
         }
     }
 }

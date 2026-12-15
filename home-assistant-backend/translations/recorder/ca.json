@@ -1,5 +1,31 @@
 {
+    "exceptions": {
+        "end_time_before_start_time": {
+            "message": "L'hora de finalitzaci\u00f3 ha de ser igual o posterior a l'hora d'inici"
+        },
+        "max_entities_exceeded": {
+            "message": "No es pot sol\u00b7licitar l'historial de m\u00e9s de {max_entities} entitats."
+        },
+        "max_records_exceeded": {
+            "message": "S'han enregistrat m\u00e9s de {max_records} canvis d'estat de {entity_id} en el per\u00edode sol\u00b7licitat. Utilitza un per\u00edode m\u00e9s curt o activa l'opci\u00f3 \u00abPermet el truncament\u00bb."
+        },
+        "start_time_in_future": {
+            "message": "L'hora d'inici ha de ser en el passat"
+        }
+    },
     "issues": {
+        "backup_failed_out_of_resources": {
+            "description": "La c\u00f2pia de seguretat de la base de dades iniciada el {start_time} ha fallat per falta de recursos. No es pot confiar en la c\u00f2pia de seguretat i s'ha de tornar a iniciar. Aix\u00f2 pot passar si la base de dades \u00e9s massa gran o si el sistema est\u00e0 molt carregat. Considera millorar el maquinari del sistema o reduir la mida de la base de dades disminuint el nombre de dies d'historial que es conserven o creant un filtre.",
+            "title": "La c\u00f2pia de seguretat de la base de dades ha fallat per falta de recursos"
+        },
+        "database_engine_not_supported_lts": {
+            "description": "La versi\u00f3 {server_version} de {database_engine} no \u00e9s una versi\u00f3 amb suport a llarg termini (LTS) compatible. Es deixaran d'admetre les versions de curt termini i les versions LTS que hagin arribat al final de la seva vida \u00fatil; actualitza a una de les versions LTS compatibles ({lts_versions}) i reinicia Home Assistant per continuar utilitzant l'enregistrador.",
+            "title": "Actualitza {database_engine} a una versi\u00f3 LTS compatible per continuar utilitzant l'enregistrador"
+        },
+        "database_engine_too_old": {
+            "description": "El suport per a la versi\u00f3 {server_version} de {database_engine} s'acabar\u00e0; la versi\u00f3 m\u00ednima compatible ser\u00e0 la {min_version}. Actualitza el programari de la base de dades i reinicia Home Assistant.",
+            "title": "Actualitza {database_engine} a la versi\u00f3 {min_version} o posterior per continuar utilitzant l'enregistrador"
+        },
         "maria_db_range_index_regression": {
             "description": "Les versions anteriors de MariaDB pateixen una regressi\u00f3 significativa del rendiment en l'obtenci\u00f3 dades hist\u00f2riques i en la purga de la base de dades. Actualitza MariaDB a la versi\u00f3 {min_version} o posterior i reinicia Home Assistant. Si utilitzes l'aplicaci\u00f3 MariaDB integrada, assegura't d'actualitzar-la a la darrera versi\u00f3.",
             "title": "Actualitza MariaDB a la versi\u00f3 {min_version} o posterior per resoldre un problema de rendiment important"
@@ -14,12 +40,47 @@
             "description": "Inicia la gravaci\u00f3 d'esdeveniments i canvis d'estat.",
             "name": "Activa l'Enregistrador"
         },
-        "get_statistics": {
+        "get_history": {
+            "description": "Obt\u00e9 les dades d'historial de les entitats en un per\u00edode de temps determinat.",
             "fields": {
+                "allow_truncation": {
+                    "description": "Trunca l'historial retornat en lloc de generar un error quan una entitat supera el l\u00edmit de canvis d'estat enregistrats. El l\u00edmit s'aplica als canvis d'estat enregistrats, no als segments retornats.",
+                    "name": "Permet el truncament"
+                },
+                "end_time": {
+                    "description": "Hora de finalitzaci\u00f3 de la consulta de l'historial. Si s'omet, es retorna tot l'historial a partir de l'hora d'inici.",
+                    "name": "Hora de finalitzaci\u00f3"
+                },
+                "entity_id": {
+                    "description": "Identificadors de les entitats de les quals es vol obtenir l'historial.",
+                    "name": "Entitats"
+                },
+                "start_time": {
+                    "description": "Hora d'inici de la consulta de l'historial.",
+                    "name": "Hora d'inici"
+                }
+            },
+            "name": "Obt\u00e9 l'historial de l'Enregistrador"
+        },
+        "get_statistics": {
+            "description": "Obt\u00e9 les dades estad\u00edstiques de les entitats en un per\u00edode de temps determinat.",
+            "fields": {
+                "end_time": {
+                    "description": "Hora de finalitzaci\u00f3 de la consulta de les estad\u00edstiques. Si s'omet, es retornen totes les estad\u00edstiques a partir de l'hora d'inici."
+                },
                 "period": {
+                    "description": "Per\u00edode de temps per agrupar les estad\u00edstiques.",
                     "name": "Per\u00edode"
                 },
+                "start_time": {
+                    "description": "Hora d'inici de la consulta de les estad\u00edstiques."
+                },
+                "statistic_ids": {
+                    "description": "Identificadors d'entitat o d'estad\u00edstica dels quals es volen obtenir estad\u00edstiques.",
+                    "name": "Identificadors d'estad\u00edstica"
+                },
                 "types": {
+                    "description": "Tipus de valors estad\u00edstics a retornar.",
                     "name": "Tipus"
                 },
                 "units": {

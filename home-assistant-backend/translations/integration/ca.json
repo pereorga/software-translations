@@ -3,6 +3,7 @@
         "step": {
             "user": {
                 "data": {
+                    "device_class": "Classe de dispositiu",
                     "max_sub_interval": "Subinterval m\u00e0xim",
                     "method": "M\u00e8tode d'integraci\u00f3",
                     "name": "Nom",
@@ -12,6 +13,7 @@
                     "unit_time": "Unitat de temps"
                 },
                 "data_description": {
+                    "device_class": "Tipus de valor que representa la integral, per exemple energia o aigua. Afecta la manera com es mostra i si es pot utilitzar al panell d'energia. Si es deixa en blanc, es dedueix del sensor d'entrada quan \u00e9s possible.",
                     "round": "Controla el nombre de d\u00edgits decimals a la sortida.",
                     "unit_prefix": "La sortida s'escalar\u00e0 segons el prefix m\u00e8tric seleccionat.",
                     "unit_time": "La sortida s'escalar\u00e0 segons la unitat de temps seleccionada."
@@ -24,6 +26,7 @@
         "step": {
             "init": {
                 "data": {
+                    "device_class": "Classe de dispositiu",
                     "max_sub_interval": "Subinterval m\u00e0xim",
                     "method": "M\u00e8tode d'integraci\u00f3",
                     "round": "Precisi\u00f3",
@@ -32,6 +35,7 @@
                     "unit_time": "Unitat de temps"
                 },
                 "data_description": {
+                    "device_class": "Tipus de valor que representa la integral, per exemple energia o aigua. Afecta la manera com es mostra i si es pot utilitzar al panell d'energia. Si es deixa en blanc, es dedueix del sensor d'entrada quan \u00e9s possible.",
                     "round": "Controla el nombre de d\u00edgits decimals a la sortida.",
                     "unit_prefix": "La sortida s'escalar\u00e0 segons el prefix m\u00e8tric seleccionat.",
                     "unit_time": "La sortida s'escalar\u00e0 segons la unitat de temps seleccionada."
@@ -40,6 +44,22 @@
         }
     },
     "selector": {
+        "device_class": {
+            "options": {
+                "area": "\u00c0rea",
+                "data_size": "Mida de dades",
+                "distance": "Dist\u00e0ncia",
+                "duration": "Durada",
+                "energy": "Energia",
+                "gas": "Gas",
+                "monetary": "Balan\u00e7",
+                "precipitation": "Precipitaci\u00f3",
+                "reactive_energy": "Energia reactiva",
+                "volume": "Volum",
+                "water": "Aigua",
+                "weight": "Pes"
+            }
+        },
         "method": {
             "options": {
                 "left": "Suma de Riemann esquerra",

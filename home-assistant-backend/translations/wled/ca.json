@@ -1,17 +1,28 @@
 {
+    "common": {
+        "unsupported_version": "La versi\u00f3 del microprogramari del dispositiu WLED no \u00e9s compatible."
+    },
     "config": {
         "abort": {
             "already_configured": "El dispositiu ja est\u00e0 configurat",
-            "cannot_connect": "Ha fallat la connexi\u00f3"
+            "cannot_connect": "Ha fallat la connexi\u00f3",
+            "invalid_response": "El dispositiu no ha respost com un dispositiu WLED.",
+            "unique_id_mismatch": "L'adre\u00e7a MAC no coincideix amb la del dispositiu configurat. S'esperava connectar amb el dispositiu amb l'adre\u00e7a MAC `{expected_mac}`, per\u00f2 s'ha connectat amb el dispositiu amb l'adre\u00e7a MAC `{actual_mac}`. \n\nAssegura't de reconfigurar-lo amb el mateix dispositiu.",
+            "unsupported_version": "La versi\u00f3 del microprogramari del dispositiu WLED no \u00e9s compatible."
         },
         "error": {
-            "cannot_connect": "Ha fallat la connexi\u00f3"
+            "cannot_connect": "Ha fallat la connexi\u00f3",
+            "invalid_response": "El dispositiu no ha respost com un dispositiu WLED.",
+            "unsupported_version": "La versi\u00f3 del microprogramari del dispositiu WLED no \u00e9s compatible."
         },
         "flow_title": "{name}",
         "step": {
             "user": {
                 "data": {
                     "host": "Amfitri\u00f3"
+                },
+                "data_description": {
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP del dispositiu WLED."
                 },
                 "description": "Configura la integraci\u00f3 de WLED amb Home Assistant."
             },
@@ -25,6 +36,11 @@
         "binary_sensor": {
             "firmware": {
                 "name": "Microprogramari"
+            }
+        },
+        "button": {
+            "next_playlist_entry": {
+                "name": "Element seg\u00fcent de la llista de reproducci\u00f3"
             }
         },
         "light": {
@@ -54,6 +70,7 @@
                 "name": "Paleta de colors"
             },
             "live_override": {
+                "name": "Anul\u00b7laci\u00f3 del mode en directe",
                 "state": {
                     "0": "OFF",
                     "1": "ON",
@@ -78,10 +95,14 @@
                 "name": "Mem\u00f2ria disponible"
             },
             "info_leds_count": {
-                "name": "Nombre de LEDs"
+                "name": "Nombre de LEDs",
+                "unit_of_measurement": "LED"
             },
             "info_leds_max_power": {
                 "name": "Corrent m\u00e0xim"
+            },
+            "internal_temperature": {
+                "name": "Temperatura interna"
             },
             "ip": {
                 "name": "IP"
@@ -100,14 +121,61 @@
             }
         },
         "switch": {
+            "audio_reactive": {
+                "name": "Reactiu a l'\u00e0udio"
+            },
             "nightlight": {
                 "name": "Llum nocturna"
             },
             "reverse": {
                 "name": "Invers"
             },
+            "segment_freeze": {
+                "name": "Congelaci\u00f3 del segment {segment}"
+            },
             "segment_reverse": {
                 "name": "Invers del segment {segment}"
+            },
+            "sync_receive": {
+                "name": "Recepci\u00f3 de sincronitzaci\u00f3"
+            },
+            "sync_send": {
+                "name": "Enviament de sincronitzaci\u00f3"
+            }
+        }
+    },
+    "exceptions": {
+        "connection_error": {
+            "message": "Error en comunicar-se amb l'API de WLED: {error}"
+        },
+        "duplicate_mac_address": {
+            "message": "Hi ha diverses entrades de configuraci\u00f3 de WLED per a l'adre\u00e7a MAC {mac_address}; elimina els duplicats per poder fer la migraci\u00f3."
+        },
+        "firmware_upgrade_failed": {
+            "message": "L'actualitzaci\u00f3 del microprogramari de WLED ha fallat: {error}"
+        },
+        "invalid_response_github_error": {
+            "message": "Resposta inv\u00e0lida de l'API de GitHub: {error}"
+        },
+        "invalid_response_wled_error": {
+            "message": "Resposta inv\u00e0lida de l'API de WLED: {error}"
+        },
+        "mac_address_mismatch": {
+            "message": "L'adre\u00e7a MAC no coincideix amb la del dispositiu configurat. S'esperava connectar amb el dispositiu amb l'adre\u00e7a MAC {expected_mac}, per\u00f2 s'ha connectat amb el dispositiu amb l'adre\u00e7a MAC {actual_mac}."
+        },
+        "no_playlist_running": {
+            "message": "No s'est\u00e0 reproduint cap llista de reproducci\u00f3 al dispositiu WLED."
+        },
+        "unsupported_version": {
+            "message": "La versi\u00f3 del microprogramari del dispositiu WLED no \u00e9s compatible: {error}"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data_description": {
+                    "keep_master_light": "Garanteix que el control de la llum principal estigui sempre disponible quan afegeixis i eliminis segments de manera din\u00e0mica mitjan\u00e7ant automatitzacions."
+                }
             }
         }
     }

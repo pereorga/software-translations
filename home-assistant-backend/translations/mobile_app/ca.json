@@ -1,6 +1,7 @@
 {
     "config": {
         "abort": {
+            "already_configured": "El dispositiu ja est\u00e0 configurat",
             "install_app": "Obre l'aplicaci\u00f3 m\u00f2bil per configurar la integraci\u00f3 amb Home Assistant. Mira [la documentaci\u00f3]({apps_url}) per veure la llista d'aplicacions compatibles."
         },
         "step": {
@@ -16,6 +17,20 @@
         "extra_fields": {
             "message": "Missatge",
             "title": "T\u00edtol"
+        }
+    },
+    "exceptions": {
+        "device_not_connected_for_local_push_notifications": {
+            "message": "El dispositiu {device_name} no est\u00e0 connectat per a notificacions autom\u00e0tiques locals"
+        },
+        "error_sending_notification": {
+            "message": "Error en enviar la notificaci\u00f3 a {device_name}"
+        },
+        "rate_limit_exceeded_sending_notification": {
+            "message": "S'ha superat el l\u00edmit de freq\u00fc\u00e8ncia en enviar la notificaci\u00f3 a {device_name}"
+        },
+        "timeout_sending_notification": {
+            "message": "Temps d'espera esgotat en enviar la notificaci\u00f3 a {device_name}"
         }
     },
     "title": "Aplicaci\u00f3 m\u00f2bil"
