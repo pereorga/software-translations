@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 04:16+0000\n"
+"POT-Creation-Date: 2026-12-21 17:26+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -362,6 +362,7 @@ msgid "Biography"
 msgstr "Biografia"
 
 #: Birthday
+msgctxt "Birthday"
 msgid "Birthday"
 msgstr "Data de naixement"
 
@@ -379,6 +380,7 @@ msgid "Branding"
 msgstr "Marca"
 
 #: Budget
+msgctxt "Budget"
 msgid "Budget"
 msgstr "Pressupost"
 
@@ -416,6 +418,10 @@ msgstr "Trieu..."
 #: City
 msgid "City"
 msgstr "Ciutat"
+
+#: Close
+msgid "Close"
+msgstr ""
 
 #: Collection+Results
 msgid "Collection Results"
@@ -524,6 +530,7 @@ msgid "Create Translation"
 msgstr "Crea una traducció"
 
 #: Created+By
+msgctxt "Created By"
 msgid "Created By"
 msgstr "Creat per"
 
@@ -563,6 +570,7 @@ msgid "Date Added"
 msgstr "Data afegida"
 
 #: Day+of+Death
+msgctxt "Day of Death"
 msgid "Day of Death"
 msgstr "Dia de la mort"
 
@@ -872,6 +880,7 @@ msgid "Full Leaderboard"
 msgstr "Rànquing complet"
 
 #: Gender
+msgctxt "Gender"
 msgid "Gender"
 msgstr "Gènere"
 
@@ -1010,6 +1019,7 @@ msgid "Known Credits"
 msgstr "Crèdits coneguts"
 
 #: Known+For
+msgctxt "Known For"
 msgid "Known For"
 msgstr "Cèlebre per"
 
@@ -1023,6 +1033,7 @@ msgid "Language Preferences"
 msgstr "Preferències lingüístiques"
 
 #: Languages
+msgctxt "Languages"
 msgid "Languages"
 msgstr "Llengües"
 
@@ -1127,6 +1138,7 @@ msgid "Login to report an issue"
 msgstr "Inicieu la sessió per a informar d'un problema"
 
 #: Logo
+msgctxt "Logo"
 msgid "Logo"
 msgstr "Logotip"
 
@@ -1294,6 +1306,7 @@ msgid "Optional"
 msgstr "Opcional"
 
 #: Origin+Country
+msgctxt "Origin Country"
 msgid "Origin Country"
 msgstr "País d’origen"
 
@@ -1325,6 +1338,7 @@ msgid "Original TV Show Language"
 msgstr "Llengua original de la sèrie"
 
 #: Original+Title
+msgctxt "Original Title"
 msgid "Original Title"
 msgstr "Títol original"
 
@@ -1380,6 +1394,7 @@ msgid "Physical"
 msgstr "Físic"
 
 #: Place+of+Birth
+msgctxt "Place of Birth"
 msgid "Place of Birth"
 msgstr "Lloc de naixement"
 
@@ -1410,7 +1425,7 @@ msgstr "Popularitat"
 
 #: Popularity+Rank
 msgid "Popularity Rank"
-msgstr "Rang de popularitat"
+msgstr "Classificació de popularitat"
 
 #: Popularity+Trend
 msgid "Popularity Trend"
@@ -1459,10 +1474,12 @@ msgid "Production Code"
 msgstr "Codi de producció"
 
 #: Production+Companies
+msgctxt "Production Companies"
 msgid "Production Companies"
 msgstr "Productores"
 
 #: Production+Countries
+msgctxt "Production Countries"
 msgid "Production Countries"
 msgstr "Països productors"
 
@@ -1718,6 +1735,7 @@ msgid "Sharing"
 msgstr "Compartint"
 
 #: Show
+msgctxt "Show"
 msgid "Show"
 msgstr "Mostra"
 
@@ -1764,6 +1782,7 @@ msgid "Specials"
 msgstr "Especials"
 
 #: Spoken+Languages
+msgctxt "Spoken Languages"
 msgid "Spoken Languages"
 msgstr "Llengües parlades"
 
@@ -6502,6 +6521,21 @@ msgstr "Guia de contribucions"
 msgid "Ask a question"
 msgstr "Feu una pregunta"
 
+#: contribution_bible-%3Eask-%3Echeck_section
+msgid "Check this section"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Echeck_section_prompt
+msgid ""
+"Check this section of the entry against the bible: read what it has (its %"
+"{section}), and say what's missing, what looks wrong and what the bible "
+"doesn't allow, each with the rule it breaks. If it all looks right, say so."
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Echoose
+msgid "I mean %{name}"
+msgstr ""
+
 #: contribution_bible-%3Eask-%3Ecopied
 msgid "Copied"
 msgstr "Copiat"
@@ -6510,11 +6544,19 @@ msgstr "Copiat"
 msgid "Copy"
 msgstr "Còpia"
 
+#: contribution_bible-%3Eask-%3Edeletion_message
+msgid "Deletion message: %{name} (%{date})"
+msgstr ""
+
 #: contribution_bible-%3Eask-%3Edisclaimer
 msgid "Answers are generated and can be wrong. Check the linked sections."
 msgstr ""
 "Les respostes són generades i podrien ser incorrectes. Consulteu les "
 "seccions enllaçades."
+
+#: contribution_bible-%3Eask-%3Eentries
+msgid "Looked at"
+msgstr ""
 
 #: contribution_bible-%3Eask-%3Eerror_failed
 msgid "Something went wrong. Try again in a moment."
@@ -6551,6 +6593,10 @@ msgstr ""
 msgid "How do I fix a poster with the wrong aspect ratio?"
 msgstr "Com puc arreglar un pòster que tingui unes proporcions incorrectes?"
 
+#: contribution_bible-%3Eask-%3Eexample_access
+msgid "Why can't I edit or add something here?"
+msgstr ""
+
 #: contribution_bible-%3Eask-%3Eforums
 msgid "Ask in the forums"
 msgstr "Pregunteu als fòrums"
@@ -6573,6 +6619,19 @@ msgstr ""
 "i com afegir o editar elements. Les respostes provenen directament de la "
 "Guia de contribucions."
 
+#: contribution_bible-%3Eask-%3Eintro_entries
+msgid ""
+"Ask about what TMDB supports and how to add or edit something, or about a "
+"particular movie, show or person. Answers come from the Contribution Bible "
+"and the entry itself, and link to what they're based on."
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Eintro_panel
+msgid ""
+"Ask about this page, or anything else about adding to and editing TMDB. "
+"Answers come from the Contribution Bible and link to what they're based on."
+msgstr ""
+
 #: contribution_bible-%3Eask-%3Elogin_button
 msgid "Log in to ask"
 msgstr "Inicieu sessió per a preguntar"
@@ -6584,6 +6643,10 @@ msgstr "Inicieu sessió per a fer una pregunta a la Guia de contribucions"
 #: contribution_bible-%3Eask-%3Enot_covered
 msgid "The bible doesn't fully cover this."
 msgstr "La Guia de contribucions no tracta aquest tema de manera exhaustiva."
+
+#: contribution_bible-%3Eask-%3Eopen_page
+msgid "Open the Ask page"
+msgstr ""
 
 #: contribution_bible-%3Eask-%3Eplaceholder
 msgid "Ask a question about contributing to TMDB…"
@@ -6605,6 +6668,174 @@ msgstr "Nova conversa"
 msgid "Try again"
 msgstr "Torneu-ho a intentar"
 
+#: contribution_bible-%3Eask-%3Esection_examples-%3Ealternative_names_1
+msgid "Which alternative names belong here?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Ealternative_names_2
+msgid "Should a stage name be the primary name?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Ealternative_titles_1
+msgid "Is there already a Japanese title for this?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Ealternative_titles_2
+msgid "Which type should a working title have?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Ebackdrops_1
+msgid "Why isn't my backdrop the main one?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Ebackdrops_2
+msgid "Can a backdrop have text on it?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Ecast_1
+msgid "Is anyone in this cast listed twice?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Ecast_2
+msgid "How do I credit an uncredited role?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Econtent_ratings_1
+msgid "Which content ratings are missing here?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Econtent_ratings_2
+msgid "Which ratings can I use for Brazil?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Ecrew_1
+msgid "Which key crew jobs is this missing?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Ecrew_2
+msgid "How do I credit a co-director?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Eepisode_groups_1
+msgid "When should this show have an episode group?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Eepisode_groups_2
+msgid "Which episode group type fits a DVD order?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Eexternal_ids_1
+msgid "Which external IDs is this missing?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Eexternal_ids_2
+msgid "Is this IMDb ID used by another entry?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Egenres_1
+msgid "Do these genres fit the bible's rules?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Egenres_2
+msgid "How many genres should this have?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Ekeywords_1
+msgid "Are any of these keywords against the rules?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Ekeywords_2
+msgid "Which keywords should I avoid?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Elogos_1
+msgid "Does this have a logo yet?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Elogos_2
+msgid "What format should a logo be?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Eparts_1
+msgid "Which movies belong in this collection?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Eparts_2
+msgid "Can a remake be part of this collection?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Eposters_1
+msgid "Why isn't my poster the main one?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Eposters_2
+msgid "What size should a poster be?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Eprimary_facts_1
+msgid "What's missing from this page's Content Score?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Eprimary_facts_2
+msgid "Which runtime should I use when versions differ?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Eproduction_information_1
+msgid "Which production companies belong here?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Eproduction_information_2
+msgid "What counts as a production country?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Eprofiles_1
+msgid "Why isn't my photo the main one?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Eprofiles_2
+msgid "Which photos can be used for a profile?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Eregular_cast_1
+msgid "Who counts as a series regular here?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Eregular_cast_2
+msgid "Should guest stars be added here?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Erelease_information_1
+msgid "Which US release types are missing here?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Erelease_information_2
+msgid "Which certifications can I use for South Korea?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Eseasons_1
+msgid "How do I add a missing episode?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Eseasons_2
+msgid "Why can't I change this season's episode numbers?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Etaglines_1
+msgid "Which languages have a tagline for this?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Etaglines_2
+msgid "Can a tagline come from a trailer?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Evideos_1
+msgid "Which video types can I add here?"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Esection_examples-%3Evideos_2
+msgid "Can I add a fan-made trailer?"
+msgstr ""
+
 #: contribution_bible-%3Eask-%3Esources
 msgid "Sources"
 msgstr "Fonts"
@@ -6621,9 +6852,45 @@ msgstr "Gràcies pel feedback"
 msgid "Reading the bible…"
 msgstr "S'està llegint la guia de contribucions…"
 
+#: contribution_bible-%3Eask-%3Ethis_page
+msgid "This page"
+msgstr ""
+
 #: contribution_bible-%3Eask-%3Etitle
 msgid "Ask the Contribution Bible"
 msgstr "Pregunteu a la Guia de contribucions"
+
+#: contribution_bible-%3Eask-%3Etool_edit_access
+msgid "Checking what you can edit…"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Etool_entry_changes
+msgid "Checking the entry's changes…"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Etool_entry_discussions
+msgid "Reading its discussions…"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Etool_entry_images
+msgid "Checking the images…"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Etool_entry_section
+msgid "Reading that part of the entry…"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Etool_find_entry
+msgid "Looking for “%{query}”…"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Etool_get_entry
+msgid "Checking the entry…"
+msgstr ""
+
+#: contribution_bible-%3Eask-%3Etool_reference_list
+msgid "Checking the allowed values…"
+msgstr ""
 
 #: contribution_bible-%3Ecollection-%3Ecollection
 msgctxt "contribution_bible->collection->collection"
@@ -7442,6 +7709,7 @@ msgid "Log in to manage your subscribed services."
 msgstr "Entreu per a administrar els serveis subscrits."
 
 #: discover-%3Efilters-%3Ewhere_to_watch-%3Ewhere_to_watch
+msgctxt "discover->filters->where_to_watch->where_to_watch"
 msgid "Where to Watch"
 msgstr "On veure-ho"
 
@@ -7807,6 +8075,10 @@ msgstr "Encara no s'ha corregit"
 msgid "Mark as Fixed"
 msgstr "Marca com a corregit"
 
+#: discussions-%3Econtent_issues-%3Eactions-%3Eremove_rights_claim
+msgid "Not the Rights Holder"
+msgstr ""
+
 #: discussions-%3Econtent_issues-%3Eactions-%3Erequest_info
 msgid "Ask for More Info"
 msgstr "Demaneu-ne més informació"
@@ -7896,6 +8168,16 @@ msgstr "L'informador no ha afegit cap detall."
 msgid "Not yet"
 msgstr "Encara no"
 
+#: discussions-%3Econtent_issues-%3Ecard-%3Ereports-%3Eone
+msgctxt "discussions->content_issues->card->reports->one"
+msgid "%{formatted} report"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Ecard-%3Ereports-%3Eother
+msgctxt "discussions->content_issues->card->reports->other"
+msgid "%{formatted} reports"
+msgstr ""
+
 #: discussions-%3Econtent_issues-%3Ecard-%3Estep_confirmed
 msgid "Confirmed"
 msgstr "Confirmat"
@@ -7909,11 +8191,6 @@ msgstr "Resolt"
 msgctxt "discussions->content_issues->card->step_reported"
 msgid "Reported"
 msgstr "Informat"
-
-#: discussions-%3Econtent_issues-%3Ecard-%3Eview
-msgctxt "discussions->content_issues->card->view"
-msgid "View"
-msgstr "Visualitza"
 
 #: discussions-%3Econtent_issues-%3Ecard-%3Ewhats_wrong
 msgid "What's wrong"
@@ -7937,6 +8214,12 @@ msgstr ""
 "Qui ha informat del problema, o un moderador, confirma la correcció. Si "
 "ningú no respon en el termini de %{days} dies, es tanca com a resolt."
 
+#: discussions-%3Econtent_issues-%3Edialogs-%3Eremove_rights_claim
+msgid ""
+"Removes its Rights Holder badge. Its reporter is notified; say why, if you "
+"can."
+msgstr ""
+
 #: discussions-%3Econtent_issues-%3Edialogs-%3Erequest_info
 msgid ""
 "Its reporter is notified, and it goes back to the editors when they reply."
@@ -7955,12 +8238,17 @@ msgid "Link to the change on TMDB, or leave it out."
 msgstr "Enllaceu el canvi a TMDB, o bé ometeu-lo."
 
 #: discussions-%3Econtent_issues-%3Eerrors-%3Eclosed
+msgctxt "discussions->content_issues->errors->closed"
 msgid "The content issue is closed."
 msgstr "La incidència de contingut està tancada."
 
 #: discussions-%3Econtent_issues-%3Eerrors-%3Eduplicate_of
 msgid "Link to the content issue it repeats."
 msgstr "Enllaç a la incidència de contingut que es repeteix."
+
+#: discussions-%3Econtent_issues-%3Eerrors-%3Eno_rights_claim
+msgid "Its reporter doesn't claim to hold the rights."
+msgstr ""
 
 #: discussions-%3Econtent_issues-%3Eerrors-%3Enot_marked_fixed
 msgid "Nobody has marked it fixed."
@@ -8029,6 +8317,7 @@ msgid "Last Year"
 msgstr "El darrer any"
 
 #: discussions-%3Econtent_issues-%3Efilters-%3Ereported-%3E30d
+msgctxt "discussions->content_issues->filters->reported->30d"
 msgid "Last 30 Days"
 msgstr "Els darrers 30 dies"
 
@@ -8044,6 +8333,15 @@ msgstr "En qualsevol moment"
 msgctxt "discussions->content_issues->filters->reported->label"
 msgid "Reported"
 msgstr "Notificat"
+
+#: discussions-%3Econtent_issues-%3Efilters-%3Ereporter
+msgid "Reporter"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Efilters-%3Erights_holder
+msgctxt "discussions->content_issues->filters->rights_holder"
+msgid "From Rights Holders"
+msgstr ""
 
 #: discussions-%3Econtent_issues-%3Efilters-%3Eunanswered
 msgctxt "discussions->content_issues->filters->unanswered"
@@ -8094,6 +8392,422 @@ msgstr ""
 "Tancat per inactivitat: ningú no hi ha respost des de fa %{years} anys. "
 "Responeu-hi per reobrir-lo si el problema encara persisteix."
 
+#: discussions-%3Econtent_issues-%3Equick-%3Eactions-%3Edelete_duplicate
+msgid "Delete Duplicate"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eactions-%3Edelete_images
+msgid "Delete Images"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eactions-%3Elock_fields
+msgid "Lock Fields"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eactions-%3Emerge_duplicate
+msgid "Merge Duplicate"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eall_episodes
+msgctxt "discussions->content_issues->quick->all_episodes"
+msgid "All episodes"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eall_kinds
+msgid "All kinds"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Ebrowse_episode
+msgid "Episode"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Ebrowse_kind
+msgid "Kind"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Ebrowse_part
+msgctxt "discussions->content_issues->quick->browse_part"
+msgid "Show"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Echanged
+msgid "Changed %{date} by %{username}"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Echosen-%3Eone
+msgid "%{count} image chosen"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Echosen-%3Eother
+msgid "%{count} images chosen"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eclose
+msgid "Close the report as fixed"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Edelete_this
+msgid "Delete this one"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Edialogs-%3Edelete_duplicate
+msgid ""
+"Choose the one to delete. Its creator is told it was a duplicate of the "
+"other."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Edialogs-%3Edelete_images
+msgid ""
+"Those the report or its replies link to, or any of the entry's, by season, "
+"episode or kind. Each is deleted from the entry it's on, and recorded on its "
+"changes."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Edialogs-%3Elock_fields
+msgid ""
+"Only moderators can change a locked field. Those changed in the last 90 days "
+"are first."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Edialogs-%3Emerge_duplicate
+msgid "Choose the one to merge away. Its titles move to the other."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Edone-%3Edelete_duplicate
+msgid "Deleted %{deleted} as a duplicate of %{kept}."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Edone-%3Edelete_images-%3Eone
+msgid "Deleted the image %{names}."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Edone-%3Edelete_images-%3Eother
+msgid "Deleted %{count} images: %{names}."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Edone-%3Elock_fields
+msgid "Locked %{names} to moderators."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Edone-%3Emerge_duplicate
+msgid "Merged %{merged} into %{kept}."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eepisode
+msgid "S%{season} E%{episode}"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eerrors-%3Eaction
+msgid "That can't be done to this report."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eerrors-%3Eclosed
+msgctxt "discussions->content_issues->quick->errors->closed"
+msgid "The content issue is closed."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eerrors-%3Efailed
+msgid "It couldn't be done."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eerrors-%3Efields
+msgid "Choose the fields to lock."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eerrors-%3Eimages
+msgid "Choose the images to delete."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eerrors-%3Eother_entry
+msgctxt "discussions->content_issues->quick->errors->other_entry"
+msgid "Link to the entry it duplicates."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eerrors-%3Eother_entry_unknown
+msgid "That isn't a link to another entry of the same kind."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eerrors-%3Esame_entry
+msgid "That's the entry reported. Link to the one it duplicates."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Eadult_status
+msgctxt "discussions->content_issues->quick->fields->adult_status"
+msgid "Adult"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Ebiography
+msgctxt "discussions->content_issues->quick->fields->biography"
+msgid "Biography"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Ebirthday
+msgctxt "discussions->content_issues->quick->fields->birthday"
+msgid "Birthday"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Ebudget
+msgctxt "discussions->content_issues->quick->fields->budget"
+msgid "Budget"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Ecreated_by
+msgctxt "discussions->content_issues->quick->fields->created_by"
+msgid "Created By"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Edeathday
+msgctxt "discussions->content_issues->quick->fields->deathday"
+msgid "Day of Death"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Eepisode_run_time
+msgctxt "discussions->content_issues->quick->fields->episode_run_time"
+msgid "Runtime"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Egender
+msgctxt "discussions->content_issues->quick->fields->gender"
+msgid "Gender"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Egenres
+msgctxt "discussions->content_issues->quick->fields->genres"
+msgid "Genres"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Ehomepage
+msgctxt "discussions->content_issues->quick->fields->homepage"
+msgid "Homepage"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Ekeywords
+msgctxt "discussions->content_issues->quick->fields->keywords"
+msgid "Keywords"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Eknown_for_department
+msgctxt "discussions->content_issues->quick->fields->known_for_department"
+msgid "Known For"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Elanguages
+msgctxt "discussions->content_issues->quick->fields->languages"
+msgid "Languages"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Ename
+msgctxt "discussions->content_issues->quick->fields->name"
+msgid "Name"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Enetwork
+msgctxt "discussions->content_issues->quick->fields->network"
+msgid "Networks"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Eorigin_country
+msgctxt "discussions->content_issues->quick->fields->origin_country"
+msgid "Origin Country"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Eoriginal_name
+msgctxt "discussions->content_issues->quick->fields->original_name"
+msgid "Original Name"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Eoverview
+msgctxt "discussions->content_issues->quick->fields->overview"
+msgid "Overview"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Eplace_of_birth
+msgctxt "discussions->content_issues->quick->fields->place_of_birth"
+msgid "Place of Birth"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Eproduction_companies
+msgctxt "discussions->content_issues->quick->fields->production_companies"
+msgid "Production Companies"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Eproduction_countries
+msgctxt "discussions->content_issues->quick->fields->production_countries"
+msgid "Production Countries"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Erevenue
+msgctxt "discussions->content_issues->quick->fields->revenue"
+msgid "Revenue"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Eruntime
+msgctxt "discussions->content_issues->quick->fields->runtime"
+msgid "Runtime"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Espoken_languages
+msgctxt "discussions->content_issues->quick->fields->spoken_languages"
+msgid "Spoken Languages"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Estatus
+msgctxt "discussions->content_issues->quick->fields->status"
+msgid "Status"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Etitle
+msgctxt "discussions->content_issues->quick->fields->title"
+msgid "Original Title"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Etranslated_title
+msgctxt "discussions->content_issues->quick->fields->translated_title"
+msgid "Title"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Efields-%3Etype
+msgctxt "discussions->content_issues->quick->fields->type"
+msgid "Type"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eimage_kinds-%3Ebackdrop
+msgctxt "discussions->content_issues->quick->image_kinds->backdrop"
+msgid "Backdrop"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eimage_kinds-%3Elogo
+msgctxt "discussions->content_issues->quick->image_kinds->logo"
+msgid "Logo"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eimage_kinds-%3Eposter
+msgctxt "discussions->content_issues->quick->image_kinds->poster"
+msgid "Poster"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eimage_kinds-%3Eprofile
+msgid "Profile"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eimage_kinds-%3Estill
+msgid "Still"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eimage_kinds-%3Etitle_logo
+msgctxt "discussions->content_issues->quick->image_kinds->title_logo"
+msgid "Logo"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Ekind_filters-%3Ebackdrop
+msgctxt "discussions->content_issues->quick->kind_filters->backdrop"
+msgid "Backdrops"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Ekind_filters-%3Elogo
+msgctxt "discussions->content_issues->quick->kind_filters->logo"
+msgid "Logos"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Ekind_filters-%3Eposter
+msgctxt "discussions->content_issues->quick->kind_filters->poster"
+msgid "Posters"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Elabel
+msgid "Quick Fix"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Elinked
+msgid "Linked in the report"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Elinked_reply
+msgid "Linked in %{username}'s reply, %{date}"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Elocked
+msgid "Locked"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Emedia_search
+msgid "Open in Media Search"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Emerge_this
+msgid "Merge this one away"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Emessage
+msgid "Add to the reply (optional)"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Emoderator_note
+msgid "A note for its creator (optional)"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eno_images
+msgid "There are no images here."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eother_entry
+msgid "The entry it duplicates (link or TMDB ID)"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Ereported
+msgctxt "discussions->content_issues->quick->reported"
+msgid "Reported"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eseason
+msgid "Season %{number}"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Eseason_own
+msgid "The season's own"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Etruncated
+msgid ""
+"Showing %{shown} of %{total}. Narrow them down by season, episode or kind."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Evotes-%3Eone
+msgctxt "discussions->content_issues->quick->votes->one"
+msgid "%{count} vote"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Equick-%3Evotes-%3Eother
+msgctxt "discussions->content_issues->quick->votes->other"
+msgid "%{count} votes"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Ereporter-%3Eclosed
+msgctxt "discussions->content_issues->reporter->closed"
+msgid "Closed"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Ereporter-%3Eeveryone
+msgid "Show everyone's reports"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Ereporter-%3Efixed_share
+msgid "%{percent} of those closed with a reason"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Ereporter-%3Eopen
+msgctxt "discussions->content_issues->reporter->open"
+msgid "Open"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Ereporter-%3Ereports
+msgid "Reports"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Ereporter-%3Eunknown
+msgid "Nobody is called %{username}."
+msgstr ""
+
 #: discussions-%3Econtent_issues-%3Eresolutions-%3Ealready_fixed
 msgid "Already Fixed"
 msgstr "Ja s'ha resolt"
@@ -8115,6 +8829,14 @@ msgstr "No és una incidència"
 msgid "Stale"
 msgstr "Inactiu"
 
+#: discussions-%3Econtent_issues-%3Erights_holder-%3Ebadge
+msgid "Rights Holder"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Erights_holder-%3Etitle
+msgid "Its reporter says they hold the rights, or represent whoever does."
+msgstr ""
+
 #: discussions-%3Econtent_issues-%3Esorts-%3Eactive
 msgid "Recently Active"
 msgstr "Actiu recentment"
@@ -8134,6 +8856,149 @@ msgstr "S'està esperant la confirmació"
 #: discussions-%3Econtent_issues-%3Estates-%3Eneeds_info
 msgid "Needs Info"
 msgstr "Cal informació"
+
+#: discussions-%3Econtent_issues-%3Estats-%3Eages
+msgid "How Long the Open Reports Have Waited"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Eages_list-%3E1y
+msgid "90 days to a year"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Eages_list-%3E30d
+msgid "Under 30 days"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Eages_list-%3E90d
+msgid "30 to 90 days"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Eages_list-%3Eolder
+msgid "Over a year"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Echange-%3Edown
+msgid "%{count} fewer than last week"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Echange-%3Esame
+msgid "As many as last week"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Echange-%3Eup
+msgid "%{count} more than last week"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Eclosed
+msgctxt "discussions->content_issues->stats->closed"
+msgid "Closed"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Eclosed_share
+msgid "%{percent} closed"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Eclosed_week
+msgid "Closed This Week"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Eleaders
+msgctxt "discussions->content_issues->stats->leaders"
+msgid "Leaderboard"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Eno_reason
+msgid "Closed Without a Reason"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Enobody
+msgid "Nobody yet."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Enone_closed
+msgid "None closed yet."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Eopen
+msgctxt "discussions->content_issues->stats->open"
+msgid "Open"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Eopen_at_end
+msgid "Open at the week's end"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Eperiods-%3E30d
+msgctxt "discussions->content_issues->stats->periods->30d"
+msgid "Last 30 Days"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Eperiods-%3Eall
+msgid "All Time"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Ereported
+msgctxt "discussions->content_issues->stats->reported"
+msgid "Reported"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Ereported_week
+msgid "Reported This Week"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Ereporters
+msgid "Top Reporters"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Ereports-%3Eone
+msgctxt "discussions->content_issues->stats->reports->one"
+msgid "%{formatted} report"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Ereports-%3Eother
+msgctxt "discussions->content_issues->stats->reports->other"
+msgid "%{formatted} reports"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Ereports_fixed
+msgid "%{count} reports · %{fixed} fixed"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Eresolutions
+msgid "Closed in the Last 30 Days"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Eresolved
+msgid "%{count} resolved"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Eresolvers
+msgid "Top Resolvers"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Eresolvers_note
+msgid ""
+"A fix counts for whoever marked it fixed; anything else for whoever closed "
+"it."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Estale
+msgid "and %{count} closed as stale"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Etotal
+msgid "All Reports"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Eundated
+msgid ""
+"Reports kept when they closed only from the week of %{date}, so the weeks "
+"before it show only what was reported."
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Estats-%3Eweeks
+msgid "The Last %{count} Weeks"
+msgstr ""
 
 #: discussions-%3Econtent_issues-%3Esummary-%3Eall_newest
 msgid "See all, newest first"
@@ -8156,6 +9021,16 @@ msgctxt "discussions->content_issues->summary->open"
 msgid "Open"
 msgstr "Obert"
 
+#: discussions-%3Econtent_issues-%3Esummary-%3Estats
+msgctxt "discussions->content_issues->summary->stats"
+msgid "Stats"
+msgstr ""
+
+#: discussions-%3Econtent_issues-%3Esummary-%3Erights_holder
+msgctxt "discussions->content_issues->summary->rights_holder"
+msgid "From Rights Holders"
+msgstr ""
+
 #: discussions-%3Econtent_issues-%3Esummary-%3Eunanswered
 msgctxt "discussions->content_issues->summary->unanswered"
 msgid "No Replies Yet"
@@ -8172,6 +9047,11 @@ msgstr "Per element"
 #: discussions-%3Econtent_issues-%3Eviews-%3Elist
 msgid "List"
 msgstr "Llistat"
+
+#: discussions-%3Econtent_issues-%3Eviews-%3Estats
+msgctxt "discussions->content_issues->views->stats"
+msgid "Stats"
+msgstr ""
 
 #: discussions-%3Ediscussion_activity
 msgid "Discussion Activity"
@@ -8442,6 +9322,7 @@ msgid "Search open?"
 msgstr "La cerca està oberta?"
 
 #: discussions-%3Estatuses-%3Eclosed
+msgctxt "discussions->statuses->closed"
 msgid "Closed"
 msgstr "Tancat"
 
@@ -14762,6 +15643,7 @@ msgid "No movies have been added."
 msgstr "No s'hi han afegit pel·lícules."
 
 #: media-%3Ecollection-%3Eparts
+msgctxt "media->collection->parts"
 msgid "Parts"
 msgstr "Parts"
 
@@ -14856,6 +15738,7 @@ msgid "Parts (1 or more)"
 msgstr "Parts (1 o més)"
 
 #: media-%3Econtent_score-%3Emissing_data-%3Efields-%3Eposter
+msgctxt "media->content_score->missing_data->fields->poster"
 msgid "Poster"
 msgstr "Pòster"
 
@@ -15295,7 +16178,7 @@ msgstr "És per a adults?"
 #: media-%3Emovie-%3Eedit-%3Eadult-%3Estatus-%3Enone
 msgctxt "media->movie->edit->adult->status->none"
 msgid "None"
-msgstr "Cap"
+msgstr "No"
 
 #: media-%3Emovie-%3Eedit-%3Eadult-%3Estatus-%3Ehardcore
 msgid "Hardcore"
@@ -16030,6 +16913,86 @@ msgctxt "media->tv_episode->edit->guest_stars->no_records"
 msgid "No guest stars have been added."
 msgstr "No s'hi han afegit estrelles convidades."
 
+#: media-%3Etv_episode-%3Eedit-%3Eparts-%3Eadd
+msgid "Add Part"
+msgstr ""
+
+#: media-%3Etv_episode-%3Eedit-%3Eparts-%3Ein_episode_group
+msgid ""
+"Part %{part_number} is in the episode group \"%{name}\", so it can't be "
+"removed until it's taken out of the group."
+msgstr ""
+
+#: media-%3Etv_episode-%3Eedit-%3Eparts-%3Eintro
+msgid ""
+"Split an episode that aired as one but is made of separate stories or "
+"segments, like a half-hour episode with two 11-minute segments. Each part "
+"has its own runtime, and can have its own name and overview."
+msgstr ""
+
+#: media-%3Etv_episode-%3Eedit-%3Eparts-%3Elocked
+msgid ""
+"The parts are locked: their names and overviews can be changed, but no part "
+"can be added, removed or moved, and their runtimes can't be changed."
+msgstr ""
+
+#: media-%3Etv_episode-%3Eedit-%3Eparts-%3Elocked_error
+msgid ""
+"The parts are locked, so they can't be added, removed or reordered, and "
+"their runtimes can't be changed."
+msgstr ""
+
+#: media-%3Etv_episode-%3Eedit-%3Eparts-%3Ename_label
+msgid "Name (%{language})"
+msgstr ""
+
+#: media-%3Etv_episode-%3Eedit-%3Eparts-%3Enav
+msgctxt "media->tv_episode->edit->parts->nav"
+msgid "Parts"
+msgstr ""
+
+#: media-%3Etv_episode-%3Eedit-%3Eparts-%3Enone
+msgid "This episode isn't split into parts."
+msgstr ""
+
+#: media-%3Etv_episode-%3Eedit-%3Eparts-%3Eoverview_label
+msgid "Overview (%{language})"
+msgstr ""
+
+#: media-%3Etv_episode-%3Eedit-%3Eparts-%3Eoverview_placeholder
+msgid "The episode's overview"
+msgstr ""
+
+#: media-%3Etv_episode-%3Eedit-%3Eparts-%3Eremove
+msgid "Remove part"
+msgstr ""
+
+#: media-%3Etv_episode-%3Eedit-%3Eparts-%3Ereorder
+msgid "Move part %{part_number}: drag it, or press ↑ or ↓"
+msgstr ""
+
+#: media-%3Etv_episode-%3Eedit-%3Eparts-%3Eruntime_label
+msgid "Runtime (minutes)"
+msgstr ""
+
+#: media-%3Etv_episode-%3Eedit-%3Eparts-%3Esplit
+msgid "Split into Parts"
+msgstr ""
+
+#: media-%3Etv_episode-%3Eedit-%3Eparts-%3Eunsplit
+msgid "Remove All Parts"
+msgstr ""
+
+#: media-%3Etv_episode-%3Eedit-%3Eparts-%3Eunsplit_confirm
+msgid ""
+"The parts, and their names and overviews in every language, will be removed "
+"when you save. Continue?"
+msgstr ""
+
+#: media-%3Etv_episode-%3Eedit-%3Eparts-%3Euse_suggested_name
+msgid "Use suggested name"
+msgstr ""
+
 #: media-%3Etv_episode-%3Eedit-%3Escreened_as_part_of_season
 msgid "Yes, as part of season"
 msgstr "Sí, com a part d'una temporada"
@@ -16134,6 +17097,23 @@ msgstr "Episodi següent"
 #: media-%3Etv_episode-%3Eepisode_selector-%3Eprevious_episode
 msgid "Previous Episode"
 msgstr "Episodi anterior"
+
+#: media-%3Etv_episode-%3Eparts-%3Ecount-%3Eone
+msgid "%{count} part"
+msgstr ""
+
+#: media-%3Etv_episode-%3Eparts-%3Ecount-%3Eother
+msgid "%{count} parts"
+msgstr ""
+
+#: media-%3Etv_episode-%3Eparts-%3Eheading
+msgctxt "media->tv_episode->parts->heading"
+msgid "Parts"
+msgstr ""
+
+#: media-%3Etv_episode-%3Eparts-%3Epart_label
+msgid "Part %{part_number}"
+msgstr ""
 
 #: media-%3Etv_episode-%3Especial_type-%3Ebehind_the_scenes
 msgctxt "media->tv_episode->special_type->behind_the_scenes"
@@ -16413,6 +17393,7 @@ msgid "Add to group"
 msgstr "Afegeix al grup"
 
 #: media-%3Etv_show-%3Eedit-%3Eepisode_groups-%3Eepisodes-%3Eall_episodes
+msgctxt "media->tv_show->edit->episode_groups->episodes->all_episodes"
 msgid "All episodes"
 msgstr "Tots els episodis"
 
@@ -16436,6 +17417,10 @@ msgstr ""
 msgid "In this group"
 msgstr "En aquest grup"
 
+#: media-%3Etv_show-%3Eedit-%3Eepisode_groups-%3Eepisodes-%3Ein_other_group
+msgid "In %{group}"
+msgstr ""
+
 #: media-%3Etv_show-%3Eedit-%3Eepisode_groups-%3Eepisodes-%3Eno_matches
 msgid "No episodes match this name."
 msgstr "Cap episodi no coincideix amb aquest nom."
@@ -16451,6 +17436,14 @@ msgstr "Tots els episodis ja es troben en aquest grup d'episodis."
 #: media-%3Etv_show-%3Eedit-%3Eepisode_groups-%3Eepisodes-%3Eseparate_from_previous
 msgid "Separate from previous"
 msgstr "Separa de l'anterior"
+
+#: media-%3Etv_show-%3Eedit-%3Eepisode_groups-%3Eepisodes-%3Eshow_elsewhere
+msgid "Show the ones in other groups (%{count})"
+msgstr ""
+
+#: media-%3Etv_show-%3Eedit-%3Eepisode_groups-%3Eepisodes-%3Esplit_into_parts
+msgid "Split into its parts"
+msgstr ""
 
 #: media-%3Etv_show-%3Eedit-%3Eepisode_groups-%3Egrid-%3Eepisodes
 msgctxt "media->tv_show->edit->episode_groups->grid->episodes"
@@ -16820,6 +17813,11 @@ msgstr "Regions restingides"
 #: media-%3Evideo-%3Etags
 msgid "Tags"
 msgstr "Etiquetes"
+
+#: media-%3Evideo-%3Eview_all
+msgctxt "media->video->view_all"
+msgid "View All"
+msgstr ""
 
 #: media-%3Ewizard-%3Eaward_details
 msgctxt "media->wizard->award_details"
@@ -17463,6 +18461,7 @@ msgid "View"
 msgstr "Visualitza"
 
 #: notifications-%3Eview_all
+msgctxt "notifications->view_all"
 msgid "View All"
 msgstr "Mostra-ho tot"
 
@@ -17625,10 +18624,12 @@ msgid "%{count} translations"
 msgstr "%{count} traduccions"
 
 #: number_of_votes-%3Eone
+msgctxt "number_of_votes->one"
 msgid "%{count} vote"
 msgstr "%{count} vot"
 
 #: number_of_votes-%3Eother
+msgctxt "number_of_votes->other"
 msgid "%{count} votes"
 msgstr "%{count} vots"
 
@@ -17793,6 +18794,11 @@ msgstr "Visualitzeu %{name} a %{provider_name}"
 msgid "Rent %{name} on %{provider_name}"
 msgstr "Lloga %{name} a %{provider_name}"
 
+#: ott-%3Ewhere_to_watch
+msgctxt "ott->where_to_watch"
+msgid "Where to Watch"
+msgstr ""
+
 #: pagination-%3Ecurrently_on
 msgid "Currently on page %{current_page} of %{total_pages}"
 msgstr "Pàgina %{current_page} de %{total_pages}"
@@ -17871,7 +18877,7 @@ msgstr "— %{job}"
 
 #: popularity-%3Echange_30_days
 msgid "30 Day Change"
-msgstr "Canvi de 30 dies"
+msgstr "Canvi en 30 dies"
 
 #: popularity-%3Ecurrent_rank
 msgid "Current Rank"
@@ -17923,7 +18929,7 @@ msgstr "Com ha variat, dia a dia, la popularitat de %{name} a TMDB."
 
 #: popularity-%3Epeak_rank
 msgid "Peak Rank"
-msgstr "Rang màxim"
+msgstr "Millor posició"
 
 #: popularity-%3Eranges-%3E30
 msgid "30 Days"
@@ -17980,6 +18986,7 @@ msgid "https://www.themoviedb.org/movie/550"
 msgstr "https://www.themoviedb.org/movie/550"
 
 #: report-%3Eerrors-%3Eduplicate_missing
+msgctxt "report->errors->duplicate_missing"
 msgid "Link to the entry it duplicates."
 msgstr "Enllaç a l'entrada duplicada."
 
@@ -18009,6 +19016,43 @@ msgstr "Trieu la mena de problema."
 #: report-%3Eprivate_note
 msgid "Only you and the moderators will see this report."
 msgstr "Només vós veureu aquest informe, juntament amb els moderadors."
+
+#: report-%3Erights_holder-%3Ecompany
+msgid "I represent this company"
+msgstr ""
+
+#: report-%3Erights_holder-%3Econfirm
+msgid ""
+"Confirm you're making this report as the rights holder, or on their behalf. "
+"A moderator may ask you to show it, and claiming it falsely can get your "
+"account restricted."
+msgstr ""
+
+#: report-%3Erights_holder-%3Econfirm_button
+msgid "I'm the Rights Holder"
+msgstr ""
+
+#: report-%3Erights_holder-%3Econfirm_title
+msgid "Are you the rights holder?"
+msgstr ""
+
+#: report-%3Erights_holder-%3Enetwork
+msgid "I represent this network"
+msgstr ""
+
+#: report-%3Erights_holder-%3Eperson
+msgid "I am this person, or represent them"
+msgstr ""
+
+#: report-%3Erights_holder-%3Eprivate
+msgid ""
+"Your report will be private: only you and the moderators will see it, unless "
+"you make it public."
+msgstr ""
+
+#: report-%3Erights_holder-%3Etitle
+msgid "I hold the rights to this title, or represent whoever does"
+msgstr ""
 
 #: reset_password_text
 msgid "Enter your username below to start the password reset process."
@@ -19371,6 +20415,10 @@ msgctxt "vibes->rating->label"
 msgid "Rating"
 msgstr "Valoració"
 
+#: vibes-%3Erating-%3Epick
+msgid "Pick a rating"
+msgstr ""
+
 #: vibes-%3Erating-%3Eprompt
 msgid "What did you think of %{title}?"
 msgstr "Què en penseu de %{title}?"
@@ -19515,6 +20563,10 @@ msgstr "Popular"
 #: videos-%3Erefresh_from_youtube
 msgid "Refresh from YouTube"
 msgstr "Actualitza des de YouTube"
+
+#: videos-%3Esearch_youtube
+msgid "Search YouTube"
+msgstr ""
 
 #: videos-%3Etypes-%3EBehind+the+Scenes
 msgctxt "videos->types->Behind the Scenes"
