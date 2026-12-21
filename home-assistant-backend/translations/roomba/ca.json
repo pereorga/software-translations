@@ -24,12 +24,26 @@
                 "data": {
                     "host": "Amfitri\u00f3"
                 },
+                "data_description": {
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP del Roomba o Braava."
+                },
                 "description": "No s'ha descobert cap Roomba o Braava a la teva xarxa.",
                 "title": "Connecta't al dispositiu manualment"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Amfitri\u00f3"
+                },
+                "data_description": {
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP del Roomba o Braava."
+                }
             },
             "user": {
                 "data": {
                     "host": "Amfitri\u00f3"
+                },
+                "data_description": {
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP del Roomba o Braava."
                 },
                 "description": "Selecciona un/a Roomba o Braava.",
                 "title": "Connexi\u00f3 autom\u00e0tica amb el dispositiu"
@@ -52,11 +66,23 @@
             "canceled_missions": {
                 "name": "Missions cancel\u00b7lades"
             },
+            "dock_tank_level": {
+                "name": "Nivell del dip\u00f2sit de la base"
+            },
             "failed_missions": {
                 "name": "Missions fallides"
             },
+            "last_mission": {
+                "name": "Hora d'inici de l'\u00faltima missi\u00f3"
+            },
+            "scrubs_count": {
+                "name": "Fregades"
+            },
             "successful_missions": {
                 "name": "Missions exitoses"
+            },
+            "tank_level": {
+                "name": "Nivell del dip\u00f2sit"
             },
             "total_cleaned_area": {
                 "name": "Superf\u00edcie total netejada"
@@ -67,6 +93,32 @@
             "total_missions": {
                 "name": "Missions totals"
             }
+        }
+    },
+    "exceptions": {
+        "cannot_connect": {
+            "message": "No s'ha pogut connectar amb el Roomba a {host}"
+        },
+        "empty_regions": {
+            "message": "L'ordre {command} necessita almenys una regi\u00f3. Una llista de regions buida faria que el robot neteg\u00e9s tota la casa."
+        },
+        "invalid_fan_speed": {
+            "message": "Velocitat del ventilador {fan_speed} inv\u00e0lida. S'esperava una d'aquestes: {fan_speeds}."
+        },
+        "invalid_fan_speed_format": {
+            "message": "Velocitat del ventilador {fan_speed} inv\u00e0lida. S'esperava el format comportament-quantitat de polvoritzaci\u00f3, per exemple Standard-1."
+        },
+        "invalid_mop_behavior": {
+            "message": "Comportament de la baieta {behavior} inv\u00e0lid. S'esperava un d'aquests: {behaviors}."
+        },
+        "invalid_spray_amount": {
+            "message": "Quantitat de polvoritzaci\u00f3 {spray_amount} inv\u00e0lida. S'esperava una d'aquestes: {spray_amounts}."
+        },
+        "not_connected": {
+            "message": "No s'ha pogut enviar l'ordre perqu\u00e8 el robot no est\u00e0 connectat."
+        },
+        "spray_amount_not_a_number": {
+            "message": "Quantitat de polvoritzaci\u00f3 {spray_amount} inv\u00e0lida. S'esperava un nombre enter."
         }
     }
 }

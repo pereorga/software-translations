@@ -1,8 +1,13 @@
 {
+    "application_credentials": {
+        "description": "Per poder iniciar la sessi\u00f3 a Withings, cal un ID de client i un secret. Per obtenir-los, segueix aquests passos.\n\n1. Ves al [Withings Developer Dashboard]({developer_dashboard_url}) i assegura't de seleccionar el Public Cloud.\n1. Inicia la sessi\u00f3 amb el teu compte de Withings.\n1. Selecciona **Create an application**.\n1. Marca la casella de **Public API integration**.\n1. Selecciona **Development** com a entorn de destinaci\u00f3.\n1. Introdueix el nom i la descripci\u00f3 de l'aplicaci\u00f3 que vulguis.\n1. Introdueix `{redirect_url}` com a URL registrada. Assegura't de no pr\u00e9mer el bot\u00f3 per provar-la.\n1. Introdueix l'ID de client i el secret, que ara ja estan disponibles."
+    },
     "config": {
         "abort": {
             "already_configured": "Configuraci\u00f3 de perfil actualitzada.",
-            "missing_configuration": "El component no est\u00e0 configurat. Mira'n la documentaci\u00f3."
+            "missing_configuration": "El component no est\u00e0 configurat. Mira'n la documentaci\u00f3.",
+            "unique_id_mismatch": "El compte autenticat no coincideix amb el compte d'aquesta entrada. Inicia la sessi\u00f3 amb el compte correcte.",
+            "wrong_account": "El compte autenticat no coincideix amb el compte que s'ha de tornar a autenticar. Inicia la sessi\u00f3 amb el compte correcte."
         },
         "create_entry": {
             "default": "Autenticaci\u00f3 exitosa amb Withings."
@@ -14,6 +19,9 @@
             "user": "Afegeix compte"
         },
         "step": {
+            "oauth_discovery": {
+                "description": "Home Assistant ha trobat un dispositiu Withings a la teva xarxa. Tingues en compte que la configuraci\u00f3 de Withings \u00e9s m\u00e9s complicada que la de moltes altres integracions. Prem **Envia** per continuar configurant Withings."
+            },
             "pick_implementation": {
                 "data": {
                     "implementation": "Credencials d'aplicaci\u00f3"
@@ -68,11 +76,20 @@
             "activity_total_calories_burnt_today": {
                 "name": "Calories cremades avui"
             },
+            "apnea_hypopnea_index": {
+                "name": "\u00cdndex d'apnea-hipopnea"
+            },
             "average_heart_rate": {
                 "name": "Freq\u00fc\u00e8ncia card\u00edaca mitjana"
             },
             "average_respiratory_rate": {
                 "name": "Freq\u00fc\u00e8ncia respirat\u00f2ria mitjana"
+            },
+            "awake_after_sleep_onset": {
+                "name": "Temps despert despr\u00e9s d'adormir-se"
+            },
+            "basal_metabolic_rate": {
+                "name": "Taxa metab\u00f2lica basal"
             },
             "battery": {
                 "name": "Bateria",
@@ -97,20 +114,65 @@
             "diastolic_blood_pressure": {
                 "name": "Pressi\u00f3 arterial diast\u00f2lica"
             },
+            "electrodermal_activity_feet": {
+                "name": "Activitat electrod\u00e8rmica dels peus"
+            },
+            "electrodermal_activity_left_foot": {
+                "name": "Activitat electrod\u00e8rmica del peu esquerre"
+            },
+            "electrodermal_activity_right_foot": {
+                "name": "Activitat electrod\u00e8rmica del peu dret"
+            },
             "extracellular_water": {
                 "name": "Aigua extracel\u00b7lular"
             },
             "fat_free_mass": {
                 "name": "Massa lliure de greixos"
             },
+            "fat_free_mass_for_segments_left_arm": {
+                "name": "Massa lliure de greixos al bra\u00e7 esquerre"
+            },
+            "fat_free_mass_for_segments_left_leg": {
+                "name": "Massa lliure de greixos a la cama esquerra"
+            },
+            "fat_free_mass_for_segments_right_arm": {
+                "name": "Massa lliure de greixos al bra\u00e7 dret"
+            },
+            "fat_free_mass_for_segments_right_leg": {
+                "name": "Massa lliure de greixos a la cama dreta"
+            },
+            "fat_free_mass_for_segments_torso": {
+                "name": "Massa lliure de greixos al tors"
+            },
             "fat_mass": {
                 "name": "Massa greixosa"
+            },
+            "fat_mass_for_segments_left_arm": {
+                "name": "Massa greixosa al bra\u00e7 esquerre"
+            },
+            "fat_mass_for_segments_left_leg": {
+                "name": "Massa greixosa a la cama esquerra"
+            },
+            "fat_mass_for_segments_right_arm": {
+                "name": "Massa greixosa al bra\u00e7 dret"
+            },
+            "fat_mass_for_segments_right_leg": {
+                "name": "Massa greixosa a la cama dreta"
+            },
+            "fat_mass_for_segments_torso": {
+                "name": "Massa greixosa al tors"
             },
             "fat_ratio": {
                 "name": "Proporci\u00f3 de greixos"
             },
             "heart_pulse": {
                 "name": "Pols card\u00edac"
+            },
+            "heart_rate_variability_end": {
+                "name": "Variabilitat de la freq\u00fc\u00e8ncia card\u00edaca al final del son"
+            },
+            "heart_rate_variability_start": {
+                "name": "Variabilitat de la freq\u00fc\u00e8ncia card\u00edaca a l'inici del son"
             },
             "height": {
                 "name": "Al\u00e7ada"
@@ -130,6 +192,9 @@
             "maximum_respiratory_rate": {
                 "name": "Freq\u00fc\u00e8ncia respirat\u00f2ria m\u00e0xima"
             },
+            "metabolic_age": {
+                "name": "Edat metab\u00f2lica"
+            },
             "minimum_heart_rate": {
                 "name": "Freq\u00fc\u00e8ncia card\u00edaca m\u00ednima"
             },
@@ -139,14 +204,38 @@
             "muscle_mass": {
                 "name": "Massa muscular"
             },
+            "muscle_mass_for_segments_left_arm": {
+                "name": "Massa muscular al bra\u00e7 esquerre"
+            },
+            "muscle_mass_for_segments_left_leg": {
+                "name": "Massa muscular a la cama esquerra"
+            },
+            "muscle_mass_for_segments_right_arm": {
+                "name": "Massa muscular al bra\u00e7 dret"
+            },
+            "muscle_mass_for_segments_right_leg": {
+                "name": "Massa muscular a la cama dreta"
+            },
+            "muscle_mass_for_segments_torso": {
+                "name": "Massa muscular al tors"
+            },
+            "out_of_bed_count": {
+                "name": "Sortides del llit"
+            },
             "pulse_wave_velocity": {
                 "name": "Velocitat de l'ona de pols"
             },
             "rem_sleep": {
                 "name": "Son REM"
             },
+            "rem_sleep_phase_count": {
+                "name": "Fases de son REM"
+            },
             "skin_temperature": {
                 "name": "Temperatura de la pell"
+            },
+            "sleep_efficiency": {
+                "name": "Efici\u00e8ncia del son"
             },
             "sleep_goal": {
                 "name": "Objectiu de son"
@@ -169,14 +258,23 @@
             "systolic_blood_pressure": {
                 "name": "Pressi\u00f3 arterial sist\u00f2lica"
             },
+            "time_in_bed": {
+                "name": "Temps al llit"
+            },
             "time_to_sleep": {
                 "name": "Hora de dormir"
             },
             "time_to_wakeup": {
                 "name": "Hora de despertar-se"
             },
+            "total_sleep_time": {
+                "name": "Temps total de son"
+            },
             "vascular_age": {
                 "name": "Edat vascular"
+            },
+            "visceral_fat_index": {
+                "name": "\u00cdndex de greix visceral"
             },
             "vo2_max": {
                 "name": "VO2 m\u00e0x"
@@ -211,52 +309,172 @@
             "workout_type": {
                 "name": "\u00daltim tipus d'entrenament",
                 "state": {
+                    "aerobics": "Aer\u00f2bic",
+                    "aqua_aerobics": "Aquaer\u00f2bic",
+                    "archery": "Tir amb arc",
+                    "athletics": "Atletisme",
+                    "australian_rules_football": "Futbol australi\u00e0",
+                    "baby_wearing": "Portar un nad\u00f3",
+                    "backcountry_skiing": "Esqu\u00ed de travessa",
                     "badminton": "B\u00e0dminton",
+                    "balance_drills": "Exercicis d'equilibri",
+                    "barre": "Barre",
                     "baseball": "Beisbol",
+                    "baseball_training": "Entrenament de beisbol",
                     "basket_ball": "B\u00e0squet",
+                    "beach_volleyball": "V\u00f2lei platja",
+                    "biathlon": "Biatl\u00f3",
                     "bicycling": "Bicicleta",
+                    "billiards": "Billar",
                     "bmx": "BMX",
+                    "bocce": "Bocce",
+                    "bodyboard": "Bodyboard",
+                    "bouldering": "Escalada en bloc",
+                    "bowling": "Bitlles",
                     "boxing": "Boxa",
+                    "breaking": "Breaking",
+                    "breathing_exercises": "Exercicis de respiraci\u00f3",
                     "calisthenics": "Cal\u00b7list\u00e8nia",
+                    "canoeing": "Pirag\u00fcisme",
+                    "cheerleading": "Animaci\u00f3 esportiva",
+                    "chores": "Tasques dom\u00e8stiques",
+                    "cleaning": "Neteja",
                     "climbing": "Escalada",
+                    "cold_plunge": "Immersi\u00f3 en aigua freda",
+                    "cooking": "Cuina",
+                    "cornhole": "Cornhole",
+                    "cricket": "Criquet",
+                    "crossfit": "CrossFit",
                     "dancing": "Ball",
+                    "darts": "Dards",
+                    "disc_golf": "Disc golf",
+                    "diving": "Busseig",
+                    "dodgeball": "Dodgeball",
+                    "dog_walking": "Passejar el gos",
+                    "e_biking": "Bicicleta el\u00e8ctrica",
+                    "e_mountain_biking": "Bicicleta de muntanya el\u00e8ctrica",
                     "elliptical": "El\u00b7l\u00edptica",
                     "fencing": "Esgrima",
+                    "fishing": "Pesca",
+                    "fitness": "Fitness",
+                    "flamenco_dancing": "Ball flamenc",
                     "football": "Futbol",
+                    "frisbee": "Frisbee",
+                    "futsal": "Futbol sala",
+                    "gaming": "Videojocs",
                     "golf": "Golf",
+                    "gravel_biking": "Bicicleta gravel",
+                    "gymnastics": "Gimn\u00e0stica",
                     "handball": "Handbol",
+                    "handcycling": "Handbike",
+                    "hiit": "HIIT",
                     "hiking": "Senderisme",
+                    "hip_hop": "Hip-hop",
                     "hockey": "Hoquei",
                     "horse_riding": "Muntar a cavall",
+                    "hunting": "Ca\u00e7a",
                     "ice_hockey": "Hoquei sobre gel",
                     "ice_skating": "Patinatge sobre gel",
                     "indoor_cycling": "Ciclisme interior",
+                    "indoor_rowing": "Rem interior",
                     "indoor_running": "C\u00f3rrer interior",
                     "indoor_walk": "Caminar interior",
+                    "judo": "Judo",
+                    "jump_rope": "Saltar a corda",
+                    "karate": "Karate",
+                    "kayaking": "Caiac",
+                    "kickboxing": "Kickboxing",
+                    "kitesurfing": "Kitesurf",
+                    "lacrosse": "Lacrosse",
+                    "lasertag": "L\u00e0ser tag",
                     "lift_weights": "Peses",
                     "martial_arts": "Arts marcials",
+                    "match_day": "Dia de partit",
+                    "meditation": "Meditaci\u00f3",
+                    "mountain_biking": "Bicicleta de muntanya",
+                    "mountaineering": "Alpinisme",
+                    "muaythai": "Muay thai",
                     "multi_sport": "Multi esport",
+                    "netball": "Netball",
                     "no_activity": "Cap activitat",
+                    "nordic_skiing": "Esqu\u00ed n\u00f2rdic",
+                    "nordic_walking": "Marxa n\u00f2rdica",
                     "other": "Altre",
+                    "padel": "P\u00e0del",
+                    "paintball": "Paintball",
+                    "paragliding": "Parapent",
+                    "parkour": "Parkour",
+                    "pentathlon": "Pentatl\u00f3",
+                    "petanque": "Petanca",
+                    "pickleball": "Pickleball",
+                    "pilates": "Pilates",
+                    "public_speaking": "Parlar en p\u00fablic",
+                    "pushing_a_stroller": "Emp\u00e8nyer un cotxet",
+                    "pushing_a_wheelchair_running_pace": "Emp\u00e8nyer una cadira de rodes (ritme de cursa)",
+                    "pushing_a_wheelchair_walking_pace": "Emp\u00e8nyer una cadira de rodes (ritme de passeig)",
+                    "qigong": "Qigong",
+                    "racquetball": "Raquetbol",
+                    "resistance_band_training": "Entrenament amb bandes el\u00e0stiques",
+                    "roller_skiing": "Esqu\u00ed sobre rodes",
                     "rowing": "Rem",
+                    "rucking": "Rucking",
                     "rugby": "Rugbi",
                     "run": "C\u00f3rrer",
+                    "sailing": "Vela",
+                    "sauna": "Sauna",
+                    "scuba_diving": "Submarinisme",
+                    "seated_cardio": "Cardio en posici\u00f3 asseguda",
+                    "seated_strength": "For\u00e7a en posici\u00f3 asseguda",
+                    "skateboarding": "Monopat\u00ed",
                     "skating": "Patinatge",
                     "skiing": "Esqu\u00ed",
+                    "skydiving": "Paracaigudisme",
                     "snowboarding": "Snowboard",
+                    "snowshoeing": "Raquetes de neu",
                     "soccer": "Futbol",
+                    "softball": "Softbol",
+                    "spikeball": "Spikeball",
+                    "spinclass": "Classe de spinning",
+                    "sport_shooting": "Tir esportiu",
+                    "squash": "Esquaix",
+                    "stair_stepper": "Simulador d'escales",
+                    "standing_frame": "Bipedestador",
+                    "standup_paddleboarding": "P\u00e0del surf",
+                    "stretching": "Estiraments",
+                    "sumo_wrestling": "Sumo",
                     "surfing": "Surf",
                     "swimming": "Nataci\u00f3",
+                    "table_tennis": "Tennis de taula",
+                    "taekwondo": "Taekwondo",
+                    "tai_chi": "Tai-txi",
                     "tennis": "Tenis",
+                    "teqball": "Teqball",
+                    "toddler_wearing": "Portar un infant petit",
+                    "track_cycling": "Ciclisme en pista",
+                    "trail_running": "Curses de muntanya",
+                    "trampoline": "Trampol\u00ed",
+                    "triathlon": "Triatl\u00f3",
+                    "ultimate": "Ultimate frisbee",
+                    "velomobile": "Velom\u00f2bil",
                     "volley_ball": "Voleibol",
+                    "wakeboarding": "Wakeboard",
                     "walk": "Caminar",
+                    "walk_with_cane": "Caminar amb bast\u00f3",
+                    "walk_with_walker": "Caminar amb caminador",
+                    "water_skiing": "Esqu\u00ed aqu\u00e0tic",
                     "waterpolo": "Waterpolo",
                     "windsurfing": "Windsurf",
                     "wrestling": "Lluita",
+                    "yard_work_gardening": "Feines d'exterior i jardineria",
                     "yoga": "Ioga",
                     "zumba": "Zumba"
                 }
             }
+        }
+    },
+    "exceptions": {
+        "authentication_failed": {
+            "message": "Ha fallat l'autenticaci\u00f3 amb Withings. Torna a autenticar-te."
         }
     }
 }

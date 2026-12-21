@@ -1,5 +1,9 @@
 {
     "config": {
+        "error": {
+            "min_max_runtime": "El temps de funcionament m\u00ednim ha de ser inferior al temps de funcionament m\u00e0xim.",
+            "min_max_temp": "La temperatura m\u00ednima no pot ser superior a la temperatura m\u00e0xima."
+        },
         "step": {
             "presets": {
                 "data": {
@@ -9,31 +13,75 @@
                     "eco_temp": "Econ\u00f2mic",
                     "home_temp": "A casa",
                     "sleep_temp": "Dormir"
-                }
+                },
+                "title": "Preconfiguracions de temperatura"
             },
             "user": {
                 "data": {
+                    "ac_mode": "Mode de refrigeraci\u00f3",
+                    "cold_tolerance": "Toler\u00e0ncia al fred",
+                    "cycle_cooldown": "Per\u00edode de rep\u00f2s despr\u00e9s del funcionament",
+                    "heater": "Interruptor de l'actuador",
+                    "hot_tolerance": "Toler\u00e0ncia a la calor",
+                    "keep_alive": "Interval de manteniment (keep-alive)",
+                    "max_cycle_duration": "Temps de funcionament m\u00e0xim",
                     "max_temp": "Temperatura objectiu m\u00e0xima",
+                    "min_cycle_duration": "Temps de funcionament m\u00ednim",
                     "min_temp": "Temperatura objectiu m\u00ednima",
                     "name": "Nom",
-                    "target_sensor": "Sensor de temperatura"
+                    "precision": "Precisi\u00f3 de la temperatura",
+                    "target_sensor": "Sensor de temperatura",
+                    "target_temp_step": "Pas de temperatura"
                 },
                 "data_description": {
-                    "target_sensor": "Sensor de temperatura que mostra la temperatura actual."
-                }
+                    "ac_mode": "Fes que l'actuador especificat es tracti com un dispositiu de refrigeraci\u00f3 en lloc d'un dispositiu de calefacci\u00f3.",
+                    "cold_tolerance": "Difer\u00e8ncia m\u00ednima entre la temperatura llegida pel sensor de temperatura i la temperatura objectiu que s'ha de produir abans que s'engegui. Per exemple, si la temperatura objectiu \u00e9s 25 i la toler\u00e0ncia \u00e9s 0,5, l'escalfador s'engegar\u00e0 quan el sensor baixi per sota de 24,5.",
+                    "cycle_cooldown": "Despr\u00e9s d'apagar-se, temps m\u00ednim que ha de transc\u00f3rrer abans que es pugui tornar a engegar.",
+                    "heater": "Entitat d'interruptor que s'utilitza per refrigerar o escalfar segons el mode A/C.",
+                    "hot_tolerance": "Difer\u00e8ncia m\u00ednima entre la temperatura llegida pel sensor de temperatura i la temperatura objectiu que s'ha de produir abans que s'apagui. Per exemple, si la temperatura objectiu \u00e9s 25 i la toler\u00e0ncia \u00e9s 0,5, l'escalfador s'aturar\u00e0 quan el sensor arribi a 25,5 o el superi.",
+                    "keep_alive": "Activa l'escalfador peri\u00f2dicament perqu\u00e8 els dispositius no perdin l'estat.",
+                    "max_cycle_duration": "Un cop engegat, temps m\u00e0xim que pot transc\u00f3rrer abans que s'apagui.",
+                    "precision": "Precisi\u00f3 que s'utilitza per arrodonir les temperatures actual i objectiu que es mostren. Si no s'estableix, dep\u00e8n de la unitat de temperatura.",
+                    "target_sensor": "Sensor de temperatura que mostra la temperatura actual.",
+                    "target_temp_step": "Mida del pas que s'utilitza en ajustar la temperatura objectiu. Si no s'estableix, coincideix amb la precisi\u00f3."
+                },
+                "description": "Crea una entitat de clima que controla la temperatura mitjan\u00e7ant un interruptor i un sensor."
             }
         }
     },
     "options": {
+        "error": {
+            "min_max_runtime": "El temps de funcionament m\u00ednim ha de ser inferior al temps de funcionament m\u00e0xim.",
+            "min_max_temp": "La temperatura m\u00ednima no pot ser superior a la temperatura m\u00e0xima."
+        },
         "step": {
             "init": {
                 "data": {
+                    "ac_mode": "Mode de refrigeraci\u00f3",
+                    "cold_tolerance": "Toler\u00e0ncia al fred",
+                    "cycle_cooldown": "Per\u00edode de rep\u00f2s despr\u00e9s del funcionament",
+                    "heater": "Interruptor de l'actuador",
+                    "hot_tolerance": "Toler\u00e0ncia a la calor",
+                    "keep_alive": "Interval de manteniment (keep-alive)",
+                    "max_cycle_duration": "Temps de funcionament m\u00e0xim",
                     "max_temp": "Temperatura objectiu m\u00e0xima",
+                    "min_cycle_duration": "Temps de funcionament m\u00ednim",
                     "min_temp": "Temperatura objectiu m\u00ednima",
-                    "target_sensor": "Sensor de temperatura"
+                    "precision": "Precisi\u00f3 de la temperatura",
+                    "target_sensor": "Sensor de temperatura",
+                    "target_temp_step": "Pas de temperatura"
                 },
                 "data_description": {
-                    "target_sensor": "Sensor de temperatura que mostra la temperatura actual."
+                    "ac_mode": "Fes que l'actuador especificat es tracti com un dispositiu de refrigeraci\u00f3 en lloc d'un dispositiu de calefacci\u00f3.",
+                    "cold_tolerance": "Difer\u00e8ncia m\u00ednima entre la temperatura llegida pel sensor de temperatura i la temperatura objectiu que s'ha de produir abans que s'engegui. Per exemple, si la temperatura objectiu \u00e9s 25 i la toler\u00e0ncia \u00e9s 0,5, l'escalfador s'engegar\u00e0 quan el sensor baixi per sota de 24,5.",
+                    "cycle_cooldown": "Despr\u00e9s d'apagar-se, temps m\u00ednim que ha de transc\u00f3rrer abans que es pugui tornar a engegar.",
+                    "heater": "Entitat d'interruptor que s'utilitza per refrigerar o escalfar segons el mode A/C.",
+                    "hot_tolerance": "Difer\u00e8ncia m\u00ednima entre la temperatura llegida pel sensor de temperatura i la temperatura objectiu que s'ha de produir abans que s'apagui. Per exemple, si la temperatura objectiu \u00e9s 25 i la toler\u00e0ncia \u00e9s 0,5, l'escalfador s'aturar\u00e0 quan el sensor arribi a 25,5 o el superi.",
+                    "keep_alive": "Activa l'escalfador peri\u00f2dicament perqu\u00e8 els dispositius no perdin l'estat.",
+                    "max_cycle_duration": "Un cop engegat, temps m\u00e0xim que pot transc\u00f3rrer abans que s'apagui.",
+                    "precision": "Precisi\u00f3 que s'utilitza per arrodonir les temperatures actual i objectiu que es mostren. Si no s'estableix, dep\u00e8n de la unitat de temperatura.",
+                    "target_sensor": "Sensor de temperatura que mostra la temperatura actual.",
+                    "target_temp_step": "Mida del pas que s'utilitza en ajustar la temperatura objectiu. Si no s'estableix, coincideix amb la precisi\u00f3."
                 }
             },
             "presets": {
@@ -44,7 +92,8 @@
                     "eco_temp": "Econ\u00f2mic",
                     "home_temp": "A casa",
                     "sleep_temp": "Dormir"
-                }
+                },
+                "title": "Preconfiguracions de temperatura"
             }
         }
     },

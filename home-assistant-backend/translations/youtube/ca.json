@@ -5,7 +5,8 @@
             "already_configured": "El compte ja est\u00e0 configurat",
             "no_channel": "Crea un canal de YouTube per poder utilitzar aquesta integraci\u00f3. Pots trobar les instruccions a {support_url}.",
             "no_subscriptions": "Has d'estar subscrit als canals de YouTube per poder afegir-los.",
-            "unknown": "Error inesperat"
+            "unknown": "Error inesperat",
+            "wrong_account": "Compte incorrecte: autentica't amb el compte adequat."
         },
         "error": {
             "cannot_connect": "Ha fallat la connexi\u00f3",
@@ -27,17 +28,81 @@
             }
         }
     },
+    "config_subentries": {
+        "channel": {
+            "abort": {
+                "access_not_configured": "Llegeix el missatge seg\u00fcent que hem rebut de Google: \n\n{message}",
+                "already_configured": "Aquest canal ja est\u00e0 configurat.",
+                "no_subscriptions": "No hi ha cap canal disponible per afegir.",
+                "unknown": "Error inesperat",
+                "unknown_channel": "El canal seleccionat ja no est\u00e0 disponible."
+            },
+            "entry_type": "Canal de YouTube",
+            "initiate_flow": {
+                "user": "Afegeix canal"
+            },
+            "step": {
+                "user": {
+                    "data": {
+                        "channel_id": "Canal"
+                    },
+                    "description": "Selecciona el canal que vulguis afegir."
+                }
+            }
+        }
+    },
     "entity": {
         "sensor": {
+            "latest_short": {
+                "name": "\u00daltim Short",
+                "state_attributes": {
+                    "published_at": {
+                        "name": "Data de publicaci\u00f3"
+                    },
+                    "video_id": {
+                        "name": "ID del v\u00eddeo"
+                    }
+                }
+            },
             "latest_upload": {
-                "name": "\u00daltima pujada"
+                "name": "\u00daltima pujada",
+                "state_attributes": {
+                    "published_at": {
+                        "name": "Data de publicaci\u00f3"
+                    },
+                    "video_id": {
+                        "name": "ID del v\u00eddeo"
+                    }
+                }
+            },
+            "latest_video": {
+                "name": "\u00daltim v\u00eddeo",
+                "state_attributes": {
+                    "published_at": {
+                        "name": "Data de publicaci\u00f3"
+                    },
+                    "video_id": {
+                        "name": "ID del v\u00eddeo"
+                    }
+                }
             },
             "subscribers": {
                 "name": "Subscriptors"
             },
+            "videos": {
+                "name": "V\u00eddeos"
+            },
             "views": {
                 "name": "Visualitzacions"
             }
+        }
+    },
+    "exceptions": {
+        "auth_failed": {
+            "message": "Ha fallat l'autenticaci\u00f3 amb YouTube. Torna a autenticar el teu compte."
+        },
+        "update_error": {
+            "message": "S'ha produ\u00eft un error en comunicar-se amb YouTube."
         }
     }
 }

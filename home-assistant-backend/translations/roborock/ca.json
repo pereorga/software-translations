@@ -7,6 +7,8 @@
             "invalid_code": "El codi introdu\u00eft \u00e9s incorrecte, comprova'l i torna-ho a provar.",
             "invalid_email": "No hi ha cap compte associat amb correu introdu\u00eft, torna-ho a provar.",
             "invalid_email_format": "S'ha produ\u00eft un problema en la formataci\u00f3 del correu - torna-ho a provar.",
+            "invalid_email_or_region": "No hi ha cap compte associat al correu electr\u00f2nic que has introdu\u00eft o no n'hi ha cap a la regi\u00f3 seleccionada.",
+            "invalid_url_format": "L'URL ha de comen\u00e7ar per http:// o https:// i ha d'incloure un amfitri\u00f3 v\u00e0lid.",
             "too_frequent_code_requests": "Has provat de sol\u00b7licitar massa codis. Torna-ho a provar m\u00e9s tard.",
             "unknown": "Error inesperat"
         },
@@ -15,14 +17,32 @@
                 "data": {
                     "code": "Codi de verificaci\u00f3"
                 },
+                "data_description": {
+                    "code": "El codi de verificaci\u00f3 enviat al teu correu electr\u00f2nic."
+                },
                 "description": "Introdueix el codi de verificaci\u00f3 enviat al teu correu electr\u00f2nic"
             },
+            "custom_url": {
+                "data": {
+                    "roborock_server_url": "URL del servidor de Roborock"
+                },
+                "data_description": {
+                    "roborock_server_url": "L'URL del servidor de Roborock."
+                },
+                "description": "Introdueix l'URL del servidor de Roborock al qual et vols connectar."
+            },
             "reauth_confirm": {
+                "description": "La integraci\u00f3 Roborock ha de tornar a autenticar-se amb el teu compte",
                 "title": "L'autenticaci\u00f3 de {name} ha caducat"
             },
             "user": {
                 "data": {
+                    "region": "Regi\u00f3 del servidor de Roborock",
                     "username": "Correu electr\u00f2nic"
+                },
+                "data_description": {
+                    "region": "La regi\u00f3 del servidor en qu\u00e8 es va registrar el teu compte de Roborock quan vas configurar l'aplicaci\u00f3. Es recomana l'opci\u00f3 autom\u00e0tica tret que tinguis problemes.",
+                    "username": "L'adre\u00e7a de correu electr\u00f2nic que utilitzes per iniciar la sessi\u00f3 a l'aplicaci\u00f3 Roborock."
                 },
                 "description": "Introdueix el correu electr\u00f2nic de Roborock."
             }
@@ -30,10 +50,20 @@
     },
     "entity": {
         "binary_sensor": {
+            "clean_box_empty": {
+                "name": "Dip\u00f2sit d'aigua neta"
+            },
+            "clean_fluid_empty": {
+                "name": "L\u00edquid de neteja"
+            },
             "detergent_empty": {
+                "name": "Detergent",
                 "state": {
                     "on": "Buit"
                 }
+            },
+            "dirty_box_full": {
+                "name": "Dip\u00f2sit d'aigua bruta"
             },
             "in_cleaning": {
                 "name": "Netejant"
@@ -45,6 +75,7 @@
                 "name": "Baieta assecant-se"
             },
             "softener_empty": {
+                "name": "Suavitzant",
                 "state": {
                     "on": "Buit"
                 }
@@ -60,6 +91,12 @@
             "reset_air_filter_consumable": {
                 "name": "Reinicia filtre d'aire consumible"
             },
+            "reset_dock_cleaning_brush_consumable": {
+                "name": "Restableix el consumible del raspall de neteja"
+            },
+            "reset_dock_strainer_consumable": {
+                "name": "Restableix el consumible del colador"
+            },
             "reset_main_brush_consumable": {
                 "name": "Reinicia raspall consumible principal"
             },
@@ -68,6 +105,17 @@
             },
             "reset_side_brush_consumable": {
                 "name": "Reinicia el raspall consumible lateral"
+            },
+            "resolve_dock_error": {
+                "name": "Resol l'error de la base"
+            },
+            "shutdown": {
+                "name": "Apaga"
+            }
+        },
+        "image": {
+            "map": {
+                "name": "Mapa"
             }
         },
         "number": {
@@ -76,18 +124,28 @@
             }
         },
         "select": {
+            "cleaning_cycles": {
+                "name": "Cicles de neteja"
+            },
             "cleaning_mode": {
+                "name": "Mode de neteja",
                 "state": {
-                    "mop": "Nom\u00e9s fregar"
+                    "custom": "Personalitzat",
+                    "mop": "Nom\u00e9s fregar",
+                    "smart_mode": "Intel\u00b7ligent",
+                    "vac_and_mop": "Aspirar i fregar",
+                    "vacuum": "Nom\u00e9s aspirar"
                 }
             },
             "cleaning_route": {
+                "name": "Ruta de neteja",
                 "state": {
                     "balanced": "Equilibrada",
                     "deep": "Profund"
                 }
             },
             "detergent_type": {
+                "name": "Tipus de detergent",
                 "state": {
                     "empty": "Buit",
                     "high": "Alt/a",
@@ -95,10 +153,32 @@
                     "medium": "Mitj\u00e0/na"
                 }
             },
+            "drying_mode": {
+                "name": "Mode d'assecat",
+                "state": {
+                    "iron": "Per planxar",
+                    "none": "Sense assecat",
+                    "quick": "R\u00e0pid",
+                    "store": "Per desar",
+                    "time_dry": "Assecat per temps"
+                }
+            },
             "dust_collection_mode": {
+                "name": "Mode de buidatge",
                 "state": {
                     "balanced": "Equilibrada",
                     "max": "M\u00e0xima"
+                }
+            },
+            "mode": {
+                "state": {
+                    "drain": "Desgu\u00e0s",
+                    "pre_wash": "Prerentat",
+                    "rinse_spin": "Esbandit i centrifugat",
+                    "spin": "Centrifugat",
+                    "treatment": "Tractament",
+                    "wash": "Rentat",
+                    "wash_and_dry": "Rentat i assecat"
                 }
             },
             "mop_intensity": {
@@ -115,7 +195,10 @@
                     "min": "M\u00edn.",
                     "moderate": "Moderat",
                     "off": "OFF",
-                    "standard": "Est\u00e0ndard"
+                    "slight": "Lleu",
+                    "smart_mode": "SmartPlan",
+                    "standard": "Est\u00e0ndard",
+                    "vac_followed_by_mop": "Aspirar i despr\u00e9s fregar"
                 }
             },
             "mop_mode": {
@@ -125,18 +208,73 @@
                     "deep": "Profund",
                     "deep_plus": "Profund+",
                     "fast": "R\u00e0pid",
+                    "smart_mode": "SmartPlan",
                     "standard": "Est\u00e0ndard"
                 }
             },
             "program": {
+                "name": "Programa de rentat",
                 "state": {
-                    "soaking": "Remullant"
+                    "air_refresh": "Refrescament amb aire",
+                    "anti_allergen": "Antial\u00b7l\u00e8rgens",
+                    "anti_mites": "Anti\u00e0cars",
+                    "baby_care": "Roba de nad\u00f3",
+                    "bath_towel": "Tovallola de bany",
+                    "bedding": "Roba de llit",
+                    "boiling_wash": "Rentat a ebullici\u00f3",
+                    "bra": "Sostenidors",
+                    "cotton_linen": "Cot\u00f3/Lli",
+                    "deep_self_clean": "Autoneteja profunda",
+                    "descaling": "Descalcificaci\u00f3",
+                    "down_clean": "Plomes",
+                    "exo_40_60": "Exo 40/60",
+                    "flax": "Lli",
+                    "jeans": "Texans",
+                    "mixing": "Mixt",
+                    "new_clothes": "Roba nova",
+                    "outdoor_jackets": "Jaquetes d'exterior",
+                    "outdoors": "Exterior",
+                    "panties": "Calces",
+                    "pet_care": "Roba de mascotes",
+                    "quick": "R\u00e0pid",
+                    "quilt_drying": "Assecat d'edredons",
+                    "rack_drying": "Assecat en reixeta",
+                    "rinse_and_spin": "Esbandit i centrifugat",
+                    "sanitize": "Desinfecci\u00f3",
+                    "shirts": "Camises",
+                    "silk": "Seda",
+                    "small_things": "Peces petites",
+                    "small_things_drying": "Assecat de peces petites",
+                    "soaking": "Remullant",
+                    "socks": "Mitjons",
+                    "sport_shoes": "Cal\u00e7at esportiu",
+                    "sportswear": "Roba esportiva",
+                    "stain_removal": "Eliminaci\u00f3 de taques",
+                    "steam_care": "Cura amb vapor",
+                    "suit": "Vestits",
+                    "summer_quilt": "Edred\u00f3 d'estiu",
+                    "synthetics": "Sint\u00e8tics",
+                    "t_shirts": "Samarretes",
+                    "timed_drying": "Assecat per temps",
+                    "towels": "Tovalloles",
+                    "twenty_c": "20\u00b0C",
+                    "underwear": "Roba interior",
+                    "wind_breaker": "Tallavents",
+                    "wool": "Llana",
+                    "yoga": "Roba de ioga"
+                }
+            },
+            "rinse_times": {
+                "name": "Nombre d'esbandides",
+                "state": {
+                    "max": "5"
                 }
             },
             "selected_map": {
                 "name": "Mapa seleccionat"
             },
             "softener_type": {
+                "name": "Tipus de suavitzant",
                 "state": {
                     "empty": "Buit",
                     "high": "Alt/a",
@@ -144,8 +282,22 @@
                     "medium": "Mitj\u00e0/na"
                 }
             },
+            "spin_level": {
+                "name": "Nivell de centrifugat",
+                "state": {
+                    "high": "1000 RPM",
+                    "max": "1400 RPM",
+                    "mid": "800 RPM",
+                    "very_high": "1200 RPM",
+                    "very_low": "600 RPM"
+                }
+            },
             "temperature": {
                 "state": {
+                    "30": "30\u00b0C",
+                    "40": "40\u00b0C",
+                    "60": "60\u00b0C",
+                    "90": "90\u00b0C",
                     "auto": "Auto",
                     "null": "Desconegut"
                 }
@@ -162,9 +314,23 @@
             "a01_error": {
                 "name": "Error",
                 "state": {
+                    "battery_temperature_protection": "Protecci\u00f3 per temperatura de la bateria",
+                    "battery_temperature_protection_e0": "Protecci\u00f3 per temperatura",
                     "battery_under_10": "Bateria per sota del 10%",
+                    "clean_head_entangled": "Cap\u00e7al de neteja embolicat",
+                    "clean_head_too_hot": "Cap\u00e7al de neteja massa calent.",
+                    "clean_tank_empty": "Dip\u00f2sit d'aigua neta buit",
+                    "cleaning_head_blocked": "Cap\u00e7al de neteja obstru\u00eft",
+                    "dirty_charging_contacts": "Neteja els contactes de c\u00e0rrega",
+                    "dirty_tank_full": "Dip\u00f2sit d'aigua bruta ple",
+                    "fan_protection_e4": "Protecci\u00f3 del ventilador",
+                    "fan_protection_e5": "Protecci\u00f3 del ventilador",
+                    "fan_protection_e9": "Protecci\u00f3 del ventilador",
                     "low_battery": "Bateria baixa",
-                    "none": "Cap"
+                    "none": "Cap",
+                    "power_adapter_error": "Error de l'adaptador de corrent",
+                    "temperature_protection": "Protecci\u00f3 per temperatura",
+                    "water_level_sensor_stuck": "Sensor de nivell d'aigua encallat."
                 }
             },
             "a01_status": {
@@ -172,12 +338,25 @@
                 "state": {
                     "charging": "Carregant",
                     "drying": "Assecant",
+                    "dusting_mode": "Mode de treure la pols",
+                    "fetch_failed": "Error d'obtenci\u00f3",
+                    "fetching": "Obtenint",
+                    "mop_washing": "Rentant la baieta",
+                    "mop_washing_paused": "Rentat de la baieta en pausa",
                     "ready": "A punt",
+                    "reserving": "Programant",
+                    "self_clean_cleaning": "Autoneteja: netejant",
+                    "self_clean_deep_cleaning": "Autoneteja: neteja profunda",
+                    "self_clean_dehydrating": "Autoneteja: assecant",
+                    "self_clean_rinsing": "Autoneteja: esbandint",
                     "unknown": "Desconegut",
                     "updating": "Actualitzant",
                     "ventilating": "Ventilant",
                     "washing": "Netejant"
                 }
+            },
+            "brush_remaining": {
+                "name": "Vida restant del corr\u00f3"
             },
             "clean_percent": {
                 "name": "Progr\u00e9s de neteja"
@@ -185,21 +364,32 @@
             "cleaning_area": {
                 "name": "\u00c0rea netejada"
             },
+            "cleaning_brush_time_left": {
+                "name": "Vida restant del raspall de manteniment"
+            },
             "cleaning_time": {
                 "name": "Temps de neteja"
             },
             "countdown": {
                 "name": "Compte enrere"
             },
+            "current_room": {
+                "name": "Habitaci\u00f3 actual"
+            },
             "dock_error": {
                 "name": "Error de connexi\u00f3 a la base",
                 "state": {
+                    "cleaning_tank_full_or_blocked": "Dip\u00f2sit de neteja ple o obstru\u00eft",
+                    "dirty_tank_latch_open": "Pestell del dip\u00f2sit d'aigua bruta obert",
                     "duct_blockage": "Conducte obstru\u00eft",
                     "no_dustbin": "Sense contenidor",
                     "ok": "Ok",
                     "waste_water_tank_full": "Dip\u00f2sit d'aig\u00fces brutes ple",
                     "water_empty": "Sense aigua"
                 }
+            },
+            "filter_life": {
+                "name": "Temps d'\u00fas del filtre"
             },
             "filter_time_left": {
                 "name": "Vida restant del filtre"
@@ -210,23 +400,42 @@
             "last_clean_start": {
                 "name": "Inici de l'\u00faltima neteja"
             },
+            "main_brush_life": {
+                "name": "Temps d'\u00fas del raspall principal"
+            },
             "main_brush_time_left": {
                 "name": "Vida restant del respall principal"
             },
             "mop_drying_remaining_time": {
                 "name": "Temps restant d'assecat de la baieta"
             },
+            "mop_life_time_left": {
+                "name": "Vida restant de la baieta"
+            },
             "q7_status": {
                 "state": {
                     "charging": "Carregant",
                     "docking": "Aparcant",
+                    "mop_airdrying": "Assecant la baieta per aire",
+                    "mop_cleaning": "Netejant la baieta",
+                    "moping": "Fregant",
                     "paused": "Pausat/ada",
+                    "sweep_moping": "Escombrant i fregant",
+                    "sweep_moping_2": "Escombrant i fregant",
                     "unknown": "Desconegut",
-                    "updating": "Actualitzant"
+                    "updating": "Actualitzant",
+                    "waiting_for_orders": "Esperant ordres",
+                    "working_sleep": "Dormint mentre treballa"
                 }
+            },
+            "sensor_life": {
+                "name": "Temps d'\u00fas del sensor"
             },
             "sensor_time_left": {
                 "name": "Vida restant del sensor"
+            },
+            "side_brush_life": {
+                "name": "Temps d'\u00fas del raspall lateral"
             },
             "side_brush_time_left": {
                 "name": "Vida restant del respall lateral"
@@ -234,6 +443,7 @@
             "status": {
                 "name": "Estat",
                 "state": {
+                    "air_drying_stopping": "Aturant l'assecat per aire",
                     "attaching_the_mop": "Muntant baieta",
                     "charger_disconnected": "Carregador desconnectat",
                     "charging": "Carregant",
@@ -243,6 +453,7 @@
                     "detaching_the_mop": "Desmuntant baieta",
                     "device_offline": "Dispositiu desconnectat",
                     "docking": "Aparcant",
+                    "egg_attack": "Mode Cupido",
                     "emptying_the_bin": "Buidant dip\u00f2sit",
                     "error": "Error",
                     "going_to_target": "Anant a l'objectiu",
@@ -262,6 +473,7 @@
                     "sleeping": "Dormint",
                     "spot_cleaning": "Netejant punt",
                     "starting": "Iniciant",
+                    "sweep_and_mop": "Escombrant i fregant",
                     "sweeping": "Escombrant",
                     "transitioning": "En transici\u00f3",
                     "unknown": "Desconegut",
@@ -271,8 +483,17 @@
                     "zoned_cleaning": "Neteja zonificada"
                 }
             },
+            "strainer_time_left": {
+                "name": "Vida restant del colador"
+            },
+            "times_after_clean": {
+                "name": "Rentats des de l'\u00faltima neteja"
+            },
             "total_cleaning_area": {
                 "name": "\u00c0rea total netejada"
+            },
+            "total_cleaning_count": {
+                "name": "Nombre total de neteges"
             },
             "total_cleaning_time": {
                 "name": "Temps total de neteja"
@@ -280,32 +501,56 @@
             "vacuum_error": {
                 "name": "Error de l'aspirador",
                 "state": {
+                    "audio_error": "Error d'\u00e0udio",
                     "battery_error": "Error de bateria",
                     "bumper_stuck": "Para-xocs enganxat",
                     "cannot_cross_carpet": "No es pot travessar la catifa",
                     "charging_error": "Error de c\u00e0rrega",
+                    "check_clean_carouse": "Comprova el carrusel de neteja",
+                    "clean_carousel_exception": "Error del carrusel de neteja",
+                    "clean_carousel_water_full": "Carrusel de neteja ple d'aigua",
+                    "clear_brush_exception": "Comprova que el filtre d'aigua estigui ben instal\u00b7lat",
+                    "clear_brush_exception_2": "Error del bot\u00f3 de posicionament",
+                    "clear_water_box_exception": "Dip\u00f2sit d'aigua neta buit",
+                    "clear_water_box_hoare": "Comprova el dip\u00f2sit d'aigua neta",
                     "cliff_sensor_error": "Error del sensor de precipici",
+                    "collect_dust_error_3": "Neteja la base de buidatge autom\u00e0tic",
+                    "collect_dust_error_4": "Error de tensi\u00f3 de la base de buidatge autom\u00e0tic",
+                    "compass_error": "Camp magn\u00e8tic fort detectat",
+                    "dirty_water_box_hoare": "Comprova el dip\u00f2sit d'aigua bruta",
+                    "dock": "Base no connectada al corrent",
                     "dock_locator_error": "Error de localitzaci\u00f3 de la base",
+                    "drain_water_exception": "Error de drenatge de l'aigua",
                     "fan_error": "Error del ventilador",
                     "filter_blocked": "Filtre bloquejat",
+                    "filter_screen_exception": "Neteja el filtre d'aigua de la base",
                     "internal_error": "Error intern",
                     "invisible_wall_detected": "Paret invisible detectada",
                     "lidar_blocked": "Lidar bloquejat",
+                    "light_touch": "Error del sensor de paret",
                     "low_battery": "Bateria baixa",
                     "main_brush_jammed": "Raspall principal encallat",
+                    "mopping_roller_1": "Pot ser que el corr\u00f3 de rentat estigui encallat",
+                    "mopping_roller_error_2": "El corr\u00f3 de rentat no ha baixat correctament",
                     "no_dustbin": "Sense contenidor",
                     "nogo_zone_detected": "Zona prohibida detectada",
                     "none": "Cap",
+                    "optical_flow_sensor_dirt": "Sensor de flux \u00f2ptic brut",
                     "return_to_dock_fail": "Error de retorn a la base",
                     "robot_on_carpet": "Robot sobre catifa",
                     "robot_tilted": "Robot inclinat",
                     "robot_trapped": "Robot atrapat",
                     "side_brush_error": "Error del raspall lateral",
                     "side_brush_jammed": "Raspall lateral encallat",
+                    "sink_strainer_hoare": "Torna a instal\u00b7lar el filtre d'aigua",
+                    "strainer_error": "El filtre est\u00e0 moll o obstru\u00eft",
+                    "temperature_protection": "Protecci\u00f3 per temperatura de l'aparell",
+                    "up_water_exception": "Error de subministrament d'aigua",
                     "vertical_bumper_pressed": "Para-xocs vertical premut",
                     "vibrarise_jammed": "VibraRise encallat",
                     "visual_sensor": "Error de c\u00e0mera",
                     "wall_sensor_dirty": "Sensor de paret brut",
+                    "water_carriage_drop": "M\u00f2dul d'aigua caigut",
                     "wheels_jammed": "Rodes encallades",
                     "wheels_suspended": "Rodes suspeses"
                 }
@@ -332,30 +577,57 @@
             "zeo_state": {
                 "name": "Estat",
                 "state": {
+                    "aftercare": "Cura posterior",
+                    "cloth_ready": "Roba a punt",
                     "cooling": "Refredant",
+                    "descaling": "Descalcificant",
                     "done": "Acabat",
                     "drying": "Assecant",
+                    "in_care": "En cura",
                     "null": "Desconegut",
+                    "pre_heat_complete": "Preescalfament completat",
+                    "pre_heating": "Preescalfant",
                     "rinsing": "Esbandint",
                     "soaking": "Remullant",
                     "spinning": "Centrifugant",
                     "standby": "En espera",
+                    "steam_caring": "Cura amb vapor en curs",
                     "under_delay_start": "Inici retardat",
                     "updating": "Actualitzant",
+                    "waiting_for_aftercare": "Esperant la cura posterior",
+                    "waiting_for_drying": "Esperant l'assecat",
                     "washing": "Rentant",
                     "weighing": "Pesant"
                 }
             }
         },
         "switch": {
+            "button_light": {
+                "name": "Llum indicador"
+            },
             "child_lock": {
                 "name": "Pany infantil"
             },
             "dnd_switch": {
                 "name": "No molestar"
             },
+            "dust_collection": {
+                "name": "Recollida de pols"
+            },
+            "dust_emptying": {
+                "name": "Buidatge de pols"
+            },
+            "mop_drying": {
+                "name": "Assecat de la baieta"
+            },
+            "mop_washing": {
+                "name": "Rentat de la baieta"
+            },
             "off_peak_switch": {
                 "name": "C\u00e0rrega en per\u00edode vall"
+            },
+            "sound_setting": {
+                "name": "So"
             },
             "status_indicator": {
                 "name": "Llum indicador d'estat"
@@ -388,14 +660,92 @@
                             "max_plus": "M\u00e0xima+",
                             "medium": "Mitj\u00e0/na",
                             "off": "OFF",
+                            "off_raise_main_brush": "OFF (raspall aixecat)",
                             "quiet": "Suau",
                             "silent": "Silenciosa",
+                            "smart_mode": "SmartPlan",
                             "standard": "Est\u00e0ndard",
                             "turbo": "Turbo"
                         }
                     }
                 }
             }
+        }
+    },
+    "exceptions": {
+        "button_press_failed": {
+            "message": "No s'ha pogut pr\u00e9mer el bot\u00f3"
+        },
+        "command_failed": {
+            "message": "Error en cridar {command}"
+        },
+        "home_data_fail": {
+            "message": "No s'han pogut obtenir les dades de la llar de Roborock"
+        },
+        "invalid_command": {
+            "message": "Ordre inv\u00e0lida {command}"
+        },
+        "invalid_fan_speed": {
+            "message": "Velocitat del ventilador inv\u00e0lida: {fan_speed}"
+        },
+        "invalid_q10_coordinate": {
+            "message": "Les coordenades ({x}, {y}) no s\u00f3n v\u00e0lides per a aquest aspirador"
+        },
+        "invalid_q10_zone": {
+            "message": "Les coordenades de la zona no s\u00f3n v\u00e0lides per a aquest aspirador"
+        },
+        "invalid_user_agreement": {
+            "message": "Cal tornar a acceptar l'acord d'usuari. Obre l'aplicaci\u00f3 Roborock i accepta l'acord."
+        },
+        "map_failure": {
+            "message": "S'ha produ\u00eft un error en crear el mapa"
+        },
+        "map_not_found": {
+            "message": "No s'ha trobat el mapa"
+        },
+        "mqtt_unauthorized": {
+            "message": "Els servidors MQTT de Roborock han rebutjat la connexi\u00f3 per limitaci\u00f3 de peticions o per credencials inv\u00e0lides. Pots provar de tornar a autenticar-te o esperar i tornar a carregar la integraci\u00f3."
+        },
+        "no_coordinators": {
+            "message": "Cap dispositiu s'ha pogut configurar correctament"
+        },
+        "no_dock_error_to_resolve": {
+            "message": "No hi ha cap error de la base per resoldre"
+        },
+        "no_user_agreement": {
+            "message": "No tens cap acord d'usuari v\u00e0lid. Obre l'aplicaci\u00f3 Roborock i accepta l'acord."
+        },
+        "position_not_found": {
+            "message": "No s'ha trobat la posici\u00f3 del robot"
+        },
+        "request_fail": {
+            "message": "No s'han pogut sol\u00b7licitar les dades"
+        },
+        "segment_id_parse_error": {
+            "message": "Format d'ID de segment inv\u00e0lid: {segment_id}"
+        },
+        "select_option_failed": {
+            "message": "No s'ha pogut establir l'opci\u00f3 seleccionada"
+        },
+        "update_data_fail": {
+            "message": "No s'han pogut actualitzar les dades"
+        },
+        "update_options_failed": {
+            "message": "No s'han pogut actualitzar les opcions de Roborock"
+        }
+    },
+    "issues": {
+        "cloud_api_used": {
+            "description": "La integraci\u00f3 Roborock no es pot connectar directament a {device_name} i fa servir l'API del n\u00favol com a alternativa. No es recomana, perqu\u00e8 pot provocar limitacions de peticions. Fes que la teva inst\u00e0ncia de Home Assistant pugui accedir a l'aspirador a trav\u00e9s de la xarxa local.",
+            "title": "S'est\u00e0 utilitzant l'API del n\u00favol"
+        },
+        "deprecated_mop_drying": {
+            "description": "El sensor binari `{entity_id}` ({entity_name}) est\u00e0 en des\u00fas i s'ha substitu\u00eft per l'interruptor **Assecat de la baieta**, que indica el mateix estat i, a m\u00e9s, pot iniciar i aturar l'assecat.\n\nActualitza els taulers, plantilles, automatitzacions o scripts perqu\u00e8 utilitzin la nova entitat d'interruptor i, despr\u00e9s, desactiva `{entity_id}` perqu\u00e8 s'elimini.",
+            "title": "El sensor binari d'assecat de la baieta de Roborock est\u00e0 en des\u00fas"
+        },
+        "deprecated_mop_drying_scripts": {
+            "description": "El sensor binari `{entity_id}` ({entity_name}) est\u00e0 en des\u00fas i s'ha substitu\u00eft per l'interruptor **Assecat de la baieta**, que indica el mateix estat i, a m\u00e9s, pot iniciar i aturar l'assecat.\n\nEncara s'utilitza a les automatitzacions o scripts seg\u00fcents:\n{items}\n\nActualitza'ls perqu\u00e8 utilitzin la nova entitat d'interruptor i, despr\u00e9s, desactiva `{entity_id}` perqu\u00e8 s'elimini.",
+            "title": "El sensor binari d'assecat de la baieta de Roborock est\u00e0 en des\u00fas"
         }
     },
     "options": {
@@ -415,30 +765,98 @@
                     "obstacles_with_photo": "Obstacles amb foto",
                     "path": "Cam\u00ed",
                     "predicted_path": "Cam\u00ed previst",
+                    "room_names": "Noms de les habitacions",
+                    "show_background": "Mostra el fons",
+                    "show_rooms": "Mostra les habitacions",
+                    "show_walls": "Mostra les parets",
                     "vacuum_position": "Posici\u00f3 de l'aspirador",
                     "virtual_walls": "Parets virtuals",
                     "zones": "Zones"
-                }
+                },
+                "data_description": {
+                    "charger": "Mostra el carregador al mapa.",
+                    "cleaned_area": "Mostra la zona netejada al mapa.",
+                    "goto_path": "Mostra el cam\u00ed a seguir al mapa.",
+                    "ignored_obstacles": "Mostra els obstacles ignorats al mapa.",
+                    "ignored_obstacles_with_photo": "Mostra els obstacles ignorats amb foto al mapa.",
+                    "mop_path": "Mostra el cam\u00ed de fregat al mapa.",
+                    "no_carpet_zones": "Mostra les zones sense catifes al mapa.",
+                    "no_go_zones": "Mostra les zones prohibides al mapa.",
+                    "no_mopping_zones": "Mostra les zones on no s'ha de fregar al mapa.",
+                    "obstacles": "Mostra els obstacles al mapa.",
+                    "obstacles_with_photo": "Mostra els obstacles amb foto al mapa.",
+                    "path": "Mostra el cam\u00ed al mapa.",
+                    "predicted_path": "Mostra el cam\u00ed previst al mapa.",
+                    "room_names": "Mostra els noms de les habitacions al mapa.",
+                    "show_background": "Afegeix un fons al mapa.",
+                    "show_rooms": "Mostra les habitacions al mapa.",
+                    "show_walls": "Mostra les parets al mapa.",
+                    "vacuum_position": "Mostra la posici\u00f3 de l'aspirador al mapa.",
+                    "virtual_walls": "Mostra les parets virtuals al mapa.",
+                    "zones": "Mostra les zones al mapa."
+                },
+                "description": "Especifica quins elements es dibuixen al mapa."
+            }
+        }
+    },
+    "selector": {
+        "region": {
+            "options": {
+                "cn": "CN",
+                "eu": "EU",
+                "ru": "RU",
+                "us": "US"
             }
         }
     },
     "services": {
         "get_maps": {
+            "description": "Obt\u00e9 el mapa i la informaci\u00f3 de les habitacions del teu dispositiu.",
             "name": "Obt\u00e9 mapes"
         },
         "get_vacuum_current_position": {
+            "description": "Obt\u00e9 la posici\u00f3 actual de l'aspirador.",
             "name": "Obt\u00e9 la posici\u00f3 actual"
         },
         "set_vacuum_goto_position": {
+            "description": "Envia l'aspirador a una posici\u00f3 concreta.",
             "fields": {
                 "x": {
+                    "description": "Les coordenades s\u00f3n relatives a la base. x=25500,y=25500 \u00e9s la posici\u00f3 de la base.",
                     "name": "Coordenada X"
                 },
                 "y": {
+                    "description": "Les coordenades s\u00f3n relatives a la base. x=25500,y=25500 \u00e9s la posici\u00f3 de la base.",
                     "name": "Coordenada Y"
                 }
             },
             "name": "V\u00e9s a la posici\u00f3"
+        },
+        "set_vacuum_zoned_cleaning": {
+            "description": "Comen\u00e7a a netejar la zona especificada.",
+            "fields": {
+                "repeats": {
+                    "description": "Nombre de vegades que es repeteix la neteja de la zona. '0' vol dir netejar-la nom\u00e9s una vegada.",
+                    "name": "Repeticions"
+                },
+                "x1": {
+                    "description": "La primera coordenada x de la zona.",
+                    "name": "Coordenada X1"
+                },
+                "x2": {
+                    "description": "La segona coordenada x de la zona.",
+                    "name": "Coordenada X2"
+                },
+                "y1": {
+                    "description": "La primera coordenada y de la zona.",
+                    "name": "Coordenada Y1"
+                },
+                "y2": {
+                    "description": "La segona coordenada y de la zona.",
+                    "name": "Coordenada Y2"
+                }
+            },
+            "name": "Neteja la zona"
         }
     }
 }

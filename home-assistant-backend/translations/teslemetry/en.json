@@ -1351,7 +1351,7 @@
             "message": "Command was rejected: {reason}"
         },
         "energy_site_not_paired": {
-            "message": "Teslemetry is not paired with the Powerwall system for {site}, pair it in the Teslemetry console or set up local control"
+            "message": "Teslemetry is not paired with the Powerwall system for {site}, pair it in the Teslemetry console, or set up local control if its Powerwall gateway runs firmware older than 27.2"
         },
         "live_status_timeout": {
             "message": "No live status received from the Teslemetry stream for energy site {site_id} in {minutes} minutes"
@@ -1428,7 +1428,7 @@
                 },
                 "step": {
                     "confirm": {
-                        "description": "Home Assistant cannot send battery commands, such as dispatching battery power, to {site} because Teslemetry is not paired with its Powerwall system and local control is not set up. Teslemetry can only send these commands through the cloud once its key is verified on the Powerwall gateway.\n\n1. Open {link}.\n2. Follow the prompts to pair Teslemetry with the Powerwall system.\n3. Select **Submit** below to re-check.\n\nAlternatively, set up local control for {site}.",
+                        "description": "Home Assistant cannot send battery commands, such as dispatching battery power, to {site} because Teslemetry is not paired with its Powerwall system and local battery commands are unavailable. Teslemetry can only send these commands through the cloud once its key is verified on the Powerwall gateway.\n\n1. Open {link}.\n2. Follow the prompts to pair Teslemetry with the Powerwall system.\n3. Select **Submit** below to re-check.\n\nAlternatively, if the Powerwall gateway runs firmware older than 27.2, set up local control for {site}.",
                         "title": "Pair Teslemetry with the Powerwall system for {site}"
                     }
                 }

@@ -10,37 +10,242 @@
         "create_entry": {
             "default": "Autenticaci\u00f3 exitosa"
         },
+        "error": {
+            "cannot_load_vehicles": "No s'han pogut obtenir els vehicles.",
+            "no_vehicles": "No s'ha trobat cap vehicle en aquest compte."
+        },
         "step": {
             "api_key": {
                 "data": {
                     "api_key": "Clau API"
-                }
+                },
+                "data_description": {
+                    "api_key": "La clau API de desenvolupador de Volvo"
+                },
+                "description": "Obt\u00e9n la teva clau API al [portal per a desenvolupadors de Volvo]({volvo_dev_portal}). Si has creat una aplicaci\u00f3 nova de l'API de Volvo, introdueix-ne la clau API VCC."
             },
             "pick_implementation": {
+                "data": {
+                    "implementation": "Credencials d'aplicaci\u00f3"
+                },
+                "data_description": {
+                    "implementation": "Les credencials que vols fer servir per autenticar-te."
+                },
                 "title": "Selecciona el m\u00e8tode d'autenticaci\u00f3"
             },
             "reauth_confirm": {
+                "description": "La integraci\u00f3 Volvo ha de tornar a autenticar-se amb el teu compte. Quan inici\u00efs la sessi\u00f3, marca **Remember me** (Recorda'm), si tens aquesta opci\u00f3, per mantenir la sessi\u00f3 iniciada.",
                 "title": "L'autenticaci\u00f3 de {name} ha caducat"
+            },
+            "vin": {
+                "data_description": {
+                    "vin": "El n\u00famero d'identificaci\u00f3 del vehicle que vols afegir"
+                },
+                "description": "Selecciona un vehicle"
             }
         }
     },
     "entity": {
+        "binary_sensor": {
+            "brake_fluid_level_warning": {
+                "name": "L\u00edquid de frens"
+            },
+            "brake_light_center_warning": {
+                "name": "Llum de fre central"
+            },
+            "brake_light_left_warning": {
+                "name": "Llum de fre esquerre"
+            },
+            "brake_light_right_warning": {
+                "name": "Llum de fre dret"
+            },
+            "coolant_level_warning": {
+                "name": "Nivell de refrigerant"
+            },
+            "daytime_running_light_left_warning": {
+                "name": "Llum de circulaci\u00f3 di\u00fcrna esquerre"
+            },
+            "daytime_running_light_right_warning": {
+                "name": "Llum de circulaci\u00f3 di\u00fcrna dret"
+            },
+            "door_front_left": {
+                "name": "Porta davantera esquerra"
+            },
+            "door_front_right": {
+                "name": "Porta davantera dreta"
+            },
+            "door_rear_left": {
+                "name": "Porta posterior esquerra"
+            },
+            "door_rear_right": {
+                "name": "Porta posterior dreta"
+            },
+            "engine_status": {
+                "name": "Estat del motor"
+            },
+            "fog_light_front_warning": {
+                "name": "Llum antiboira davanter"
+            },
+            "fog_light_rear_warning": {
+                "name": "Llum antiboira posterior"
+            },
+            "hazard_lights_warning": {
+                "name": "Llums d'emerg\u00e8ncia"
+            },
+            "high_beam_left_warning": {
+                "name": "Llum de carretera esquerre"
+            },
+            "high_beam_right_warning": {
+                "name": "Llum de carretera dret"
+            },
+            "low_beam_left_warning": {
+                "name": "Llum d'encreuament esquerre"
+            },
+            "low_beam_right_warning": {
+                "name": "Llum d'encreuament dret"
+            },
+            "oil_level_warning": {
+                "name": "Nivell d'oli"
+            },
+            "position_light_front_left_warning": {
+                "name": "Llum de posici\u00f3 davanter esquerre"
+            },
+            "position_light_front_right_warning": {
+                "name": "Llum de posici\u00f3 davanter dret"
+            },
+            "position_light_rear_left_warning": {
+                "name": "Llum de posici\u00f3 posterior esquerre"
+            },
+            "position_light_rear_right_warning": {
+                "name": "Llum de posici\u00f3 posterior dret"
+            },
+            "registration_plate_light_warning": {
+                "name": "Llum de la matr\u00edcula"
+            },
+            "reverse_lights_warning": {
+                "name": "Llums de marxa enrere"
+            },
+            "side_mark_lights_warning": {
+                "name": "Llums de posici\u00f3 laterals"
+            },
+            "tailgate": {
+                "name": "Porta del maleter"
+            },
+            "tank_lid": {
+                "name": "Tapa del dip\u00f2sit"
+            },
+            "tire_front_left": {
+                "name": "Pneum\u00e0tic davanter esquerre"
+            },
+            "tire_front_right": {
+                "name": "Pneum\u00e0tic davanter dret"
+            },
+            "tire_rear_left": {
+                "name": "Pneum\u00e0tic posterior esquerre"
+            },
+            "tire_rear_right": {
+                "name": "Pneum\u00e0tic posterior dret"
+            },
+            "turn_indication_front_left_warning": {
+                "name": "Intermitent davanter esquerre"
+            },
+            "turn_indication_front_right_warning": {
+                "name": "Intermitent davanter dret"
+            },
+            "turn_indication_rear_left_warning": {
+                "name": "Intermitent posterior esquerre"
+            },
+            "turn_indication_rear_right_warning": {
+                "name": "Intermitent posterior dret"
+            },
+            "washer_fluid_level_warning": {
+                "name": "L\u00edquid del rentaparabrises"
+            },
+            "window_front_left": {
+                "name": "Finestreta davantera esquerra"
+            },
+            "window_front_right": {
+                "name": "Finestreta davantera dreta"
+            },
+            "window_rear_left": {
+                "name": "Finestreta posterior esquerra"
+            },
+            "window_rear_right": {
+                "name": "Finestreta posterior dreta"
+            }
+        },
+        "button": {
+            "climatization_start": {
+                "name": "Inicia la climatitzaci\u00f3"
+            },
+            "climatization_stop": {
+                "name": "Atura la climatitzaci\u00f3"
+            },
+            "honk": {
+                "name": "Toca el cl\u00e0xon"
+            },
+            "honk_flash": {
+                "name": "Toca el cl\u00e0xon i fes llums"
+            },
+            "lock_reduced_guard": {
+                "name": "Bloqueja amb protecci\u00f3 redu\u00efda"
+            }
+        },
         "lock": {
             "lock": {
                 "name": "Pany"
             }
         },
         "sensor": {
+            "availability": {
+                "name": "Connexi\u00f3 del cotxe",
+                "state": {
+                    "car_in_use": "El cotxe s'est\u00e0 utilitzant",
+                    "no_internet": "Sense connexi\u00f3 a Internet",
+                    "ota_installation_in_progress": "Instal\u00b7lant l'actualitzaci\u00f3 OTA",
+                    "power_saving_mode": "Mode d'estalvi d'energia"
+                }
+            },
+            "average_energy_consumption": {
+                "name": "Consum mitj\u00e0 d'energia del comptador parcial manual"
+            },
+            "average_energy_consumption_automatic": {
+                "name": "Consum mitj\u00e0 d'energia del comptador parcial autom\u00e0tic"
+            },
+            "average_energy_consumption_charge": {
+                "name": "Consum mitj\u00e0 d'energia des de l'\u00faltima c\u00e0rrega"
+            },
+            "average_fuel_consumption": {
+                "name": "Consum mitj\u00e0 de combustible del comptador parcial manual"
+            },
+            "average_fuel_consumption_automatic": {
+                "name": "Consum mitj\u00e0 de combustible del comptador parcial autom\u00e0tic"
+            },
+            "average_speed": {
+                "name": "Velocitat mitjana del comptador parcial manual"
+            },
+            "average_speed_automatic": {
+                "name": "Velocitat mitjana del comptador parcial autom\u00e0tic"
+            },
+            "battery_charge_level": {
+                "name": "Nivell de c\u00e0rrega de la bateria"
+            },
             "charger_connection_status": {
+                "name": "Estat de la connexi\u00f3 de c\u00e0rrega",
                 "state": {
                     "connected": "Connectat",
                     "disconnected": "Desconnectat",
                     "fault": "Error"
                 }
             },
+            "charging_current_limit": {
+                "name": "L\u00edmit de c\u00e0rrega"
+            },
             "charging_power_status": {
+                "name": "Estat de la pot\u00e8ncia de c\u00e0rrega",
                 "state": {
-                    "fault": "Error"
+                    "fault": "Error",
+                    "providing_power": "Subministrant energia"
                 }
             },
             "charging_status": {
@@ -50,7 +255,126 @@
                     "error": "Error",
                     "idle": "Inactiu"
                 }
+            },
+            "charging_type": {
+                "name": "Tipus de c\u00e0rrega",
+                "state": {
+                    "dc": "DC"
+                }
+            },
+            "distance_to_empty_battery": {
+                "name": "Autonomia de la bateria"
+            },
+            "distance_to_empty_tank": {
+                "name": "Autonomia del dip\u00f2sit"
+            },
+            "distance_to_service": {
+                "name": "Dist\u00e0ncia fins a la revisi\u00f3"
+            },
+            "engine_time_to_service": {
+                "name": "Temps fins a la revisi\u00f3 del motor"
+            },
+            "estimated_charging_time": {
+                "name": "Temps de c\u00e0rrega estimat"
+            },
+            "fuel_amount": {
+                "name": "Quantitat de combustible"
+            },
+            "service_warning": {
+                "state": {
+                    "distance_driven_almost_time_for_service": "Gaireb\u00e9 \u00e9s hora de la revisi\u00f3 per dist\u00e0ncia",
+                    "distance_driven_overdue_for_service": "Revisi\u00f3 per dist\u00e0ncia endarrerida",
+                    "distance_driven_time_for_service": "\u00c9s hora de la revisi\u00f3 per dist\u00e0ncia",
+                    "engine_hours_almost_time_for_service": "Gaireb\u00e9 \u00e9s hora de la revisi\u00f3 del motor",
+                    "engine_hours_overdue_for_service": "Revisi\u00f3 del motor endarrerida",
+                    "engine_hours_time_for_service": "\u00c9s hora de la revisi\u00f3 del motor",
+                    "no_warning": "Cap av\u00eds",
+                    "regular_maintenance_almost_time_for_service": "Gaireb\u00e9 \u00e9s hora de la revisi\u00f3",
+                    "regular_maintenance_overdue_for_service": "Revisi\u00f3 endarrerida",
+                    "regular_maintenance_time_for_service": "\u00c9s hora de la revisi\u00f3",
+                    "unknown_warning": "Av\u00eds desconegut"
+                }
+            },
+            "target_battery_charge_level": {
+                "name": "Nivell de c\u00e0rrega objectiu de la bateria"
+            },
+            "time_to_service": {
+                "name": "Temps fins a la revisi\u00f3"
+            },
+            "trip_meter_automatic": {
+                "name": "Dist\u00e0ncia del comptador parcial autom\u00e0tic"
+            },
+            "trip_meter_manual": {
+                "name": "Dist\u00e0ncia del comptador parcial manual"
             }
+        }
+    },
+    "exceptions": {
+        "command_failure": {
+            "message": "L'ordre {command} ha fallat. Estat: {status}. Missatge: {message}"
+        },
+        "image_error": {
+            "message": "No s'ha pogut carregar la imatge del vehicle des de: {url}"
+        },
+        "invalid_image_type": {
+            "message": "Tipus d'imatge no v\u00e0lid: {image_type}"
+        },
+        "no_vehicle": {
+            "message": "No s'han pogut obtenir les dades del vehicle."
+        },
+        "unauthorized": {
+            "message": "Ha fallat l'autenticaci\u00f3. {message}"
+        },
+        "update_failed": {
+            "message": "No s'han pogut actualitzar les dades."
+        }
+    },
+    "issues": {
+        "volvoid_migration": {
+            "fix_flow": {
+                "abort": {
+                    "reauth_started": "S'ha iniciat la reautenticaci\u00f3. Inicia la sessi\u00f3 amb les credencials noves per acabar la migraci\u00f3."
+                },
+                "error": {
+                    "no_new_credential": "No s'han trobat credencials d'aplicaci\u00f3 noves de Volvo. Primer afegeix les credencials de la teva aplicaci\u00f3 nova de l'API de Volvo, amb un ID de client que comenci per `vid-dc-`."
+                },
+                "step": {
+                    "confirm": {
+                        "description": "Volvo est\u00e0 migrant a un sistema nou de Volvo ID. La teva aplicaci\u00f3 actual de l'API de Volvo deixar\u00e0 de funcionar despr\u00e9s del 31 de gener de 2027.\n\n1. Al [portal per a desenvolupadors de Volvo]({volvo_dev_portal}), crea una aplicaci\u00f3 d'API nova i selecciona tots els \u00e0mbits. El seu ID de client comen\u00e7a per `vid-dc-`.\n2. A Home Assistant, ves a **Configuraci\u00f3** > **Dispositius i serveis** > **Credencials d'aplicaci\u00f3** i afegeix l'ID de client i el secret de l'aplicaci\u00f3 nova per a Volvo.\n3. Selecciona **Envia** per iniciar la reautenticaci\u00f3. Tria les credencials noves, inicia la sessi\u00f3 i marca **Remember me** (Recorda'm), si \u00e9s possible.\n4. Introdueix la clau API VCC de l'aplicaci\u00f3 nova.\n5. Repeteix la migraci\u00f3 per a cada entrada de la integraci\u00f3 Volvo que utilitzi l'aplicaci\u00f3 antiga. Nom\u00e9s quan totes aquestes entrades s'hagin migrat correctament, elimina l'aplicaci\u00f3 antiga del portal per a desenvolupadors de Volvo i les credencials d'aplicaci\u00f3 antigues de Home Assistant.",
+                        "title": "Migra {name} al nou Volvo ID"
+                    }
+                }
+            },
+            "title": "Cal migrar {name} a Volvo ID"
+        }
+    },
+    "selector": {
+        "service_param_image": {
+            "options": {
+                "exterior_back": "Exterior posterior",
+                "exterior_back_left": "Exterior posterior esquerre",
+                "exterior_back_right": "Exterior posterior dret",
+                "exterior_front": "Exterior davanter",
+                "exterior_front_left": "Exterior davanter esquerre",
+                "exterior_front_right": "Exterior davanter dret",
+                "exterior_side_left": "Exterior lateral esquerre",
+                "exterior_side_right": "Exterior lateral dret",
+                "interior": "Interior"
+            }
+        }
+    },
+    "services": {
+        "get_image_url": {
+            "description": "Obt\u00e9 l'adre\u00e7a URL d'una o m\u00e9s imatges espec\u00edfiques del vehicle.",
+            "fields": {
+                "entry": {
+                    "description": "L'entrada de la qual vols obtenir les imatges del vehicle."
+                },
+                "images": {
+                    "description": "Els tipus d'imatge que vols obtenir. Deixa-ho buit per obtenir totes les imatges."
+                }
+            },
+            "name": "Obt\u00e9n l'adre\u00e7a URL de la imatge"
         }
     }
 }

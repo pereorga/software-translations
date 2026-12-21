@@ -2,13 +2,35 @@
     "config": {
         "abort": {
             "already_configured": "El compte ja est\u00e0 configurat",
-            "cannot_connect": "Ha fallat la connexi\u00f3"
+            "api_rate_limit_reached": "S'ha arribat al l\u00edmit de peticions de l'API de Tado. Espera i torna-ho a provar m\u00e9s tard.",
+            "cannot_connect": "Ha fallat la connexi\u00f3",
+            "could_not_authenticate": "No s'ha pogut autenticar amb Tado.",
+            "no_homes": "No hi ha cap casa vinculada a aquest compte de Tado.",
+            "tado_x_unsupported": "Els dispositius Tado X no s\u00f3n compatibles amb aquesta integraci\u00f3. Tado X utilitza una API diferent a la qual Tado no permet accedir a tercers. Per utilitzar aquests dispositius amb Home Assistant, configura'ls mitjan\u00e7ant la integraci\u00f3 Matter amb un encaminador frontera Thread."
+        },
+        "progress": {
+            "wait_for_device": "Per autenticar-te, obre l'adre\u00e7a URL seg\u00fcent i inicia la sessi\u00f3 a Tado:\n{url}\nSi el codi no es copia autom\u00e0ticament, enganxa el codi seg\u00fcent per autoritzar la integraci\u00f3:\n\n```{code}```\n\n\nL'intent d'inici de sessi\u00f3 caducar\u00e0 al cap de cinc minuts."
+        },
+        "step": {
+            "homekit": {
+                "description": "S'ha descobert el teu dispositiu i s'ha d'autenticar amb Tado. Prem `Envia` per iniciar el proc\u00e9s d'autenticaci\u00f3.",
+                "title": "Autentica't amb Tado"
+            },
+            "reauth_confirm": {
+                "description": "Has de tornar a autenticar-te amb Tado. Prem `Envia` per iniciar el proc\u00e9s d'autenticaci\u00f3."
+            },
+            "timeout": {
+                "description": "El proc\u00e9s d'autenticaci\u00f3 ha esgotat el temps d'espera. Torna-ho a provar."
+            }
         }
     },
     "entity": {
         "binary_sensor": {
             "connection_state": {
                 "name": "Estat de connexi\u00f3"
+            },
+            "early_start": {
+                "name": "Inici anticipat"
             },
             "overlay": {
                 "name": "Superposici\u00f3"
@@ -25,12 +47,23 @@
                 }
             }
         },
+        "select": {
+            "heating_circuit": {
+                "name": "Circuit de calefacci\u00f3",
+                "state": {
+                    "no_heating_circuit": "Cap circuit"
+                }
+            }
+        },
         "sensor": {
             "ac": {
                 "name": "AC"
             },
             "automatic_geofencing": {
                 "name": "Geofencing autom\u00e0tic"
+            },
+            "geofencing_mode": {
+                "name": "Mode de geofencing"
             },
             "heating": {
                 "name": "Escalfant"
@@ -40,7 +73,24 @@
             },
             "solar_percentage": {
                 "name": "Percentatge solar"
+            },
+            "tado_mode": {
+                "name": "Mode de Tado"
+            },
+            "weather_condition": {
+                "name": "Condici\u00f3 meteorol\u00f2gica"
             }
+        }
+    },
+    "exceptions": {
+        "tado_x_unsupported": {
+            "message": "La casa \"{home}\" utilitza dispositius Tado X, que no s\u00f3n compatibles amb aquesta integraci\u00f3. Tado X utilitza una API diferent a la qual Tado no permet accedir a tercers. Per utilitzar aquests dispositius amb Home Assistant, configura'ls mitjan\u00e7ant la integraci\u00f3 Matter amb un encaminador frontera Thread."
+        }
+    },
+    "issues": {
+        "water_heater_fallback": {
+            "description": "Com que s'ha afegit compatibilitat amb les entitats d'escalfador d'aigua, \u00e9s possible que aquestes entitats utilitzin una superposici\u00f3 diferent. Configura les opcions de superposici\u00f3 de l'entitat de la integraci\u00f3 i de la zona d'escalfador d'aigua de l'aplicaci\u00f3 Tado (a Settings -> Rooms & Devices -> Hot Water).",
+            "title": "Les entitats d'escalfador d'aigua de Tado ara admeten opcions alternatives"
         }
     },
     "options": {
@@ -55,8 +105,13 @@
     },
     "services": {
         "add_meter_reading": {
+            "description": "Afegeix una lectura del comptador a Tado Energy IQ.",
             "fields": {
+                "config_entry": {
+                    "description": "Entrada de configuraci\u00f3 a la qual s'ha d'afegir la lectura del comptador."
+                },
                 "reading": {
+                    "description": "Lectura en m\u00b3 o kWh sense decimals.",
                     "name": "Lectura"
                 }
             }
@@ -74,11 +129,15 @@
         "set_climate_timer": {
             "description": "Activa entitats de clima durant un temps determinat.",
             "fields": {
+                "requested_overlay": {
+                    "description": "Tria aquesta opci\u00f3 o 'Per\u00edode de temps'. Permet triar una superposici\u00f3. MANUAL:=Superposici\u00f3 fins que l'usuari l'elimini; NEXT_TIME_BLOCK:=Superposici\u00f3 fins al seg\u00fcent bloc horari; TADO_DEFAULT:=Superposici\u00f3 segons la configuraci\u00f3 de l'aplicaci\u00f3 Tado."
+                },
                 "temperature": {
                     "description": "Temperatura a configurar l'entitat de clima.",
                     "name": "Temperatura"
                 },
                 "time_period": {
+                    "description": "Tria aquesta opci\u00f3 o 'Superposici\u00f3'. Estableix el per\u00edode de temps del canvi si vols ser espec\u00edfic.",
                     "name": "Per\u00edode del temportitzador"
                 }
             },
@@ -92,9 +151,11 @@
                     "name": "Temperatura"
                 },
                 "time_period": {
+                    "description": "Estableix el per\u00edode de temps de l'impuls.",
                     "name": "Per\u00edode de temps"
                 }
-            }
+            },
+            "name": "Configura el temporitzador de l'escalfador d'aigua"
         }
     }
 }

@@ -5,12 +5,16 @@
         },
         "error": {
             "cannot_connect": "Ha fallat la connexi\u00f3",
-            "invalid_auth": "Autenticaci\u00f3 inv\u00e0lida"
+            "invalid_auth": "Autenticaci\u00f3 inv\u00e0lida",
+            "transmission_version": "La versi\u00f3 m\u00ednima necess\u00e0ria \u00e9s la 4.0.0. Actualitza Transmission i torna-ho a provar."
         },
         "step": {
             "reauth_confirm": {
                 "data": {
                     "password": "Contrasenya"
+                },
+                "data_description": {
+                    "password": "Contrasenya per autenticar-se amb la inst\u00e0ncia de Transmission, si n'hi ha."
                 },
                 "description": "La contrasenya de {username} \u00e9s inv\u00e0lida.",
                 "title": "L'autenticaci\u00f3 de {name} ha caducat"
@@ -23,11 +27,31 @@
                     "port": "Port",
                     "ssl": "Utilitza un certificat SSL",
                     "username": "Nom d'usuari"
+                },
+                "data_description": {
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP de la inst\u00e0ncia de Transmission.",
+                    "password": "Contrasenya per autenticar-se amb la inst\u00e0ncia de Transmission, si n'hi ha.",
+                    "path": "Ruta de destinaci\u00f3 de les sol\u00b7licituds RPC, per exemple, `/transmission/rpc`.",
+                    "port": "N\u00famero de port de la inst\u00e0ncia de Transmission.",
+                    "ssl": "Connecta't a la interf\u00edcie RPC de Transmission mitjan\u00e7ant HTTPS.",
+                    "username": "Nom d'usuari per autenticar-se amb la inst\u00e0ncia de Transmission, si n'hi ha."
                 }
             }
         }
     },
     "entity": {
+        "event": {
+            "torrent": {
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "removed": "Eliminat",
+                            "started": "Iniciat"
+                        }
+                    }
+                }
+            }
+        },
         "sensor": {
             "active_torrents": {
                 "name": "Torrents actius",
@@ -37,6 +61,9 @@
                 "name": "Torrents completats",
                 "unit_of_measurement": "torrents"
             },
+            "download_dir_free_space": {
+                "name": "Espai de disc disponible"
+            },
             "download_speed": {
                 "name": "Velocitat de baixada"
             },
@@ -44,9 +71,21 @@
                 "name": "Torrents en pausa",
                 "unit_of_measurement": "torrents"
             },
+            "session_download": {
+                "name": "Baixada de la sessi\u00f3"
+            },
+            "session_ratio": {
+                "name": "R\u00e0tio de la sessi\u00f3"
+            },
+            "session_upload": {
+                "name": "Pujada de la sessi\u00f3"
+            },
             "started_torrents": {
                 "name": "Torrents iniciats",
                 "unit_of_measurement": "torrents"
+            },
+            "total_ratio": {
+                "name": "R\u00e0tio total"
             },
             "total_torrents": {
                 "name": "Torrents totals",
@@ -74,13 +113,40 @@
             }
         }
     },
+    "exceptions": {
+        "could_not_add_torrent": {
+            "message": "No s'ha pogut afegir el torrent: tipus no compatible o sense perm\u00eds."
+        },
+        "version_error": {
+            "message": "Est\u00e0s executant la versi\u00f3 {transmission_version} de Transmission. La versi\u00f3 m\u00ednima necess\u00e0ria \u00e9s la {min_version}. Actualitza Transmission i despr\u00e9s reinicia Home Assistant."
+        }
+    },
     "options": {
         "step": {
             "init": {
                 "data": {
                     "limit": "L\u00edmit",
                     "order": "Ordre"
+                },
+                "data_description": {
+                    "limit": "Nombre m\u00e0xim de torrents que es mostren als atributs d'informaci\u00f3 dels torrents.",
+                    "order": "Ordre en qu\u00e8 es llisten els torrents als atributs d'informaci\u00f3 dels torrents."
                 }
+            }
+        }
+    },
+    "selector": {
+        "order": {
+            "options": {
+                "best_ratio_first": "Primer els de millor r\u00e0tio",
+                "newest_first": "Primer els m\u00e9s nous",
+                "oldest_first": "Primer els m\u00e9s antics",
+                "worst_ratio_first": "Primer els de pitjor r\u00e0tio"
+            }
+        },
+        "torrent_filter": {
+            "options": {
+                "started": "Iniciats"
             }
         }
     },
@@ -88,6 +154,17 @@
         "add_torrent": {
             "description": "Afegeix un nou torrent a descarregar (URL, enlla\u00e7 magn\u00e8tic o codificat en Base64).",
             "fields": {
+                "download_path": {
+                    "description": "Ruta opcional on s'ha de baixar el torrent. Si no s'especifica, s'utilitza el directori de baixades per defecte.",
+                    "name": "Ruta de baixada"
+                },
+                "entry_id": {
+                    "description": "ID de l'entrada de configuraci\u00f3 a utilitzar.",
+                    "name": "Entrada de Transmission"
+                },
+                "labels": {
+                    "description": "Llista opcional d'etiquetes, separades per comes, que s'assignen al torrent."
+                },
                 "torrent": {
                     "description": "URL, enlla\u00e7 magn\u00e8tic o fitxer codificat en Base64.",
                     "name": "Torrent"
@@ -95,12 +172,25 @@
             },
             "name": "Afegeix torrent"
         },
+        "get_torrents": {
+            "description": "Obt\u00e9 una llista dels torrents actuals",
+            "fields": {
+                "entry_id": {
+                    "description": "ID de l'entrada de configuraci\u00f3 a utilitzar.",
+                    "name": "Entrada de Transmission"
+                }
+            }
+        },
         "remove_torrent": {
             "description": "Elimina un torrent.",
             "fields": {
                 "delete_data": {
                     "description": "Elimina les dades d'un torrent.",
                     "name": "Elimina dades"
+                },
+                "entry_id": {
+                    "description": "ID de l'entrada de configuraci\u00f3 a utilitzar.",
+                    "name": "Entrada de Transmission"
                 },
                 "id": {
                     "description": "ID del torrent.",
@@ -112,6 +202,10 @@
         "start_torrent": {
             "description": "Inicia un torrent.",
             "fields": {
+                "entry_id": {
+                    "description": "ID de l'entrada de configuraci\u00f3 a utilitzar.",
+                    "name": "Entrada de Transmission"
+                },
                 "id": {
                     "description": "ID del torrent.",
                     "name": "ID"
@@ -122,6 +216,10 @@
         "stop_torrent": {
             "description": "Atura un torrent.",
             "fields": {
+                "entry_id": {
+                    "description": "ID de l'entrada de configuraci\u00f3 a utilitzar.",
+                    "name": "Entrada de Transmission"
+                },
                 "id": {
                     "description": "ID del torrent.",
                     "name": "ID"

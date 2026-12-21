@@ -9,6 +9,14 @@
             "unknown": "Error inesperat"
         },
         "step": {
+            "reauth_confirm": {
+                "data": {
+                    "api_key": "Clau API",
+                    "api_token": "Token d'API"
+                },
+                "description": "El token i el secret de l'API de SwitchBot ja no s\u00f3n v\u00e0lids. Introdueix un token i un secret nous de l'aplicaci\u00f3 SwitchBot.",
+                "title": "L'autenticaci\u00f3 de {name} ha caducat"
+            },
             "user": {
                 "data": {
                     "api_key": "Clau API",
@@ -35,6 +43,7 @@
                 "state_attributes": {
                     "mode": {
                         "state": {
+                            "drying_filter": "Assecament del filtre",
                             "high": "Alt/a",
                             "low": "Baix/a",
                             "medium": "Mitj\u00e0/na"
@@ -43,21 +52,67 @@
                 }
             }
         },
+        "image": {
+            "display": {
+                "name": "Pantalla"
+            }
+        },
         "select": {
             "night_light_control": {
+                "name": "Llum de nit",
                 "state": {
+                    "bright": "Brillant",
                     "off": "OFF",
-                    "on": "ON"
+                    "on": "ON",
+                    "soft": "Suau"
                 }
             }
         },
         "sensor": {
             "lock_state": {
                 "state": {
+                    "half_locked": "Mig bloquejat",
+                    "latch_bolt_locked": "Bloquejat amb el pestell",
                     "locked": "Bloquejat",
                     "unlocked": "Desbloquejat"
                 }
             }
+        }
+    },
+    "exceptions": {
+        "command_failed": {
+            "message": "Ha fallat l'ordre de SwitchBot Cloud: {error}"
+        },
+        "connection_error": {
+            "message": "Error en comunicar-se amb SwitchBot Cloud: {error}"
+        },
+        "device_offline": {
+            "message": "El dispositiu de SwitchBot Cloud est\u00e0 fora de l\u00ednia."
+        },
+        "invalid_auth": {
+            "message": "Autenticaci\u00f3 inv\u00e0lida en connectar-se a l'API de SwitchBot"
+        },
+        "no_valid_mac_address": {
+            "message": "No s'ha obtingut cap adre\u00e7a MAC v\u00e0lida."
+        },
+        "update_connection_error": {
+            "message": "S'ha produ\u00eft un error en obtenir les dades de SwitchBot Cloud"
+        }
+    },
+    "services": {
+        "upload_art_frame_image": {
+            "description": "Puja imatges web al dispositiu.",
+            "fields": {
+                "device_id": {
+                    "description": "Dispositiu AI Art Frame de destinaci\u00f3.",
+                    "name": "Dispositius"
+                },
+                "image_url": {
+                    "description": "URL de la imatge que es vol pujar.",
+                    "name": "URL de la imatge"
+                }
+            },
+            "name": "Puja una imatge a l'AI Art Frame"
         }
     }
 }

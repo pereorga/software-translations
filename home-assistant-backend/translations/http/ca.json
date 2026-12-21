@@ -1,8 +1,55 @@
 {
     "issues": {
+        "deprecated_yaml": {
+            "description": "S'ha importat la configuraci\u00f3 HTTP existent de `configuration.yaml`. Ara la integraci\u00f3 `http` es configura des de la interf\u00edcie d'usuari, a **Configuraci\u00f3** > **Sistema** > **Xarxa**.\n\nElimina el bloc `http:` del fitxer `configuration.yaml` i reinicia Home Assistant.",
+            "title": "La configuraci\u00f3 YAML d'HTTP est\u00e0 en des\u00fas"
+        },
+        "deprecated_yaml_import_error": {
+            "description": "No s'ha pogut migrar la configuraci\u00f3 `http` de `configuration.yaml` a l'emmagatzematge de la integraci\u00f3. Consulta els registres per a m\u00e9s detalls i configura la integraci\u00f3 `http` des de la interf\u00edcie d'usuari, a **Configuraci\u00f3** > **Sistema** > **Xarxa**.",
+            "title": "No s'ha pogut importar la configuraci\u00f3 YAML d'HTTP"
+        },
         "ssl_configured_without_configured_urls": {
             "description": "Home Assistant ha detectat que s'ha configurat l'SSL a la teva inst\u00e0ncia per\u00f2 no s'ha definit cap URL personalitzat extern per a Internet. Aix\u00f2 pot provocar un comportament inesperat. El text a veu pot fallar i \u00e9s possible que les integracions no es puguin connectar correctament a la teva inst\u00e0ncia. Per solucionar aquest problema, v\u00e9s a Configuraci\u00f3 > Sistema > Xarxa; a la secci\u00f3 \"URL de Home Assistant\", configura les noves adreces \"Internet\" i \"Xarxa local\" que coincideixin amb la teva configuraci\u00f3 d'SSL.",
             "title": "L'SSL est\u00e0 configurat sense URL extern o intern"
+        },
+        "ssl_profile_outdated": {
+            "fix_flow": {
+                "abort": {
+                    "issue_ignored": "Es continua fent servir el perfil `{profile}` i s'ignora aquesta reparaci\u00f3.",
+                    "pending_config": "Hi ha un altre canvi de configuraci\u00f3 HTTP pendent d'aplicar o de confirmar. Primer confirma'l o desf\u00e9s-lo i, despr\u00e9s, torna-ho a provar."
+                },
+                "step": {
+                    "confirm_intermediate_v6": {
+                        "description": "Home Assistant es reiniciar\u00e0 i far\u00e0 servir el perfil **Intermedi v6**. Els clients que depenen dels m\u00e8todes de xifratge antics ja no es podran connectar, per exemple Internet Explorer o altres aplicacions que fan servir el xifratge integrat de Windows 7 o 8.1 si el teu certificat fa servir una clau RSA.\n\nDespr\u00e9s del reinici, confirma la nova configuraci\u00f3 en un termini de 5 minuts, quan Home Assistant s'obri al navegador. Si no la confirmes, per exemple perqu\u00e8 ja no et pots connectar, Home Assistant restaura autom\u00e0ticament el perfil `{profile}`.\n\nDespr\u00e9s, comprova que els dispositius que es connecten a Home Assistant per HTTPS continuen funcionant, per exemple els altaveus que reprodueixen contingut multim\u00e8dia de Home Assistant o els dispositius que criden webhooks. Si alguna cosa ja no es pot connectar, torna al perfil anterior a **Configuraci\u00f3** > **Sistema** > **Xarxa** > **Servidor HTTP** > **SSL/TLS**.",
+                        "submit": "Actualitza i reinicia",
+                        "title": "Actualitza la configuraci\u00f3 de xifratge HTTPS"
+                    },
+                    "confirm_modern_v6": {
+                        "description": "Home Assistant es reiniciar\u00e0 i far\u00e0 servir el perfil **Modern v6**. Els dispositius i les aplicacions que no s\u00f3n compatibles amb TLS 1.3 ja no es podran connectar, per exemple alguns dispositius dom\u00f2tics, altaveus antics o tel\u00e8fons i tauletes amb una versi\u00f3 anterior a Android 10.\n\nDespr\u00e9s del reinici, confirma la nova configuraci\u00f3 en un termini de 5 minuts, quan Home Assistant s'obri al navegador. Si no la confirmes, per exemple perqu\u00e8 ja no et pots connectar, Home Assistant restaura autom\u00e0ticament el perfil `{profile}`.\n\nDespr\u00e9s, comprova que els dispositius que es connecten a Home Assistant per HTTPS continuen funcionant, per exemple els altaveus que reprodueixen contingut multim\u00e8dia de Home Assistant o els dispositius que criden webhooks. Si alguna cosa ja no es pot connectar, torna al perfil anterior a **Configuraci\u00f3** > **Sistema** > **Xarxa** > **Servidor HTTP** > **SSL/TLS**.",
+                        "submit": "Actualitza i reinicia",
+                        "title": "Actualitza la configuraci\u00f3 de xifratge HTTPS"
+                    },
+                    "ignore": {
+                        "description": "Home Assistant continuar\u00e0 fent servir el perfil `{profile}` i s'amagar\u00e0 aquesta reparaci\u00f3. Pots canviar el perfil en qualsevol moment a **Configuraci\u00f3** > **Sistema** > **Xarxa** > **Servidor HTTP** > **SSL/TLS**.",
+                        "submit": "Ignora",
+                        "title": "Actualitza la configuraci\u00f3 de xifratge HTTPS"
+                    },
+                    "init": {
+                        "description": "La configuraci\u00f3 de xifratge HTTPS del teu Home Assistant est\u00e0 desactualitzada. Fa servir `{profile}`, que es basa en les recomanacions de TLS de Mozilla del 2016 (versi\u00f3 4) i encara permet m\u00e8todes de xifratge antics que ja no es consideren segurs. El teu certificat SSL no es veu afectat i no cal canviar-lo.\n\nAix\u00f2 nom\u00e9s afecta els dispositius i les aplicacions que es connecten a Home Assistant per HTTPS, com ara els navegadors, les aplicacions de Home Assistant, les tauletes de paret, els dispositius que criden webhooks i els altaveus que reprodueixen missatges de text-a-veu o contingut multim\u00e8dia de Home Assistant. Les connexions que fa Home Assistant als teus dispositius i serveis no es veuen afectades.\n\nEt recomanem actualitzar a **Intermedi v6**, basat en les recomanacions actuals (versi\u00f3 6). Accepta TLS 1.2 i TLS 1.3, per\u00f2 nom\u00e9s amb m\u00e8todes de xifratge actuals, de manera que funciona amb gaireb\u00e9 tots els dispositius i aplicacions.\n\nTria **Modern v6** nom\u00e9s si saps que tot el que es connecta a Home Assistant \u00e9s compatible amb TLS 1.3. Els navegadors actuals ho s\u00f3n, per\u00f2 alguns dispositius dom\u00f2tics, els altaveus antics i els tel\u00e8fons o tauletes amb una versi\u00f3 anterior a Android 10 no ho s\u00f3n.\n\nClients compatibles m\u00e9s antics:\n\n| Perfil | Chrome | Firefox | Safari | iOS | Android | Edge |\n| --- | --- | --- | --- | --- | --- | --- |\n| Intermedi v6 | 49 | 31 | 9 | 9 | 4.4 | 15 |\n| Modern v6 | 70 | 63 | 12.1 | 12.2 | 10 | 75 |\n\nSi despr\u00e9s del reinici ja no pots accedir a Home Assistant, torna autom\u00e0ticament a `{profile}` al cap de 5 minuts. Pots tancar aquest di\u00e0leg per decidir-ho m\u00e9s tard o canviar el perfil en qualsevol moment a **Configuraci\u00f3** > **Sistema** > **Xarxa** > **Servidor HTTP** > **SSL/TLS**.",
+                        "menu_options": {
+                            "confirm_intermediate_v6": "Actualitza a Intermedi v6 (recomanat)",
+                            "confirm_modern_v6": "Actualitza a Modern v6 (nom\u00e9s TLS 1.3)",
+                            "ignore": "Mant\u00e9n el perfil actual"
+                        },
+                        "title": "Actualitza la configuraci\u00f3 de xifratge HTTPS"
+                    }
+                }
+            },
+            "title": "Actualitza la configuraci\u00f3 de xifratge HTTPS"
+        },
+        "yaml_still_present_after_migration": {
+            "description": "La configuraci\u00f3 HTTP de `configuration.yaml` ja s'ha migrat i ara s'ignora. Elimina el bloc `http:` del fitxer `configuration.yaml`. Gestiona la configuraci\u00f3 HTTP des de la interf\u00edcie d'usuari, a **Configuraci\u00f3** > **Sistema** > **Xarxa**.",
+            "title": "La configuraci\u00f3 YAML d'HTTP s'ignora despr\u00e9s de la migraci\u00f3"
         }
     }
 }

@@ -12,56 +12,268 @@
             "reauth_confirm": {
                 "data": {
                     "api_key": "Clau API"
-                }
+                },
+                "data_description": {
+                    "api_key": "La teva clau API d'Anthropic."
+                },
+                "description": "Cal tornar a autenticar-se. Introdueix la clau API actualitzada."
+            },
+            "reconfigure": {
+                "data": {
+                    "api_key": "Clau API"
+                },
+                "data_description": {
+                    "api_key": "La teva clau API d'Anthropic."
+                },
+                "description": "Introdueix la clau API d'Anthropic actualitzada."
             },
             "user": {
                 "data": {
                     "api_key": "Clau API"
-                }
+                },
+                "data_description": {
+                    "api_key": "La teva clau API d'Anthropic."
+                },
+                "description": "Configura la integraci\u00f3 Anthropic proporcionant la teva clau API d'Anthropic. Pots trobar les instruccions per obtenir una clau API a [la documentaci\u00f3]({instructions_url})."
             }
         }
     },
     "config_subentries": {
         "ai_task_data": {
+            "abort": {
+                "entry_not_loaded": "No es poden afegir elements mentre la configuraci\u00f3 est\u00e0 desactivada."
+            },
+            "entry_type": "Tasca d'IA",
+            "error": {
+                "api_error": "No s'ha pogut obtenir la informaci\u00f3 del model: {message}",
+                "effort_requires_thinking": "Aquest nivell d'esfor\u00e7 no \u00e9s compatible amb el tipus de pensament seleccionat.",
+                "model_not_found": "No s'ha trobat el model",
+                "model_retired": "Aquest model est\u00e0 retirat. Selecciona'n un altre.",
+                "thinking_budget_too_large": "El pressupost de pensament ha de ser inferior al nombre m\u00e0xim de tokens."
+            },
+            "initiate_flow": {
+                "reconfigure": "Reconfigura la tasca d'IA",
+                "user": "Afegeix una tasca d'IA"
+            },
             "step": {
                 "init": {
                     "data": {
-                        "name": "Nom"
+                        "chat_model": "Model",
+                        "name": "Nom",
+                        "prompt_caching": "Estrat\u00e8gia de mem\u00f2ria cau"
+                    },
+                    "data_description": {
+                        "chat_model": "Model que servir\u00e0 les respostes.",
+                        "name": "Nom d'aquesta configuraci\u00f3",
+                        "prompt_caching": "Optimitza el cost de l'API i els temps de resposta segons el teu \u00fas.",
+                        "recommended": "Utilitza la configuraci\u00f3 predeterminada"
                     }
                 },
                 "model": {
                     "data": {
-                        "max_tokens": "Nombre m\u00e0xim de 'tokens' que es retornaran a la resposta"
-                    }
+                        "code_execution": "Execuci\u00f3 de codi",
+                        "effort": "Esfor\u00e7",
+                        "max_tokens": "Nombre m\u00e0xim de 'tokens' que es retornaran a la resposta",
+                        "thinking_budget": "Pressupost de pensament",
+                        "thinking_type": "Tipus de pensament",
+                        "tool_search": "Activa l'eina de cerca d'eines",
+                        "user_location": "Inclou la ubicaci\u00f3 de casa",
+                        "web_fetch": "Activa l'obtenci\u00f3 web",
+                        "web_fetch_max_uses": "Nombre m\u00e0xim d'obtencions web",
+                        "web_search": "Activa la cerca web",
+                        "web_search_max_uses": "Nombre m\u00e0xim de cerques web"
+                    },
+                    "data_description": {
+                        "code_execution": "Permet que el model executi codi en un entorn a\u00efllat segur, de manera que pugui analitzar dades i fer c\u00e0lculs complexos.",
+                        "effort": "Controla quants tokens utilitza Claude en respondre, equilibrant l'exhaustivitat de la resposta i l'efici\u00e8ncia en l'\u00fas de tokens",
+                        "max_tokens": "Limita el nombre de tokens de la resposta.",
+                        "thinking_budget": "Tokens disponibles per al pensament ampliat quan el tipus de pensament \u00e9s \u00abActivat\u00bb. Ha de ser inferior al nombre m\u00e0xim de tokens de resposta.",
+                        "thinking_type": "Controla quan Claude dedica tokens addicionals a raonar sobre les sol\u00b7licituds o els resultats de les eines.",
+                        "tool_search": "Activa el descobriment din\u00e0mic d'eines en lloc de precarregar totes les eines al context",
+                        "user_location": "Adapta els resultats de la cerca a la ubicaci\u00f3 de casa",
+                        "web_fetch": "L'eina d'obtenci\u00f3 web permet a Claude recuperar el contingut complet de p\u00e0gines web i documents PDF concrets per ampliar el context de Claude amb contingut web en directe",
+                        "web_fetch_max_uses": "Limita el nombre d'obtencions web que es fan per resposta",
+                        "web_search": "L'eina de cerca web dona a Claude acc\u00e9s directe a contingut web en temps real, cosa que li permet respondre preguntes amb informaci\u00f3 actualitzada m\u00e9s enll\u00e0 de la seva data l\u00edmit de coneixement",
+                        "web_search_max_uses": "Limita el nombre de cerques que es fan per resposta"
+                    },
+                    "title": "Opcions espec\u00edfiques del model"
                 }
             }
         },
         "conversation": {
+            "abort": {
+                "entry_not_loaded": "No es poden afegir elements mentre la configuraci\u00f3 est\u00e0 desactivada."
+            },
+            "error": {
+                "api_error": "No s'ha pogut obtenir la informaci\u00f3 del model: {message}",
+                "effort_requires_thinking": "Aquest nivell d'esfor\u00e7 no \u00e9s compatible amb el tipus de pensament seleccionat.",
+                "model_not_found": "No s'ha trobat el model",
+                "model_retired": "Aquest model est\u00e0 retirat. Selecciona'n un altre.",
+                "thinking_budget_too_large": "El pressupost de pensament ha de ser inferior al nombre m\u00e0xim de tokens."
+            },
+            "initiate_flow": {
+                "reconfigure": "Reconfigura l'agent de conversa",
+                "user": "Afegeix un agent de conversa"
+            },
             "step": {
                 "init": {
                     "data": {
+                        "chat_model": "Model",
                         "name": "Nom",
-                        "prompt": "Instruccions"
+                        "prompt": "Instruccions",
+                        "prompt_caching": "Estrat\u00e8gia de mem\u00f2ria cau"
+                    },
+                    "data_description": {
+                        "chat_model": "Model que servir\u00e0 les respostes.",
+                        "llm_hass_api": "**Control de dispositius** nom\u00e9s accedeix a les entitats que exposes als assistents de veu. **Home Assistant** accedeix a tot i nom\u00e9s funciona per als administradors, no per als dispositius d'assistent de veu.",
+                        "name": "Nom d'aquesta configuraci\u00f3",
+                        "prompt": "Indica com ha de respondre l'LLM. Pot ser una plantilla.",
+                        "prompt_caching": "Optimitza el cost de l'API i els temps de resposta segons el teu \u00fas.",
+                        "recommended": "Utilitza la configuraci\u00f3 predeterminada"
                     }
                 },
                 "model": {
                     "data": {
-                        "max_tokens": "Nombre m\u00e0xim de 'tokens' que es retornaran a la resposta"
-                    }
+                        "code_execution": "Execuci\u00f3 de codi",
+                        "effort": "Esfor\u00e7",
+                        "max_tokens": "Nombre m\u00e0xim de 'tokens' que es retornaran a la resposta",
+                        "thinking_budget": "Pressupost de pensament",
+                        "thinking_type": "Tipus de pensament",
+                        "tool_search": "Activa l'eina de cerca d'eines",
+                        "user_location": "Inclou la ubicaci\u00f3 de casa",
+                        "web_fetch": "Activa l'obtenci\u00f3 web",
+                        "web_fetch_max_uses": "Nombre m\u00e0xim d'obtencions web",
+                        "web_search": "Activa la cerca web",
+                        "web_search_max_uses": "Nombre m\u00e0xim de cerques web"
+                    },
+                    "data_description": {
+                        "code_execution": "Permet que el model executi codi en un entorn a\u00efllat segur, de manera que pugui analitzar dades i fer c\u00e0lculs complexos.",
+                        "effort": "Controla quants tokens utilitza Claude en respondre, equilibrant l'exhaustivitat de la resposta i l'efici\u00e8ncia en l'\u00fas de tokens",
+                        "max_tokens": "Limita el nombre de tokens de la resposta.",
+                        "thinking_budget": "Tokens disponibles per al pensament ampliat quan el tipus de pensament \u00e9s \u00abActivat\u00bb. Ha de ser inferior al nombre m\u00e0xim de tokens de resposta.",
+                        "thinking_type": "Controla quan Claude dedica tokens addicionals a raonar sobre les sol\u00b7licituds o els resultats de les eines.",
+                        "tool_search": "Activa el descobriment din\u00e0mic d'eines en lloc de precarregar totes les eines al context",
+                        "user_location": "Adapta els resultats de la cerca a la ubicaci\u00f3 de casa",
+                        "web_fetch": "L'eina d'obtenci\u00f3 web permet a Claude recuperar el contingut complet de p\u00e0gines web i documents PDF concrets per ampliar el context de Claude amb contingut web en directe",
+                        "web_fetch_max_uses": "Limita el nombre d'obtencions web que es fan per resposta",
+                        "web_search": "L'eina de cerca web dona a Claude acc\u00e9s directe a contingut web en temps real, cosa que li permet respondre preguntes amb informaci\u00f3 actualitzada m\u00e9s enll\u00e0 de la seva data l\u00edmit de coneixement",
+                        "web_search_max_uses": "Limita el nombre de cerques que es fan per resposta"
+                    },
+                    "title": "Opcions espec\u00edfiques del model"
                 }
             }
+        }
+    },
+    "exceptions": {
+        "api_authentication_error": {
+            "message": "Error d'autenticaci\u00f3 amb l'API d'Anthropic: {message}. Cal tornar a autenticar-se."
+        },
+        "api_error": {
+            "message": "Error de l'API d'Anthropic: {message}."
+        },
+        "api_refusal": {
+            "message": "S'ha detectat una possible infracci\u00f3 de les pol\u00edtiques."
+        },
+        "json_parse_error": {
+            "message": "Error en la resposta estructurada de Claude."
+        },
+        "response_context_window_exceeded": {
+            "message": "Claude ha arribat al l\u00edmit de la finestra de context abans de completar la resposta."
+        },
+        "response_incomplete": {
+            "message": "Claude no ha pogut completar la resposta dins del nombre de sol\u00b7licituds perm\u00e8s."
+        },
+        "response_max_tokens": {
+            "message": "Claude ha arribat al l\u00edmit de tokens de sortida abans de completar la resposta."
+        },
+        "response_not_found": {
+            "message": "L'\u00faltim contingut del registre del xat no \u00e9s un AssistantContent."
+        },
+        "response_stop_sequence": {
+            "message": "Claude s'ha aturat en trobar una seq\u00fc\u00e8ncia d'aturada."
+        },
+        "subentry_not_found": {
+            "message": "No s'ha trobat la subentrada."
+        },
+        "system_message_not_found": {
+            "message": "El primer missatge ha de ser un missatge del sistema."
+        },
+        "tool_args_parse_error": {
+            "message": "Claude ha retornat arguments d'eina inv\u00e0lids."
+        },
+        "unexpected_chat_log_content": {
+            "message": "Tipus de contingut inesperat al registre del xat: {type}."
+        },
+        "unexpected_stream_object": {
+            "message": "S'esperava un flux de missatges."
+        },
+        "unknown_issue_id": {
+            "message": "ID de problema desconegut."
+        },
+        "user_message_not_found": {
+            "message": "L'\u00faltim missatge ha de ser un missatge de l'usuari per poder afegir-hi fitxers adjunts."
+        },
+        "wrong_file_path": {
+            "message": "`{file_path}` no existeix."
+        },
+        "wrong_file_type": {
+            "message": "El model {model} no admet fitxers de tipus {mime_type} (per a `{file_path}`)."
         }
     },
     "issues": {
         "model_deprecated": {
             "fix_flow": {
+                "error": {
+                    "api_error": "No s'ha pogut obtenir la informaci\u00f3 del model: {message}",
+                    "model_not_active": "Selecciona un model actiu."
+                },
                 "step": {
                     "init": {
                         "data": {
                             "chat_model": "Model"
-                        }
+                        },
+                        "data_description": {
+                            "chat_model": "Selecciona el nou model a utilitzar."
+                        },
+                        "description": "Est\u00e0s actualitzant {subentry_name} ({subentry_type}) a {entry_name}. El model actual, {model}, est\u00e0 obsolet. Selecciona un model actiu per continuar.\n\nData d'obsolesc\u00e8ncia: {deprecation_date}\nData de retirada: {retirement_date}",
+                        "title": "Actualitza el model"
+                    },
+                    "retired": {
+                        "data": {
+                            "chat_model": "Model"
+                        },
+                        "data_description": {
+                            "chat_model": "Selecciona el nou model a utilitzar."
+                        },
+                        "description": "Est\u00e0s actualitzant {subentry_name} ({subentry_type}) a {entry_name}. El model actual, {model}, est\u00e0 retirat i ja no es pot utilitzar. Selecciona un model actiu per continuar.\n\nData d'obsolesc\u00e8ncia: {deprecation_date}\nData de retirada: {retirement_date}",
+                        "title": "Actualitza el model"
                     }
                 }
+            },
+            "title": "Model obsolet a {entry_name}"
+        }
+    },
+    "selector": {
+        "effort": {
+            "options": {
+                "high": "Alt",
+                "low": "Baix",
+                "max": "M\u00e0xim",
+                "medium": "Mitj\u00e0",
+                "xhigh": "Molt alt"
+            }
+        },
+        "prompt_caching": {
+            "options": {
+                "prompt": "Indicaci\u00f3 del sistema"
+            }
+        },
+        "thinking_type": {
+            "options": {
+                "adaptive": "Adaptatiu",
+                "between_tools": "Entre crides a eines",
+                "disabled": "Desactivat",
+                "enabled": "Activat"
             }
         }
     }

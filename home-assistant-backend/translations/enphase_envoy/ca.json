@@ -2,7 +2,8 @@
     "config": {
         "abort": {
             "already_configured": "El dispositiu ja est\u00e0 configurat",
-            "reauth_successful": "Re-autenticaci\u00f3 realitzada correctament"
+            "reauth_successful": "Re-autenticaci\u00f3 realitzada correctament",
+            "unique_id_mismatch": "El n\u00famero de s\u00e8rie del dispositiu no coincideix amb l'anterior"
         },
         "error": {
             "cannot_connect": "No es pot connectar: {reason}",
@@ -13,30 +14,56 @@
         "step": {
             "reauth_confirm": {
                 "data": {
+                    "no_solar_mode": "L'Envoy no t\u00e9 inversors solars.",
                     "password": "Contrasenya",
+                    "token": "Token d'acc\u00e9s de l'Envoy",
+                    "use_manual_token": "Introdueix manualment el token d'acc\u00e9s de l'Envoy",
                     "username": "Nom d'usuari"
+                },
+                "data_description": {
+                    "no_solar_mode": "Activa aquesta opci\u00f3 si el teu Envoy no t\u00e9 inversors solars, per evitar que s'esgoti el temps d'espera de les dades de producci\u00f3 durant la c\u00e0rrega de la integraci\u00f3. No l'activis si tens Enphase AC Batteries (ACB), perqu\u00e8 desactiva la recollida de les seves dades de pot\u00e8ncia.",
+                    "password": "En blanc o la contrasenya d'Enphase Cloud",
+                    "token": "Ves a l'[inici de sessi\u00f3 d'Enphase]({enphase_url}) per obtenir un token nou. Durada actual del token: {token_life} dies.",
+                    "use_manual_token": "Si el teu compte d'Enphase Cloud t\u00e9 activada l'autenticaci\u00f3 de m\u00faltiples factors, marca aquesta opci\u00f3 per afegir o actualitzar el token manualment.",
+                    "username": "Nom d'usuari d'instal\u00b7lador o d'Enphase Cloud"
                 },
                 "description": "Per a la versi\u00f3 de microprogramari 7.0 i posteriors, introdueix les credencials del n\u00favol d'Enphase, per als models m\u00e9s antics, introdueix el nom d'usuari `installer` sense contrasenya."
             },
             "reconfigure": {
                 "data": {
                     "host": "Amfitri\u00f3",
+                    "no_solar_mode": "L'Envoy no t\u00e9 inversors solars.",
                     "password": "Contrasenya",
+                    "token": "Token d'acc\u00e9s de l'Envoy",
+                    "use_manual_token": "Introdueix manualment el token d'acc\u00e9s de l'Envoy",
                     "username": "Nom d'usuari"
                 },
                 "data_description": {
-                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP de la passarel\u00b7la Enphase Envoy."
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP de la passarel\u00b7la Enphase Envoy.",
+                    "no_solar_mode": "Activa aquesta opci\u00f3 si el teu Envoy no t\u00e9 inversors solars, per evitar que s'esgoti el temps d'espera de les dades de producci\u00f3 durant la c\u00e0rrega de la integraci\u00f3. No l'activis si tens Enphase AC Batteries (ACB), perqu\u00e8 desactiva la recollida de les seves dades de pot\u00e8ncia.",
+                    "password": "En blanc o la contrasenya d'Enphase Cloud",
+                    "token": "Ves a l'[inici de sessi\u00f3 d'Enphase]({enphase_url}) per obtenir un token nou. Durada actual del token: {token_life} dies.",
+                    "use_manual_token": "Si el teu compte d'Enphase Cloud t\u00e9 activada l'autenticaci\u00f3 de m\u00faltiples factors, marca aquesta opci\u00f3 per afegir o actualitzar el token manualment.",
+                    "username": "Nom d'usuari d'instal\u00b7lador o d'Enphase Cloud"
                 },
                 "description": "Per a la versi\u00f3 de microprogramari 7.0 i posteriors, introdueix les credencials del n\u00favol d'Enphase, per als models m\u00e9s antics, introdueix el nom d'usuari `installer` sense contrasenya."
             },
             "user": {
                 "data": {
                     "host": "Amfitri\u00f3",
+                    "no_solar_mode": "L'Envoy no t\u00e9 inversors solars.",
                     "password": "Contrasenya",
+                    "token": "Token d'acc\u00e9s de l'Envoy",
+                    "use_manual_token": "Introdueix manualment el token d'acc\u00e9s de l'Envoy",
                     "username": "Nom d'usuari"
                 },
                 "data_description": {
-                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP de la passarel\u00b7la Enphase Envoy."
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP de la passarel\u00b7la Enphase Envoy.",
+                    "no_solar_mode": "Activa aquesta opci\u00f3 si el teu Envoy no t\u00e9 inversors solars, per evitar que s'esgoti el temps d'espera de les dades de producci\u00f3 durant la c\u00e0rrega de la integraci\u00f3. No l'activis si tens Enphase AC Batteries (ACB), perqu\u00e8 desactiva la recollida de les seves dades de pot\u00e8ncia.",
+                    "password": "En blanc o la contrasenya d'Enphase Cloud",
+                    "token": "Ves a l'[inici de sessi\u00f3 d'Enphase]({enphase_url}) per obtenir un token nou. Durada actual del token: {token_life} dies.",
+                    "use_manual_token": "Si el teu compte d'Enphase Cloud t\u00e9 activada l'autenticaci\u00f3 de m\u00faltiples factors, marca aquesta opci\u00f3 per afegir o actualitzar el token manualment.",
+                    "username": "Nom d'usuari d'instal\u00b7lador o d'Enphase Cloud"
                 },
                 "description": "Per a la versi\u00f3 de microprogramari 7.0 i posteriors, introdueix les credencials del n\u00favol d'Enphase, per als models m\u00e9s antics, introdueix el nom d'usuari `installer` sense contrasenya."
             }
@@ -50,8 +77,28 @@
             "dc_switch": {
                 "name": "Interruptor CC (DC)"
             },
+            "generator_present": {
+                "name": "Present"
+            },
+            "generator_schedule_enabled": {
+                "name": "Programaci\u00f3 activada"
+            },
             "grid_status": {
                 "name": "Estat de xarxa el\u00e8ctrica"
+            },
+            "operating": {
+                "name": "En funcionament"
+            },
+            "producing": {
+                "name": "Produint"
+            }
+        },
+        "button": {
+            "acb_sleep": {
+                "name": "Posa en rep\u00f2s"
+            },
+            "acb_wake": {
+                "name": "Desperta"
             }
         },
         "number": {
@@ -66,6 +113,31 @@
             }
         },
         "select": {
+            "acb_sleep_soc": {
+                "name": "SOC objectiu de rep\u00f2s de la bateria",
+                "state": {
+                    "0-5": "0 - 5%",
+                    "10-15": "10 - 15%",
+                    "15-20": "15 - 20%",
+                    "20-25": "20 - 25%",
+                    "25-30": "25 - 30%",
+                    "30-35": "30 - 35%",
+                    "35-40": "35 - 40%",
+                    "40-45": "40 - 45%",
+                    "45-50": "45 - 50%",
+                    "5-10": "5 - 10%",
+                    "50-55": "50 - 55%",
+                    "55-60": "55 - 60%",
+                    "60-65": "60 - 65%",
+                    "65-70": "65 - 70%",
+                    "70-75": "70 - 75%",
+                    "75-80": "75 - 80%",
+                    "80-85": "80 - 85%",
+                    "85-90": "85 - 90%",
+                    "90-95": "90 - 95%",
+                    "95-100": "95 - 100%"
+                }
+            },
             "relay_generator_action": {
                 "name": "Acci\u00f3 del generador",
                 "state": {
@@ -108,12 +180,41 @@
             }
         },
         "sensor": {
+            "acb_aggregate_sleep_state": {
+                "name": "Estat de rep\u00f2s",
+                "state": {
+                    "asleep": "Adormit",
+                    "awake": "Despert",
+                    "going_to_sleep": "Adormint-se",
+                    "mixed": "Mixt",
+                    "waking": "Despertant-se"
+                }
+            },
+            "acb_available_energy": {
+                "name": "Energia disponible de la bateria ACB"
+            },
             "acb_battery_charge_status": {
+                "name": "Estat de c\u00e0rrega i desc\u00e0rrega",
                 "state": {
                     "charging": "Carregant",
                     "discharging": "Descarregant",
                     "idle": "Inactiu"
                 }
+            },
+            "acb_battery_sleep_soc_target": {
+                "name": "SOC objectiu de rep\u00f2s"
+            },
+            "acb_battery_sleep_state": {
+                "name": "Estat de rep\u00f2s",
+                "state": {
+                    "asleep": "Adormit",
+                    "awake": "Despert",
+                    "going_to_sleep": "Adormint-se",
+                    "waking": "Despertant-se"
+                }
+            },
+            "acb_battery_soc": {
+                "name": "Estat de c\u00e0rrega"
             },
             "acb_battery_state": {
                 "state": {
@@ -123,8 +224,99 @@
                     "idle": "Inactiu"
                 }
             },
+            "acb_max_capacity": {
+                "name": "Capacitat de la bateria ACB"
+            },
+            "admin_state": {
+                "name": "Estat administratiu",
+                "state": {
+                    "off_grid": "A\u00efllat de la xarxa",
+                    "on_grid": "Connectat a la xarxa"
+                }
+            },
+            "aggregated_available_energy": {
+                "name": "Energia disponible agregada de les bateries"
+            },
+            "aggregated_max_capacity": {
+                "name": "Capacitat agregada de les bateries"
+            },
+            "aggregated_soc": {
+                "name": "SOC agregat de les bateries"
+            },
             "available_energy": {
                 "name": "Energia disponible de la bateria"
+            },
+            "backfeed_ct_current": {
+                "name": "Corrent del TC de retroalimentaci\u00f3"
+            },
+            "backfeed_ct_current_phase": {
+                "name": "Corrent del TC de retroalimentaci\u00f3, {phase_name}"
+            },
+            "backfeed_ct_energy_delivered": {
+                "name": "Energia lliurada del TC de retroalimentaci\u00f3"
+            },
+            "backfeed_ct_energy_delivered_phase": {
+                "name": "Energia lliurada del TC de retroalimentaci\u00f3, {phase_name}"
+            },
+            "backfeed_ct_energy_received": {
+                "name": "Energia rebuda del TC de retroalimentaci\u00f3"
+            },
+            "backfeed_ct_energy_received_phase": {
+                "name": "Energia rebuda del TC de retroalimentaci\u00f3, {phase_name}"
+            },
+            "backfeed_ct_frequency": {
+                "name": "Freq\u00fc\u00e8ncia del TC de retroalimentaci\u00f3"
+            },
+            "backfeed_ct_frequency_phase": {
+                "name": "Freq\u00fc\u00e8ncia del TC de retroalimentaci\u00f3, {phase_name}"
+            },
+            "backfeed_ct_metering_status": {
+                "name": "Estat de mesura del TC de retroalimentaci\u00f3"
+            },
+            "backfeed_ct_metering_status_phase": {
+                "name": "Estat de mesura del TC de retroalimentaci\u00f3, {phase_name}"
+            },
+            "backfeed_ct_power": {
+                "name": "Pot\u00e8ncia del TC de retroalimentaci\u00f3"
+            },
+            "backfeed_ct_power_phase": {
+                "name": "Pot\u00e8ncia del TC de retroalimentaci\u00f3, {phase_name}"
+            },
+            "backfeed_ct_powerfactor": {
+                "name": "Factor de pot\u00e8ncia del TC de retroalimentaci\u00f3"
+            },
+            "backfeed_ct_powerfactor_phase": {
+                "name": "Factor de pot\u00e8ncia del TC de retroalimentaci\u00f3, {phase_name}"
+            },
+            "backfeed_ct_status_flags": {
+                "name": "Indicadors d'estat actius del TC de retroalimentaci\u00f3"
+            },
+            "backfeed_ct_status_flags_phase": {
+                "name": "Indicadors d'estat actius del TC de retroalimentaci\u00f3, {phase_name}"
+            },
+            "backfeed_ct_voltage": {
+                "name": "Tensi\u00f3 del TC de retroalimentaci\u00f3"
+            },
+            "backfeed_ct_voltage_phase": {
+                "name": "Tensi\u00f3 del TC de retroalimentaci\u00f3, {phase_name}"
+            },
+            "balanced_net_consumption": {
+                "name": "Pot\u00e8ncia neta equilibrada consumida"
+            },
+            "balanced_net_consumption_phase": {
+                "name": "Pot\u00e8ncia neta equilibrada consumida, {phase_name}"
+            },
+            "battery_discharge": {
+                "name": "Desc\u00e0rrega actual de la bateria"
+            },
+            "battery_discharge_phase": {
+                "name": "Desc\u00e0rrega actual de la bateria, {phase_name}"
+            },
+            "comm_level_2_4_ghz": {
+                "name": "Nivell de comunicaci\u00f3 2,4 GHz"
+            },
+            "comm_level_sub_ghz": {
+                "name": "Nivell de comunicaci\u00f3 sub-GHz"
             },
             "configured_reserve_soc": {
                 "name": "Nivell de bateria de reserva configurat"
@@ -132,14 +324,26 @@
             "current_power_consumption": {
                 "name": "Pot\u00e8ncia consumida actual"
             },
+            "current_power_consumption_phase": {
+                "name": "Pot\u00e8ncia consumida actual, {phase_name}"
+            },
             "current_power_production": {
                 "name": "Pot\u00e8ncia produ\u00efda actual"
+            },
+            "current_power_production_phase": {
+                "name": "Pot\u00e8ncia produ\u00efda actual, {phase_name}"
             },
             "daily_consumption": {
                 "name": "Consum d'energia avui"
             },
+            "daily_consumption_phase": {
+                "name": "Consum d'energia avui, {phase_name}"
+            },
             "daily_production": {
                 "name": "Producci\u00f3 d'energia avui"
+            },
+            "daily_production_phase": {
+                "name": "Producci\u00f3 d'energia avui, {phase_name}"
             },
             "dc_current": {
                 "name": "Corrent continu (CC)"
@@ -147,17 +351,136 @@
             "dc_voltage": {
                 "name": "Tensi\u00f3 CC"
             },
+            "energy_produced": {
+                "name": "Producci\u00f3 d'energia des de l'informe anterior"
+            },
             "energy_today": {
                 "name": "Producci\u00f3 d'energia avui"
             },
+            "evse_ct_current": {
+                "name": "Corrent del TC d'EVSE"
+            },
+            "evse_ct_current_phase": {
+                "name": "Corrent del TC d'EVSE, {phase_name}"
+            },
+            "evse_ct_energy_delivered": {
+                "name": "Energia lliurada del TC d'EVSE"
+            },
+            "evse_ct_energy_delivered_phase": {
+                "name": "Energia lliurada del TC d'EVSE, {phase_name}"
+            },
+            "evse_ct_energy_received": {
+                "name": "Energia rebuda del TC d'EVSE"
+            },
+            "evse_ct_energy_received_phase": {
+                "name": "Energia rebuda del TC d'EVSE, {phase_name}"
+            },
+            "evse_ct_frequency": {
+                "name": "Freq\u00fc\u00e8ncia del TC d'EVSE"
+            },
+            "evse_ct_frequency_phase": {
+                "name": "Freq\u00fc\u00e8ncia del TC d'EVSE, {phase_name}"
+            },
+            "evse_ct_metering_status": {
+                "name": "Estat de mesura del TC d'EVSE"
+            },
+            "evse_ct_metering_status_phase": {
+                "name": "Estat de mesura del TC d'EVSE, {phase_name}"
+            },
+            "evse_ct_power": {
+                "name": "Pot\u00e8ncia del TC d'EVSE"
+            },
+            "evse_ct_power_phase": {
+                "name": "Pot\u00e8ncia del TC d'EVSE, {phase_name}"
+            },
+            "evse_ct_powerfactor": {
+                "name": "Factor de pot\u00e8ncia del TC d'EVSE"
+            },
+            "evse_ct_powerfactor_phase": {
+                "name": "Factor de pot\u00e8ncia del TC d'EVSE, {phase_name}"
+            },
+            "evse_ct_status_flags": {
+                "name": "Indicadors d'estat actius del TC d'EVSE"
+            },
+            "evse_ct_status_flags_phase": {
+                "name": "Indicadors d'estat actius del TC d'EVSE, {phase_name}"
+            },
+            "evse_ct_voltage": {
+                "name": "Tensi\u00f3 del TC d'EVSE"
+            },
+            "evse_ct_voltage_phase": {
+                "name": "Tensi\u00f3 del TC d'EVSE, {phase_name}"
+            },
+            "generator_admin_state": {
+                "name": "Estat administratiu"
+            },
+            "generator_cool_down_mins": {
+                "name": "Temps de refredament"
+            },
+            "generator_gen_type": {
+                "name": "Tipus de generador"
+            },
+            "generator_max_continuous_current": {
+                "name": "Corrent continuat m\u00e0xim"
+            },
+            "generator_nameplate_rating": {
+                "name": "Valor nominal"
+            },
+            "generator_oper_state": {
+                "name": "Estat de funcionament"
+            },
+            "generator_requested_mode": {
+                "name": "Mode sol\u00b7licitat"
+            },
+            "generator_start_method": {
+                "name": "M\u00e8tode d'arrencada"
+            },
+            "generator_start_soc": {
+                "name": "Nivell de bateria d'arrencada"
+            },
+            "generator_stop_soc": {
+                "name": "Nivell de bateria d'aturada"
+            },
+            "generator_warm_up_mins": {
+                "name": "Temps d'escalfament"
+            },
             "grid_status": {
-                "name": "Estat de xarxa el\u00e8ctrica"
+                "name": "Estat de xarxa el\u00e8ctrica",
+                "state": {
+                    "off_grid": "A\u00efllat de la xarxa",
+                    "on_grid": "Connectat a la xarxa",
+                    "synchronizing": "Sincronitzant amb la xarxa"
+                }
+            },
+            "last_report_duration": {
+                "name": "Durada de l'\u00faltim informe"
             },
             "last_reported": {
                 "name": "\u00daltima dada"
             },
+            "lifetime_balanced_net_consumption": {
+                "name": "Energia neta equilibrada total consumida"
+            },
+            "lifetime_balanced_net_consumption_phase": {
+                "name": "Energia neta equilibrada total consumida, {phase_name}"
+            },
+            "lifetime_battery_charged": {
+                "name": "Energia total carregada a la bateria"
+            },
+            "lifetime_battery_charged_phase": {
+                "name": "Energia total carregada a la bateria, {phase_name}"
+            },
+            "lifetime_battery_discharged": {
+                "name": "Energia total descarregada de la bateria"
+            },
+            "lifetime_battery_discharged_phase": {
+                "name": "Energia total descarregada de la bateria, {phase_name}"
+            },
             "lifetime_consumption": {
                 "name": "Energia total consumida"
+            },
+            "lifetime_consumption_phase": {
+                "name": "Energia total consumida, {phase_name}"
             },
             "lifetime_energy": {
                 "name": "Energia total produ\u00efda"
@@ -177,10 +500,71 @@
             "lifetime_production": {
                 "name": "Energia total produ\u00efda"
             },
+            "lifetime_production_phase": {
+                "name": "Energia total produ\u00efda, {phase_name}"
+            },
+            "load_ct_current": {
+                "name": "Corrent del TC de c\u00e0rrega"
+            },
+            "load_ct_current_phase": {
+                "name": "Corrent del TC de c\u00e0rrega, {phase_name}"
+            },
+            "load_ct_energy_delivered": {
+                "name": "Energia lliurada del TC de c\u00e0rrega"
+            },
+            "load_ct_energy_delivered_phase": {
+                "name": "Energia lliurada del TC de c\u00e0rrega, {phase_name}"
+            },
+            "load_ct_energy_received": {
+                "name": "Energia rebuda del TC de c\u00e0rrega"
+            },
+            "load_ct_energy_received_phase": {
+                "name": "Energia rebuda del TC de c\u00e0rrega, {phase_name}"
+            },
+            "load_ct_frequency": {
+                "name": "Freq\u00fc\u00e8ncia del TC de c\u00e0rrega"
+            },
+            "load_ct_frequency_phase": {
+                "name": "Freq\u00fc\u00e8ncia del TC de c\u00e0rrega, {phase_name}"
+            },
+            "load_ct_metering_status": {
+                "name": "Estat de mesura del TC de c\u00e0rrega"
+            },
+            "load_ct_metering_status_phase": {
+                "name": "Estat de mesura del TC de c\u00e0rrega, {phase_name}"
+            },
+            "load_ct_power": {
+                "name": "Pot\u00e8ncia del TC de c\u00e0rrega"
+            },
+            "load_ct_power_phase": {
+                "name": "Pot\u00e8ncia del TC de c\u00e0rrega, {phase_name}"
+            },
+            "load_ct_powerfactor": {
+                "name": "Factor de pot\u00e8ncia del TC de c\u00e0rrega"
+            },
+            "load_ct_powerfactor_phase": {
+                "name": "Factor de pot\u00e8ncia del TC de c\u00e0rrega, {phase_name}"
+            },
+            "load_ct_status_flags": {
+                "name": "Indicadors d'estat actius del TC de c\u00e0rrega"
+            },
+            "load_ct_status_flags_phase": {
+                "name": "Indicadors d'estat actius del TC de c\u00e0rrega, {phase_name}"
+            },
+            "load_ct_voltage": {
+                "name": "Tensi\u00f3 del TC de c\u00e0rrega"
+            },
+            "load_ct_voltage_phase": {
+                "name": "Tensi\u00f3 del TC de c\u00e0rrega, {phase_name}"
+            },
             "max_capacity": {
                 "name": "Capacitat de la bateria"
             },
+            "max_reported": {
+                "name": "Pot\u00e8ncia m\u00e0xima hist\u00f2rica"
+            },
             "mid_state": {
+                "name": "Estat del MID",
                 "state": {
                     "close": "Tancat/ada",
                     "open": "Obert/a"
@@ -192,6 +576,150 @@
             "net_consumption_phase": {
                 "name": "Pot\u00e8ncia neta consumida actual, {phase_name}"
             },
+            "net_ct_current": {
+                "name": "Corrent del TC de consum net"
+            },
+            "net_ct_current_phase": {
+                "name": "Corrent del TC de consum net, {phase_name}"
+            },
+            "net_ct_frequency": {
+                "name": "Freq\u00fc\u00e8ncia del TC de consum net"
+            },
+            "net_ct_frequency_phase": {
+                "name": "Freq\u00fc\u00e8ncia del TC de consum net, {phase_name}"
+            },
+            "net_ct_metering_status": {
+                "name": "Estat de mesura del TC de consum net"
+            },
+            "net_ct_metering_status_phase": {
+                "name": "Estat de mesura del TC de consum net, {phase_name}"
+            },
+            "net_ct_powerfactor": {
+                "name": "Factor de pot\u00e8ncia del TC de consum net"
+            },
+            "net_ct_powerfactor_phase": {
+                "name": "Factor de pot\u00e8ncia del TC de consum net, {phase_name}"
+            },
+            "net_ct_status_flags": {
+                "name": "Indicadors d'estat actius del TC de consum net"
+            },
+            "net_ct_status_flags_phase": {
+                "name": "Indicadors d'estat actius del TC de consum net, {phase_name}"
+            },
+            "net_ct_voltage": {
+                "name": "Tensi\u00f3 del TC de consum net"
+            },
+            "net_ct_voltage_phase": {
+                "name": "Tensi\u00f3 del TC de consum net, {phase_name}"
+            },
+            "production_ct_current": {
+                "name": "Corrent del TC de producci\u00f3"
+            },
+            "production_ct_current_phase": {
+                "name": "Corrent del TC de producci\u00f3, {phase_name}"
+            },
+            "production_ct_energy_delivered": {
+                "name": "Energia lliurada del TC de producci\u00f3"
+            },
+            "production_ct_energy_delivered_phase": {
+                "name": "Energia lliurada del TC de producci\u00f3, {phase_name}"
+            },
+            "production_ct_energy_received": {
+                "name": "Energia rebuda del TC de producci\u00f3"
+            },
+            "production_ct_energy_received_phase": {
+                "name": "Energia rebuda del TC de producci\u00f3, {phase_name}"
+            },
+            "production_ct_frequency": {
+                "name": "Freq\u00fc\u00e8ncia del TC de producci\u00f3"
+            },
+            "production_ct_frequency_phase": {
+                "name": "Freq\u00fc\u00e8ncia del TC de producci\u00f3, {phase_name}"
+            },
+            "production_ct_metering_status": {
+                "name": "Estat de mesura del TC de producci\u00f3"
+            },
+            "production_ct_metering_status_phase": {
+                "name": "Estat de mesura del TC de producci\u00f3, {phase_name}"
+            },
+            "production_ct_power": {
+                "name": "Pot\u00e8ncia del TC de producci\u00f3"
+            },
+            "production_ct_power_phase": {
+                "name": "Pot\u00e8ncia del TC de producci\u00f3, {phase_name}"
+            },
+            "production_ct_powerfactor": {
+                "name": "Factor de pot\u00e8ncia del TC de producci\u00f3"
+            },
+            "production_ct_powerfactor_phase": {
+                "name": "Factor de pot\u00e8ncia del TC de producci\u00f3, {phase_name}"
+            },
+            "production_ct_status_flags": {
+                "name": "Indicadors d'estat actius del TC de producci\u00f3"
+            },
+            "production_ct_status_flags_phase": {
+                "name": "Indicadors d'estat actius del TC de producci\u00f3, {phase_name}"
+            },
+            "production_ct_voltage": {
+                "name": "Tensi\u00f3 del TC de producci\u00f3"
+            },
+            "production_ct_voltage_phase": {
+                "name": "Tensi\u00f3 del TC de producci\u00f3, {phase_name}"
+            },
+            "pv3p_ct_current": {
+                "name": "Corrent del TC de PV3P"
+            },
+            "pv3p_ct_current_phase": {
+                "name": "Corrent del TC de PV3P, {phase_name}"
+            },
+            "pv3p_ct_energy_delivered": {
+                "name": "Energia lliurada del TC de PV3P"
+            },
+            "pv3p_ct_energy_delivered_phase": {
+                "name": "Energia lliurada del TC de PV3P, {phase_name}"
+            },
+            "pv3p_ct_energy_received": {
+                "name": "Energia rebuda del TC de PV3P"
+            },
+            "pv3p_ct_energy_received_phase": {
+                "name": "Energia rebuda del TC de PV3P, {phase_name}"
+            },
+            "pv3p_ct_frequency": {
+                "name": "Freq\u00fc\u00e8ncia del TC de PV3P"
+            },
+            "pv3p_ct_frequency_phase": {
+                "name": "Freq\u00fc\u00e8ncia del TC de PV3P, {phase_name}"
+            },
+            "pv3p_ct_metering_status": {
+                "name": "Estat de mesura del TC de PV3P"
+            },
+            "pv3p_ct_metering_status_phase": {
+                "name": "Estat de mesura del TC de PV3P, {phase_name}"
+            },
+            "pv3p_ct_power": {
+                "name": "Pot\u00e8ncia del TC de PV3P"
+            },
+            "pv3p_ct_power_phase": {
+                "name": "Pot\u00e8ncia del TC de PV3P, {phase_name}"
+            },
+            "pv3p_ct_powerfactor": {
+                "name": "Factor de pot\u00e8ncia del TC de PV3P"
+            },
+            "pv3p_ct_powerfactor_phase": {
+                "name": "Factor de pot\u00e8ncia del TC de PV3P, {phase_name}"
+            },
+            "pv3p_ct_status_flags": {
+                "name": "Indicadors d'estat actius del TC de PV3P"
+            },
+            "pv3p_ct_status_flags_phase": {
+                "name": "Indicadors d'estat actius del TC de PV3P, {phase_name}"
+            },
+            "pv3p_ct_voltage": {
+                "name": "Tensi\u00f3 del TC de PV3P"
+            },
+            "pv3p_ct_voltage_phase": {
+                "name": "Tensi\u00f3 del TC de PV3P, {phase_name}"
+            },
             "reserve_energy": {
                 "name": "Energia de reserva de la bateria"
             },
@@ -201,8 +729,104 @@
             "seven_days_consumption": {
                 "name": "Consum d'energia, \u00faltims 7 dies"
             },
+            "seven_days_consumption_phase": {
+                "name": "Consum d'energia, \u00faltims 7 dies, {phase_name}"
+            },
             "seven_days_production": {
                 "name": "Producci\u00f3 d'energia, \u00faltims 7 dies"
+            },
+            "seven_days_production_phase": {
+                "name": "Producci\u00f3 d'energia, \u00faltims 7 dies, {phase_name}"
+            },
+            "storage_ct_current": {
+                "name": "Corrent del TC d'emmagatzematge"
+            },
+            "storage_ct_current_phase": {
+                "name": "Corrent del TC d'emmagatzematge, {phase_name}"
+            },
+            "storage_ct_frequency": {
+                "name": "Freq\u00fc\u00e8ncia del TC d'emmagatzematge"
+            },
+            "storage_ct_frequency_phase": {
+                "name": "Freq\u00fc\u00e8ncia del TC d'emmagatzematge, {phase_name}"
+            },
+            "storage_ct_metering_status": {
+                "name": "Estat de mesura del TC d'emmagatzematge"
+            },
+            "storage_ct_metering_status_phase": {
+                "name": "Estat de mesura del TC d'emmagatzematge, {phase_name}"
+            },
+            "storage_ct_powerfactor": {
+                "name": "Factor de pot\u00e8ncia del TC d'emmagatzematge"
+            },
+            "storage_ct_powerfactor_phase": {
+                "name": "Factor de pot\u00e8ncia del TC d'emmagatzematge, {phase_name}"
+            },
+            "storage_ct_status_flags": {
+                "name": "Indicadors d'estat actius del TC d'emmagatzematge"
+            },
+            "storage_ct_status_flags_phase": {
+                "name": "Indicadors d'estat actius del TC d'emmagatzematge, {phase_name}"
+            },
+            "storage_ct_voltage": {
+                "name": "Tensi\u00f3 del TC d'emmagatzematge"
+            },
+            "storage_ct_voltage_phase": {
+                "name": "Tensi\u00f3 del TC d'emmagatzematge, {phase_name}"
+            },
+            "total_consumption_ct_current": {
+                "name": "Corrent del TC de consum total"
+            },
+            "total_consumption_ct_current_phase": {
+                "name": "Corrent del TC de consum total, {phase_name}"
+            },
+            "total_consumption_ct_energy_delivered": {
+                "name": "Energia lliurada del TC de consum total"
+            },
+            "total_consumption_ct_energy_delivered_phase": {
+                "name": "Energia lliurada del TC de consum total, {phase_name}"
+            },
+            "total_consumption_ct_energy_received": {
+                "name": "Energia rebuda del TC de consum total"
+            },
+            "total_consumption_ct_energy_received_phase": {
+                "name": "Energia rebuda del TC de consum total, {phase_name}"
+            },
+            "total_consumption_ct_frequency": {
+                "name": "Freq\u00fc\u00e8ncia del TC de consum total"
+            },
+            "total_consumption_ct_frequency_phase": {
+                "name": "Freq\u00fc\u00e8ncia del TC de consum total, {phase_name}"
+            },
+            "total_consumption_ct_metering_status": {
+                "name": "Estat de mesura del TC de consum total"
+            },
+            "total_consumption_ct_metering_status_phase": {
+                "name": "Estat de mesura del TC de consum total, {phase_name}"
+            },
+            "total_consumption_ct_power": {
+                "name": "Pot\u00e8ncia del TC de consum total"
+            },
+            "total_consumption_ct_power_phase": {
+                "name": "Pot\u00e8ncia del TC de consum total, {phase_name}"
+            },
+            "total_consumption_ct_powerfactor": {
+                "name": "Factor de pot\u00e8ncia del TC de consum total"
+            },
+            "total_consumption_ct_powerfactor_phase": {
+                "name": "Factor de pot\u00e8ncia del TC de consum total, {phase_name}"
+            },
+            "total_consumption_ct_status_flags": {
+                "name": "Indicadors d'estat actius del TC de consum total"
+            },
+            "total_consumption_ct_status_flags_phase": {
+                "name": "Indicadors d'estat actius del TC de consum total, {phase_name}"
+            },
+            "total_consumption_ct_voltage": {
+                "name": "Tensi\u00f3 del TC de consum total"
+            },
+            "total_consumption_ct_voltage_phase": {
+                "name": "Tensi\u00f3 del TC de consum total, {phase_name}"
             }
         },
         "switch": {
@@ -211,6 +835,53 @@
             },
             "grid_enabled": {
                 "name": "Activat en xarxa"
+            }
+        }
+    },
+    "exceptions": {
+        "action_error": {
+            "message": "No s'ha pogut executar {action} per a {entity}, amfitri\u00f3: {host}: {args}"
+        },
+        "authentication_error": {
+            "message": "Error d'autenticaci\u00f3 de l'Envoy a {host}: {args}"
+        },
+        "envoy_error": {
+            "message": "Error en comunicar-se amb l'API de l'Envoy a {host}: {args}"
+        },
+        "envoy_token_lifetime_service_envoy_not_found": {
+            "message": "L'acci\u00f3 de durada del token no ha trobat cap Envoy per a l'ID de dispositiu {device_id}."
+        },
+        "envoy_token_lifetime_service_no_device_id": {
+            "message": "L'acci\u00f3 de durada del token no ha trobat cap Envoy. Configura un Envoy o especifica un `device_id` si n'hi ha m\u00e9s d'1 de configurat."
+        },
+        "no_token_auth": {
+            "message": "{service}: l'autoritzaci\u00f3 amb token de l'Envoy nom\u00e9s s'utilitza amb la versi\u00f3 de microprogramari 7.0 i posteriors."
+        },
+        "not_initialized": {
+            "message": "{service}: l'Enphase Envoy encara no s'ha inicialitzat"
+        },
+        "unexpected_device": {
+            "message": "S'ha trobat un n\u00famero de s\u00e8rie d'Envoy inesperat a {host}; s'esperava {expected_serial} i s'ha trobat {actual_serial}"
+        }
+    },
+    "issues": {
+        "token_expiry": {
+            "description": "El token d'acc\u00e9s de {name} caduca d'aqu\u00ed a {token_lifetime} dies i est\u00e0 configurat per introduir-lo manualment. Assegura't d'introduir un token nou abans de l'\u00faltim dia de validesa. Per actualitzar el token, ves a la p\u00e0gina de la integraci\u00f3 Enphase Envoy de Home Assistant i utilitza l'opci\u00f3 del men\u00fa \u00abReconfigura\u00bb.",
+            "title": "El token d'acc\u00e9s de {name} caduca d'aqu\u00ed a {token_lifetime} dies."
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "diagnostics_include_fixtures": "Inclou dades de prova (fixtures) a l'informe de diagn\u00f2stic. Utilitza-ho quan et demanin dades de prova per resoldre problemes o per a tasques de desenvolupament. Amb aquesta opci\u00f3 activada, l'informe de diagn\u00f2stic pot trigar m\u00e9s a baixar-se. Un cop creat l'informe, \u00e9s millor que tornis a desactivar aquesta opci\u00f3.",
+                    "disable_keep_alive": "Utilitza sempre una connexi\u00f3 nova en demanar dades a l'Envoy. Pot resoldre problemes de comunicaci\u00f3 amb algunes versions de microprogramari de l'Envoy."
+                },
+                "data_description": {
+                    "diagnostics_include_fixtures": "Inclou dades de prova (fixtures) a l'informe de diagn\u00f2stic",
+                    "disable_keep_alive": "Pot resoldre problemes de comunicaci\u00f3 amb algunes versions de microprogramari de l'Envoy."
+                },
+                "title": "Opcions de l'Envoy {serial} {host}"
             }
         }
     }

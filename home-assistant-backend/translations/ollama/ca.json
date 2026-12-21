@@ -14,6 +14,7 @@
                 "data": {
                     "api_key": "Clau API"
                 },
+                "description": "La integraci\u00f3 Ollama s'ha de tornar a autenticar amb la teva clau API d'Ollama.",
                 "title": "L'autenticaci\u00f3 de {name} ha caducat"
             },
             "user": {
@@ -27,35 +28,62 @@
     "config_subentries": {
         "ai_task_data": {
             "abort": {
-                "cannot_connect": "Ha fallat la connexi\u00f3"
+                "cannot_connect": "Ha fallat la connexi\u00f3",
+                "entry_not_loaded": "No s'ha pogut afegir l'agent. La configuraci\u00f3 est\u00e0 desactivada."
+            },
+            "entry_type": "Tasca d'IA",
+            "initiate_flow": {
+                "reconfigure": "Reconfigura la tasca d'IA",
+                "user": "Afegeix una tasca d'IA"
             },
             "step": {
                 "set_options": {
                     "data": {
+                        "keep_alive": "Temps de manteniment actiu",
                         "name": "Nom",
-                        "prompt": "Instruccions"
+                        "prompt": "Instruccions",
+                        "think": "Pensa abans de respondre"
                     },
                     "data_description": {
-                        "num_ctx": "Nombre m\u00e0xim de 'tokens' de text que el model pot processar. Redueix-lo per rebaixar la mem\u00f2ria RAM d'Ollama o augmenta'lo si el nombre d'entitats exposades \u00e9s m\u00e9s gran"
+                        "keep_alive": "Durada en segons durant la qual Ollama mant\u00e9 el model a la mem\u00f2ria. -1 = indefinidament, 0 = mai.",
+                        "num_ctx": "Nombre m\u00e0xim de 'tokens' de text que el model pot processar. Redueix-lo per rebaixar la mem\u00f2ria RAM d'Ollama o augmenta'lo si el nombre d'entitats exposades \u00e9s m\u00e9s gran",
+                        "prompt": "Indica com ha de respondre l'LLM. Pot ser una plantilla.",
+                        "think": "Si est\u00e0 activat, l'LLM pensar\u00e0 abans de respondre. Aix\u00f2 pot millorar la qualitat de les respostes, per\u00f2 pot augmentar la lat\u00e8ncia."
                     }
                 }
             }
         },
         "conversation": {
             "abort": {
-                "cannot_connect": "Ha fallat la connexi\u00f3"
+                "cannot_connect": "Ha fallat la connexi\u00f3",
+                "entry_not_loaded": "No s'ha pogut afegir l'agent. La configuraci\u00f3 est\u00e0 desactivada."
+            },
+            "initiate_flow": {
+                "reconfigure": "Reconfigura l'agent de conversa",
+                "user": "Afegeix un agent de conversa"
             },
             "step": {
                 "set_options": {
                     "data": {
+                        "keep_alive": "Temps de manteniment actiu",
                         "name": "Nom",
-                        "prompt": "Instruccions"
+                        "prompt": "Instruccions",
+                        "think": "Pensa abans de respondre"
                     },
                     "data_description": {
-                        "num_ctx": "Nombre m\u00e0xim de 'tokens' de text que el model pot processar. Redueix-lo per rebaixar la mem\u00f2ria RAM d'Ollama o augmenta'lo si el nombre d'entitats exposades \u00e9s m\u00e9s gran"
+                        "keep_alive": "Durada en segons durant la qual Ollama mant\u00e9 el model a la mem\u00f2ria. -1 = indefinidament, 0 = mai.",
+                        "llm_hass_api": "**Control de dispositius** nom\u00e9s accedeix a les entitats que exposes als assistents de veu. **Home Assistant** accedeix a tot i nom\u00e9s funciona per als administradors, no per als dispositius d'assistent de veu.",
+                        "num_ctx": "Nombre m\u00e0xim de 'tokens' de text que el model pot processar. Redueix-lo per rebaixar la mem\u00f2ria RAM d'Ollama o augmenta'lo si el nombre d'entitats exposades \u00e9s m\u00e9s gran",
+                        "prompt": "Indica com ha de respondre l'LLM. Pot ser una plantilla.",
+                        "think": "Si est\u00e0 activat, l'LLM pensar\u00e0 abans de respondre. Aix\u00f2 pot millorar la qualitat de les respostes, per\u00f2 pot augmentar la lat\u00e8ncia."
                     }
                 }
             }
+        }
+    },
+    "exceptions": {
+        "unsupported_attachment_type": {
+            "message": "Ollama nom\u00e9s admet fitxers adjunts d'imatge al contingut de l'usuari, per\u00f2 n'ha rebut un que no \u00e9s una imatge."
         }
     }
 }

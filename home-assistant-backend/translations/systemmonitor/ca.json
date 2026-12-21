@@ -1,8 +1,156 @@
 {
+    "config": {
+        "step": {
+            "user": {
+                "description": "Selecciona **Envia** per fer la configuraci\u00f3 inicial. A l'entrada de configuraci\u00f3 creada, selecciona \u00abConfigura\u00bb per afegir sensors per als processos seleccionats"
+            }
+        }
+    },
     "entity": {
         "binary_sensor": {
             "process": {
                 "name": "Proc\u00e9s {process}"
+            }
+        },
+        "sensor": {
+            "battery_empty": {
+                "name": "Esgotament de la bateria"
+            },
+            "cpu_pressure_some_avg10": {
+                "name": "Pressi\u00f3 de la CPU \u00absome\u00bb (mitjana de 10 s)"
+            },
+            "cpu_pressure_some_avg300": {
+                "name": "Pressi\u00f3 de la CPU \u00absome\u00bb (mitjana de 300 s)"
+            },
+            "cpu_pressure_some_avg60": {
+                "name": "Pressi\u00f3 de la CPU \u00absome\u00bb (mitjana de 60 s)"
+            },
+            "cpu_pressure_some_total": {
+                "name": "Pressi\u00f3 de la CPU \u00absome\u00bb (total)"
+            },
+            "disk_free": {
+                "name": "Disc lliure {mount_point}"
+            },
+            "disk_use": {
+                "name": "Disc utilitzat {mount_point}"
+            },
+            "disk_use_percent": {
+                "name": "\u00das del disc {mount_point}"
+            },
+            "fan_speed": {
+                "name": "Velocitat del ventilador {fan_name}"
+            },
+            "io_pressure_full_avg10": {
+                "name": "Pressi\u00f3 d'E/S \u00abfull\u00bb (mitjana de 10 s)"
+            },
+            "io_pressure_full_avg300": {
+                "name": "Pressi\u00f3 d'E/S \u00abfull\u00bb (mitjana de 300 s)"
+            },
+            "io_pressure_full_avg60": {
+                "name": "Pressi\u00f3 d'E/S \u00abfull\u00bb (mitjana de 60 s)"
+            },
+            "io_pressure_full_total": {
+                "name": "Pressi\u00f3 d'E/S \u00abfull\u00bb (total)"
+            },
+            "io_pressure_some_avg10": {
+                "name": "Pressi\u00f3 d'E/S \u00absome\u00bb (mitjana de 10 s)"
+            },
+            "io_pressure_some_avg300": {
+                "name": "Pressi\u00f3 d'E/S \u00absome\u00bb (mitjana de 300 s)"
+            },
+            "io_pressure_some_avg60": {
+                "name": "Pressi\u00f3 d'E/S \u00absome\u00bb (mitjana de 60 s)"
+            },
+            "io_pressure_some_total": {
+                "name": "Pressi\u00f3 d'E/S \u00absome\u00bb (total)"
+            },
+            "ipv4_address": {
+                "name": "Adre\u00e7a IPv4 {ip_address}"
+            },
+            "ipv6_address": {
+                "name": "Adre\u00e7a IPv6 {ip_address}"
+            },
+            "load_15m": {
+                "name": "C\u00e0rrega (15 min)"
+            },
+            "load_1m": {
+                "name": "C\u00e0rrega (1 min)"
+            },
+            "load_5m": {
+                "name": "C\u00e0rrega (5 min)"
+            },
+            "memory_pressure_full_avg10": {
+                "name": "Pressi\u00f3 de la mem\u00f2ria \u00abfull\u00bb (mitjana de 10 s)"
+            },
+            "memory_pressure_full_avg300": {
+                "name": "Pressi\u00f3 de la mem\u00f2ria \u00abfull\u00bb (mitjana de 300 s)"
+            },
+            "memory_pressure_full_avg60": {
+                "name": "Pressi\u00f3 de la mem\u00f2ria \u00abfull\u00bb (mitjana de 60 s)"
+            },
+            "memory_pressure_full_total": {
+                "name": "Pressi\u00f3 de la mem\u00f2ria \u00abfull\u00bb (total)"
+            },
+            "memory_pressure_some_avg10": {
+                "name": "Pressi\u00f3 de la mem\u00f2ria \u00absome\u00bb (mitjana de 10 s)"
+            },
+            "memory_pressure_some_avg300": {
+                "name": "Pressi\u00f3 de la mem\u00f2ria \u00absome\u00bb (mitjana de 300 s)"
+            },
+            "memory_pressure_some_avg60": {
+                "name": "Pressi\u00f3 de la mem\u00f2ria \u00absome\u00bb (mitjana de 60 s)"
+            },
+            "memory_pressure_some_total": {
+                "name": "Pressi\u00f3 de la mem\u00f2ria \u00absome\u00bb (total)"
+            },
+            "memory_use": {
+                "name": "Mem\u00f2ria utilitzada"
+            },
+            "network_in": {
+                "name": "Xarxa entrant {interface}"
+            },
+            "network_out": {
+                "name": "Xarxa sortint {interface}"
+            },
+            "packets_in": {
+                "name": "Paquets entrants {interface}"
+            },
+            "packets_out": {
+                "name": "Paquets sortints {interface}"
+            },
+            "process_num_fds": {
+                "name": "Descriptors de fitxer oberts {process}"
+            },
+            "processor_temperature": {
+                "name": "Temperatura del processador"
+            },
+            "processor_use": {
+                "name": "\u00das del processador"
+            },
+            "swap_use": {
+                "name": "Mem\u00f2ria d'intercanvi utilitzada"
+            },
+            "swap_use_percent": {
+                "name": "\u00das de la mem\u00f2ria d'intercanvi"
+            },
+            "throughput_network_in": {
+                "name": "Velocitat de xarxa entrant {interface}"
+            },
+            "throughput_network_out": {
+                "name": "Velocitat de xarxa sortint {interface}"
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "process": "Processos a afegir com a sensor(s)"
+                },
+                "data_description": {
+                    "process": "Selecciona un proc\u00e9s en execuci\u00f3 de la llista o afegeix un valor personalitzat. S'admeten diverses seleccions o valors personalitzats"
+                },
+                "description": "Configura un sensor de monitoritzaci\u00f3 per a un proc\u00e9s en execuci\u00f3"
             }
         }
     }

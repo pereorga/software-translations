@@ -2,7 +2,9 @@
     "config": {
         "abort": {
             "already_configured": "El compte ja est\u00e0 configurat",
-            "missing_configuration": "El component no est\u00e0 configurat. Mira'n la documentaci\u00f3."
+            "already_configured_as_subentry": "Aquest compte ja est\u00e0 configurat com a subentrada. Elimina la subentrada existent abans d'afegir-lo.",
+            "missing_configuration": "El component no est\u00e0 configurat. Mira'n la documentaci\u00f3.",
+            "unique_id_mismatch": "El compte ({gamertag}) que has fet servir no \u00e9s el que s'havia configurat anteriorment. Torna a iniciar la sessi\u00f3 amb el compte correcte."
         },
         "create_entry": {
             "default": "Autenticaci\u00f3 exitosa"
@@ -11,6 +13,10 @@
             "user": "Afegeix compte"
         },
         "step": {
+            "oauth_discovery": {
+                "description": "Home Assistant ha trobat un dispositiu Xbox a la teva xarxa. Prem **Envia** per continuar amb la configuraci\u00f3 de la integraci\u00f3 Xbox.",
+                "title": "Dispositiu Xbox descobert"
+            },
             "pick_implementation": {
                 "data": {
                     "implementation": "Credencials d'aplicaci\u00f3"
@@ -21,16 +27,183 @@
                 "title": "Selecciona el m\u00e8tode d'autenticaci\u00f3"
             },
             "reauth_confirm": {
+                "description": "La integraci\u00f3 Xbox ha de tornar a autenticar el teu compte",
                 "title": "L'autenticaci\u00f3 de {name} ha caducat"
             }
         }
     },
     "config_subentries": {
         "friend": {
+            "abort": {
+                "already_configured": "Ja est\u00e0 configurat com a amic en aquest compte o en un altre.",
+                "already_configured_as_entry": "Ja est\u00e0 configurat com a servei. Aquest compte no es pot afegir com a amic.",
+                "config_entry_not_loaded": "No es poden afegir comptes d'amics quan el compte principal est\u00e0 desactivat o no s'ha carregat.",
+                "no_friends": "Sembla que ara mateix la teva llista d'amics \u00e9s buida. Primer afegeix amics a Xbox Network."
+            },
+            "entry_type": "Amic",
             "error": {
                 "cannot_connect": "Ha fallat la connexi\u00f3",
                 "unknown": "Error inesperat"
+            },
+            "initiate_flow": {
+                "user": "Afegeix un amic"
+            },
+            "step": {
+                "user": {
+                    "data": {
+                        "xuid": "Gamertag"
+                    },
+                    "data_description": {
+                        "xuid": "Selecciona un amic de la teva llista d'amics per fer el seguiment del seu estat en l\u00ednia."
+                    },
+                    "description": "Fes el seguiment de l'estat en l\u00ednia d'un amic d'Xbox Network.",
+                    "title": "Estat en l\u00ednia de l'amic"
+                }
             }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "has_game_pass": {
+                "name": "Subscrit a Xbox Game Pass"
+            },
+            "in_game": {
+                "name": "En una partida"
+            },
+            "online": {
+                "state_attributes": {
+                    "real_name": {
+                        "name": "Nom real"
+                    }
+                }
+            }
+        },
+        "image": {
+            "box_art": {
+                "name": "Imatge de la caixa"
+            },
+            "branded_key_art": {
+                "name": "Imatge principal amb marca"
+            },
+            "feature_promotional_square_art": {
+                "name": "Imatge promocional quadrada destacada"
+            },
+            "gamerpic": {
+                "name": "Imatge de jugador"
+            },
+            "now_playing": {
+                "name": "Jugant ara"
+            },
+            "poster": {
+                "name": "P\u00f2ster"
+            },
+            "super_hero_art": {
+                "name": "Imatge de cap\u00e7alera gran"
+            },
+            "titled_hero_art": {
+                "name": "Imatge de cap\u00e7alera amb t\u00edtol"
+            }
+        },
+        "sensor": {
+            "follower": {
+                "name": "Seguidors",
+                "unit_of_measurement": "persones"
+            },
+            "following": {
+                "unit_of_measurement": "persones"
+            },
+            "free_storage": {
+                "name": "Espai disponible - {name}"
+            },
+            "friends": {
+                "name": "Amics",
+                "unit_of_measurement": "persones"
+            },
+            "gamer_score": {
+                "name": "Gamerscore",
+                "unit_of_measurement": "punts"
+            },
+            "in_party": {
+                "name": "Al grup",
+                "unit_of_measurement": "persones"
+            },
+            "join_restrictions": {
+                "name": "Restriccions per unir-se al grup",
+                "state": {
+                    "invite_only": "Nom\u00e9s amb invitaci\u00f3",
+                    "joinable": "Obert"
+                }
+            },
+            "last_online": {
+                "name": "\u00daltima connexi\u00f3"
+            },
+            "now_playing": {
+                "name": "Jugant ara",
+                "state_attributes": {
+                    "achievements": {
+                        "name": "Assoliments"
+                    },
+                    "gamerscore": {
+                        "name": "Gamerscore"
+                    },
+                    "genres": {
+                        "name": "G\u00e8neres"
+                    },
+                    "min_age": {
+                        "name": "Edat m\u00ednima"
+                    },
+                    "publisher": {
+                        "name": "Editor"
+                    },
+                    "release_date": {
+                        "name": "Data de llan\u00e7ament"
+                    },
+                    "short_description": {
+                        "name": "Descripci\u00f3 breu"
+                    }
+                }
+            },
+            "total_storage": {
+                "name": "Espai total - {name}"
+            }
+        }
+    },
+    "exceptions": {
+        "account_not_configured": {
+            "message": "El compte d'Xbox no est\u00e0 configurat."
+        },
+        "auth_exception": {
+            "message": "Ha fallat l'autenticaci\u00f3 a Xbox Network; cal tornar a autenticar-se"
+        },
+        "command_failed": {
+            "message": "Ha fallat l'ordre."
+        },
+        "media_not_found": {
+            "message": "No s'ha trobat el contingut multim\u00e8dia sol\u00b7licitat."
+        },
+        "request_exception": {
+            "message": "No s'ha pogut connectar a Xbox Network"
+        },
+        "timeout_exception": {
+            "message": "No s'ha pogut connectar a Xbox Network perqu\u00e8 s'ha esgotat el temps d'espera de la connexi\u00f3"
+        },
+        "turn_on_failed": {
+            "message": "No s'ha pogut engegar. L'Xbox no est\u00e0 connectada a Xbox Network."
+        },
+        "xbox_not_configured": {
+            "message": "La integraci\u00f3 Xbox no est\u00e0 configurada."
+        }
+    },
+    "issues": {
+        "deprecated_entity": {
+            "fix_flow": {
+                "step": {
+                    "confirm": {
+                        "description": "L'entitat d'Xbox `{entity}` ja no funciona i s'eliminar\u00e0 en una versi\u00f3 futura.\n\nActualitza les automatitzacions i els scripts que utilitzin aquesta entitat i, despr\u00e9s, prem **Envia** per eliminar-la ara i resoldre aquest problema."
+                    }
+                }
+            },
+            "title": "L'entitat {name} d'Xbox est\u00e0 obsoleta"
         }
     }
 }

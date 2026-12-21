@@ -1,7 +1,8 @@
 {
     "config": {
         "abort": {
-            "already_configured": "El servei ja est\u00e0 configurat"
+            "already_configured": "El servei ja est\u00e0 configurat",
+            "wrong_account": "Has d'utilitzar el mateix compte que es va fer servir per configurar la integraci\u00f3."
         },
         "error": {
             "network_error": "La inst\u00e0ncia de Mastodon no s'ha trobat.",
@@ -11,14 +12,24 @@
             "reauth_confirm": {
                 "data": {
                     "access_token": "Token d'acc\u00e9s"
-                }
+                },
+                "data_description": {
+                    "access_token": "El token d'acc\u00e9s de l'aplicaci\u00f3 creada al teu compte de Mastodon."
+                },
+                "description": "Torna a autenticar {account_name} amb Mastodon."
             },
             "reconfigure": {
                 "data": {
                     "access_token": "Token d'acc\u00e9s",
                     "client_id": "Clau de client",
                     "client_secret": "Secret de client"
-                }
+                },
+                "data_description": {
+                    "access_token": "El token d'acc\u00e9s de l'aplicaci\u00f3 creada al teu compte de Mastodon.",
+                    "client_id": "La clau de client de l'aplicaci\u00f3 creada al teu compte de Mastodon.",
+                    "client_secret": "El secret de client de l'aplicaci\u00f3 creada al teu compte de Mastodon."
+                },
+                "description": "Reconfigura {account_name} amb Mastodon."
             },
             "user": {
                 "data": {
@@ -26,21 +37,326 @@
                     "base_url": "URL",
                     "client_id": "Clau de client",
                     "client_secret": "Secret de client"
+                },
+                "data_description": {
+                    "access_token": "El token d'acc\u00e9s de l'aplicaci\u00f3 creada al teu compte de Mastodon.",
+                    "client_id": "La clau de client de l'aplicaci\u00f3 creada al teu compte de Mastodon.",
+                    "client_secret": "El secret de client de l'aplicaci\u00f3 creada al teu compte de Mastodon."
                 }
             }
         }
     },
     "entity": {
+        "binary_sensor": {
+            "bot": {
+                "name": "Bot"
+            },
+            "discoverable": {
+                "name": "Detectable"
+            },
+            "indexable": {
+                "name": "Indexable"
+            },
+            "limited": {
+                "name": "Limitat"
+            },
+            "memorial": {
+                "name": "Commemoratiu"
+            },
+            "moved": {
+                "name": "Traslladat"
+            }
+        },
         "sensor": {
             "followers": {
-                "name": "Seguidors"
+                "name": "Seguidors",
+                "unit_of_measurement": "comptes"
             },
             "following": {
-                "name": "Seguint"
+                "name": "Seguint",
+                "unit_of_measurement": "comptes"
+            },
+            "last_post": {
+                "name": "\u00daltima publicaci\u00f3"
             },
             "posts": {
-                "name": "Publicacions"
+                "name": "Publicacions",
+                "unit_of_measurement": "publicacions"
             }
+        }
+    },
+    "exceptions": {
+        "account_not_found": {
+            "message": "No s'ha trobat el compte de Mastodon \"{account_name}\"."
+        },
+        "auth_failed": {
+            "message": "Ha fallat l'autenticaci\u00f3. Torna a autenticar-te amb Mastodon."
+        },
+        "media_not_allowed_with_other_media": {
+            "message": "No es permet adjuntar \u00e0udio o v\u00eddeo juntament amb altres fitxers multim\u00e8dia."
+        },
+        "media_source_not_supported": {
+            "message": "La font multim\u00e8dia {media_content_id} no \u00e9s compatible."
+        },
+        "media_thumbnail_not_allowed": {
+            "message": "La miniatura nom\u00e9s es permet amb fitxers d'\u00e0udio o v\u00eddeo."
+        },
+        "media_thumbnail_not_an_image": {
+            "message": "La miniatura t\u00e9 el tipus MIME {mime_type}. Nom\u00e9s s'admeten imatges."
+        },
+        "media_type_not_supported": {
+            "message": "Tipus de contingut multim\u00e8dia no compatible."
+        },
+        "media_type_unknown": {
+            "message": "Tipus de contingut multim\u00e8dia desconegut."
+        },
+        "mute_duration_too_long": {
+            "message": "La durada del silenciament \u00e9s massa llarga."
+        },
+        "not_whitelisted_directory": {
+            "message": "{media} no \u00e9s un directori perm\u00e8s."
+        },
+        "unable_to_get_account": {
+            "message": "No s'ha pogut obtenir el compte \"{account_name}\"."
+        },
+        "unable_to_mute_account": {
+            "message": "No s'ha pogut silenciar el compte \"{account_name}\""
+        },
+        "unable_to_send_message": {
+            "message": "No s'ha pogut enviar el missatge."
+        },
+        "unable_to_unmute_account": {
+            "message": "No s'ha pogut deixar de silenciar el compte \"{account_name}\""
+        },
+        "unable_to_update_profile": {
+            "message": "No s'ha pogut actualitzar el perfil."
+        },
+        "unable_to_upload_image": {
+            "message": "No s'ha pogut pujar la imatge {media_path}."
+        },
+        "unable_to_upload_media": {
+            "message": "No s'ha pogut pujar el contingut multim\u00e8dia."
+        },
+        "update_failed": {
+            "message": "Ha fallat l'actualitzaci\u00f3."
+        }
+    },
+    "issues": {
+        "deprecated_media_path": {
+            "description": "L'\u00fas d'una ruta absoluta a `{option}` per a l'acci\u00f3 `{action}` est\u00e0 obsolet i deixar\u00e0 de ser compatible en una versi\u00f3 futura.\n\nActualitza les automatitzacions i els scripts perqu\u00e8 utilitzin el nou esquema amb selectors de fonts multim\u00e8dia.\n\n## Exemple d'automatitzaci\u00f3:\n\n{example_yaml}",
+            "title": "Ruta absoluta obsoleta a l'acci\u00f3 `{action}`"
+        }
+    },
+    "selector": {
+        "fields": {
+            "fields": {
+                "name": {
+                    "description": "L'etiqueta d'aquest camp."
+                },
+                "value": {
+                    "description": "El valor d'aquest camp."
+                }
+            }
+        },
+        "media": {
+            "fields": {
+                "focus_x": {
+                    "description": "Defineix el punt focal horitzontal que s'utilitza en previsualitzar o retallar una imatge. Utilitza -1.0 per a l'extrem esquerre, 0.0 per al centre i 1.0 per a l'extrem dret.",
+                    "name": "Punt focal horitzontal"
+                },
+                "focus_y": {
+                    "description": "Defineix el punt focal vertical que s'utilitza en previsualitzar o retallar una imatge. Utilitza -1.0 per a la part inferior, 0.0 per al centre i 1.0 per a la part superior.",
+                    "name": "Punt focal vertical"
+                },
+                "media_description": {
+                    "description": "Text alternatiu que descriu el contingut multim\u00e8dia per a persones cegues o amb discapacitat visual. El text alternatiu millora l'accessibilitat i algunes inst\u00e0ncies de Mastodon el poden exigir.",
+                    "name": "Text alternatiu"
+                },
+                "media_source": {
+                    "description": "Imatge, v\u00eddeo o \u00e0udio que vols adjuntar a la publicaci\u00f3. Si se selecciona una font de c\u00e0mera, se'n captura una instant\u00e0nia de la vista actual quan s'envia la publicaci\u00f3.",
+                    "name": "Font multim\u00e8dia"
+                },
+                "thumbnail": {
+                    "description": "Miniatura personalitzada per a un fitxer adjunt d'\u00e0udio o v\u00eddeo.",
+                    "name": "Miniatura"
+                }
+            }
+        },
+        "post_visibility": {
+            "options": {
+                "direct": "Directa - Nom\u00e9s els comptes esmentats",
+                "private": "Privada - Nom\u00e9s els seguidors",
+                "public": "P\u00fablica - Visible per a tothom",
+                "unlisted": "No llistada - P\u00fablica, per\u00f2 no es mostra a les cronologies p\u00fabliques"
+            }
+        },
+        "quote_approval_policy": {
+            "options": {
+                "followers": "Seguidors - Nom\u00e9s els comptes que et segueixen poden citar aquesta publicaci\u00f3",
+                "nobody": "Ning\u00fa - Ning\u00fa excepte tu pot citar aquesta publicaci\u00f3",
+                "public": "P\u00fablic - Qualsevol pot citar aquesta publicaci\u00f3"
+            }
+        }
+    },
+    "services": {
+        "get_account": {
+            "description": "Obt\u00e9 informaci\u00f3 sobre un compte de Mastodon.",
+            "fields": {
+                "account_name": {
+                    "description": "El nom d'usuari del compte de Mastodon (p. ex. @user@instance).",
+                    "name": "Nom del compte"
+                },
+                "config_entry_id": {
+                    "description": "Selecciona la inst\u00e0ncia de Mastodon que vols utilitzar per fer la cerca.",
+                    "name": "Inst\u00e0ncia de Mastodon"
+                }
+            },
+            "name": "Obt\u00e9n un compte"
+        },
+        "mute_account": {
+            "description": "Silencia un compte de Mastodon.",
+            "fields": {
+                "account_name": {
+                    "description": "El nom d'usuari del compte de Mastodon que vols silenciar (p. ex. @user@instance).",
+                    "name": "Nom del compte"
+                },
+                "config_entry_id": {
+                    "description": "Selecciona la inst\u00e0ncia de Mastodon on vols silenciar aquest compte.",
+                    "name": "Inst\u00e0ncia de Mastodon"
+                },
+                "duration": {
+                    "description": "Durant quant de temps se silencia el compte (per defecte: indefinidament)."
+                },
+                "hide_notifications": {
+                    "description": "Amaga les notificacions d'aquest compte mentre estigui silenciat.",
+                    "name": "Amaga les notificacions"
+                }
+            },
+            "name": "Silencia un compte"
+        },
+        "post": {
+            "description": "Fa una publicaci\u00f3 al teu compte de Mastodon.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Selecciona el compte de Mastodon on vols publicar.",
+                    "name": "Compte de Mastodon"
+                },
+                "content_warning": {
+                    "description": "Es mostrar\u00e0 un av\u00eds de contingut abans del text de la publicaci\u00f3 (per defecte: sense av\u00eds de contingut).",
+                    "name": "Av\u00eds de contingut"
+                },
+                "idempotency_key": {
+                    "description": "Una clau \u00fanica per a aquesta publicaci\u00f3. Si s'especifica, la teva inst\u00e0ncia de Mastodon ignorar\u00e0 les publicacions posteriors amb la mateixa clau. Mastodon conserva les claus fins a una hora (per defecte: sense clau d'idempot\u00e8ncia, cosa que permet duplicats).",
+                    "name": "Clau d'idempot\u00e8ncia"
+                },
+                "in_reply_to": {
+                    "description": "L'ID de la publicaci\u00f3 a la qual vols respondre. Si el defineixes, la nova publicaci\u00f3 ser\u00e0 una resposta, cosa que et permet crear o continuar un fil.",
+                    "name": "En resposta a"
+                },
+                "language": {
+                    "description": "L'idioma de la publicaci\u00f3 (per defecte: la prefer\u00e8ncia del compte de Mastodon)."
+                },
+                "media": {
+                    "description": "Adjunta fins a 4 imatges, o 1 fitxer de v\u00eddeo o d'\u00e0udio, a la publicaci\u00f3."
+                },
+                "media_description": {
+                    "description": "Aquest camp est\u00e0 obsolet i nom\u00e9s s'aplica quan s'utilitza amb una ruta absoluta obsoleta a media. Per al camp de multim\u00e8dia actual, defineix media_description a cada element multim\u00e8dia.",
+                    "name": "Descripci\u00f3 del contingut multim\u00e8dia"
+                },
+                "media_warning": {
+                    "description": "Si s'adjunta una imatge o un v\u00eddeo, el contingut multim\u00e8dia es marcar\u00e0 com a sensible (per defecte: sense av\u00eds de contingut multim\u00e8dia).",
+                    "name": "Av\u00eds de contingut multim\u00e8dia"
+                },
+                "quote_approval_policy": {
+                    "description": "Qui pot citar aquesta publicaci\u00f3 (per defecte: la configuraci\u00f3 del compte).\nS'ignora si la visibilitat \u00e9s privada o directa.",
+                    "name": "Qui pot citar"
+                },
+                "quoted_status": {
+                    "description": "L'ID de la publicaci\u00f3 que vols citar en aquesta publicaci\u00f3.",
+                    "name": "Cita"
+                },
+                "status": {
+                    "description": "El text que vols publicar."
+                },
+                "visibility": {
+                    "description": "La visibilitat de la publicaci\u00f3 (per defecte: la configuraci\u00f3 del compte)."
+                }
+            },
+            "name": "Publica"
+        },
+        "unmute_account": {
+            "description": "Deixa de silenciar un compte de Mastodon.",
+            "fields": {
+                "account_name": {
+                    "description": "El nom d'usuari del compte de Mastodon que vols deixar de silenciar (p. ex. @user@instance).",
+                    "name": "Nom del compte"
+                },
+                "config_entry_id": {
+                    "description": "Selecciona la inst\u00e0ncia de Mastodon on vols deixar de silenciar aquest compte.",
+                    "name": "Inst\u00e0ncia de Mastodon"
+                }
+            },
+            "name": "Deixa de silenciar un compte"
+        },
+        "update_profile": {
+            "description": "Actualitza la informaci\u00f3 i les imatges del teu perfil de Mastodon.",
+            "fields": {
+                "attribution_domains": {
+                    "description": "Llocs web que poden acreditar-te. Protegeix d'atribucions falses. Tingues en compte que, si defineixes els dominis d'atribuci\u00f3, se substituiran tots els que ja hi hagi, no nom\u00e9s els que s'especifiquin aqu\u00ed.",
+                    "name": "Dominis d'atribuci\u00f3"
+                },
+                "avatar": {
+                    "description": "Una imatge per definir com a imatge de perfil. WEBP, PNG o JPG. 8 MB com a m\u00e0xim. Es reduir\u00e0 a 400x400px.",
+                    "name": "Imatge de perfil"
+                },
+                "avatar_description": {
+                    "description": "Text alternatiu que descriu el teu avatar per a persones cegues o amb discapacitat visual.\n\nConsell: si fas servir una foto de perfil, descriu la persona que hi surt en poques paraules, en tercera persona, i evita frases redundants com *Foto de*. Per exemple: *L'\u00c0lex porta una camisa verda i ulleres.*",
+                    "name": "Text alternatiu de la imatge de perfil"
+                },
+                "bot": {
+                    "description": "Indica als altres que el compte fa principalment accions automatitzades.",
+                    "name": "Compte automatitzat"
+                },
+                "config_entry_id": {
+                    "description": "Selecciona el compte de Mastodon del qual vols actualitzar el perfil.",
+                    "name": "Compte de Mastodon"
+                },
+                "delete_avatar": {
+                    "description": "Elimina permanentment la teva imatge de perfil actual.",
+                    "name": "Elimina la imatge de perfil"
+                },
+                "delete_header": {
+                    "description": "Elimina permanentment la teva imatge de cap\u00e7alera actual.",
+                    "name": "Elimina la imatge de cap\u00e7alera"
+                },
+                "discoverable": {
+                    "description": "Si el teu perfil ha de ser detectable. Les publicacions p\u00fabliques i el perfil es poden destacar o recomanar arreu de Mastodon.",
+                    "name": "Detectable"
+                },
+                "display_name": {
+                    "description": "El nom de visualitzaci\u00f3 que vols mostrar al teu perfil."
+                },
+                "fields": {
+                    "description": "Camps addicionals del perfil com a parells clau-valor. La teva p\u00e0gina web, pronoms, edat o el que vulguis. Tingues en compte que, si actualitzes els camps, se substituiran tots els que ja hi hagi, no nom\u00e9s els que s'especifiquin aqu\u00ed.",
+                    "name": "Camps addicionals"
+                },
+                "header": {
+                    "description": "Una imatge per definir com a cap\u00e7alera del perfil. WEBP, PNG o JPG. 8 MB com a m\u00e0xim. Es reduir\u00e0 a 1500x500px.",
+                    "name": "Imatge de cap\u00e7alera"
+                },
+                "header_description": {
+                    "description": "Text alternatiu que descriu la cap\u00e7alera del teu perfil per a persones cegues o amb discapacitat visual.",
+                    "name": "Text alternatiu de la cap\u00e7alera"
+                },
+                "locked": {
+                    "description": "Si vols bloquejar el perfil. Un perfil bloquejat requereix que aprovis els seguidors i amaga les teves publicacions a qui no et segueix.",
+                    "name": "Bloqueja el perfil"
+                },
+                "note": {
+                    "description": "La biografia del teu perfil. Pots @esmentar altres persones o afegir #etiquetes."
+                }
+            },
+            "name": "Actualitza el perfil"
         }
     }
 }

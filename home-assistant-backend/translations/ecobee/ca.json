@@ -2,15 +2,24 @@
     "config": {
         "error": {
             "invalid_auth": "Autenticaci\u00f3 inv\u00e0lida",
+            "invalid_mfa_code": "ecobee no ha acceptat el codi MFA; torna-ho a provar.",
+            "login_failed": "Error en autenticar-se amb ecobee; comprova que les credencials s\u00f3n correctes.",
             "pin_request_failed": "Error al sol\u00b7licitar els PIN d'ecobee; verifica que la clau API \u00e9s correcta.",
             "token_request_failed": "Error al sol\u00b7licitar els tokens d'autenticaci\u00f3 d'ecobee; torna-ho a provar.",
             "unknown": "Error inesperat"
         },
         "step": {
+            "mfa": {
+                "data": {
+                    "code": "Codi MFA"
+                },
+                "description": "ecobee requereix autenticaci\u00f3 multifactor. Introdueix el codi {mfa_type} de la teva aplicaci\u00f3 d'autenticaci\u00f3."
+            },
             "reauth_confirm": {
                 "data": {
                     "password": "Contrasenya"
-                }
+                },
+                "description": "Torna a autenticar el compte d'ecobee de **{username}**."
             },
             "user": {
                 "data": {
@@ -23,10 +32,38 @@
         }
     },
     "entity": {
+        "number": {
+            "compressor_protection_min_temp": {
+                "name": "Temperatura m\u00ednima del compressor"
+            }
+        },
         "switch": {
             "aux_heat_only": {
                 "name": "Nom\u00e9s calor auxiliar"
             }
+        }
+    },
+    "exceptions": {
+        "credentials_rejected": {
+            "message": "ecobee ha rebutjat les credencials desades"
+        },
+        "failed_to_refresh_tokens": {
+            "message": "No s'han pogut actualitzar els tokens d'ecobee"
+        },
+        "invalid_preset": {
+            "message": "Programa de climatitzaci\u00f3 inv\u00e0lid, les opcions disponibles s\u00f3n: {options}"
+        },
+        "invalid_sensor": {
+            "message": "Sensor inv\u00e0lid per al term\u00f2stat, les opcions disponibles s\u00f3n: {options}"
+        },
+        "mfa_reauthentication_needed": {
+            "message": "El compte d'ecobee requereix MFA; cal tornar a autenticar-se"
+        },
+        "no_devices_found": {
+            "message": "No s'ha trobat cap dispositiu ecobee per configurar"
+        },
+        "sensor_lookup_failed": {
+            "message": "S'ha produ\u00eft un error en obtenir els ID dels sensors a partir dels noms. Prova de tornar a carregar la integraci\u00f3 ecobee."
         }
     },
     "services": {
@@ -143,11 +180,18 @@
             "name": "Configura els modes d'ocupaci\u00f3"
         },
         "set_sensors_used_in_climate": {
+            "description": "Configura els sensors participants d'un programa de climatitzaci\u00f3.",
             "fields": {
                 "device_ids": {
+                    "description": "Sensors que s'han de configurar com a participants.",
                     "name": "Sensors"
+                },
+                "preset_mode": {
+                    "description": "Nom del programa de climatitzaci\u00f3 en qu\u00e8 s'han d'activar els sensors.\nPer defecte, el programa actiu actualment.",
+                    "name": "Programa de climatitzaci\u00f3"
                 }
-            }
+            },
+            "name": "Configura els sensors utilitzats en la climatitzaci\u00f3"
         }
     }
 }

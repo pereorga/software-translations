@@ -22,5 +22,43 @@
                 "description": "Consulta la documentaci\u00f3 per obtenir la teva clau de bot de Discord. \n\n{url}"
             }
         }
+    },
+    "config_subentries": {
+        "target": {
+            "abort": {
+                "already_configured": "Aquest objectiu ja est\u00e0 configurat"
+            },
+            "entry_type": "Objectiu",
+            "error": {
+                "cannot_connect": "Ha fallat la connexi\u00f3",
+                "invalid_auth": "Autenticaci\u00f3 inv\u00e0lida",
+                "invalid_target": "L'ID de l'objectiu ha de ser un n\u00famero",
+                "target_not_found": "No s'ha trobat l'objectiu",
+                "unknown": "Error inesperat",
+                "unsupported_target": "Aquest tipus de canal no pot rebre missatges. Tria un canal de text, un usuari o un missatge directe (DM)."
+            },
+            "initiate_flow": {
+                "user": "Afegeix objectiu"
+            },
+            "step": {
+                "user": {
+                    "data": {
+                        "target_id": "ID de l'objectiu"
+                    },
+                    "data_description": {
+                        "target_id": "ID del canal, de l'usuari o del missatge directe (DM) al qual s'han d'enviar les notificacions."
+                    },
+                    "title": "Afegeix objectiu"
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "communication_error": {
+            "message": "Error en comunicar-se amb Discord."
+        },
+        "target_not_found": {
+            "message": "No s'ha trobat l'objectiu amb l'ID: {target}"
+        }
     }
 }

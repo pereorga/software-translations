@@ -12,54 +12,215 @@
             "reauth_confirm": {
                 "data": {
                     "api_key": "Clau API"
-                }
+                },
+                "data_description": {
+                    "api_key": "La teva clau API d'OpenAI."
+                },
+                "description": "Cal tornar a autenticar-se. Introdueix la clau API actualitzada."
+            },
+            "reconfigure": {
+                "data": {
+                    "api_key": "Clau API"
+                },
+                "data_description": {
+                    "api_key": "La teva clau API d'OpenAI."
+                },
+                "description": "Introdueix la clau API d'OpenAI actualitzada."
             },
             "user": {
                 "data": {
                     "api_key": "Clau API"
-                }
+                },
+                "data_description": {
+                    "api_key": "La teva clau API d'OpenAI."
+                },
+                "description": "Configura la integraci\u00f3 OpenAI Conversation proporcionant la teva clau API d'OpenAI. Pots trobar les instruccions per obtenir una clau API [aqu\u00ed]({instructions_url})."
             }
         }
     },
     "config_subentries": {
         "ai_task_data": {
+            "abort": {
+                "entry_not_loaded": "No es poden afegir elements mentre la configuraci\u00f3 est\u00e0 desactivada."
+            },
+            "entry_type": "Tasca d'IA",
+            "error": {
+                "code_interpreter_minimal_reasoning": "L'int\u00e8rpret de codi no \u00e9s compatible amb l'esfor\u00e7 de raonament m\u00ednim",
+                "model_not_supported": "Aquest model no \u00e9s compatible, selecciona'n un altre",
+                "web_search_minimal_reasoning": "Actualment, la cerca web no \u00e9s compatible amb l'esfor\u00e7 de raonament m\u00ednim"
+            },
+            "initiate_flow": {
+                "reconfigure": "Reconfigura la tasca d'IA",
+                "user": "Afegeix una tasca d'IA"
+            },
             "step": {
                 "init": {
                     "data": {
-                        "name": "Nom"
+                        "chat_model": "Model",
+                        "max_tokens": "Nombre m\u00e0xim de 'tokens' que es retornaran a la resposta",
+                        "name": "Nom",
+                        "store_responses": "Desa les sol\u00b7licituds i les respostes a OpenAI",
+                        "temperature": "Temperatura",
+                        "top_p": "Top P"
+                    },
+                    "data_description": {
+                        "store_responses": "Si s'activa, OpenAI desa les sol\u00b7licituds i les respostes, i es poden consultar als registres del teu tauler d'OpenAI"
                     }
+                },
+                "model": {
+                    "data": {
+                        "code_interpreter": "Activa l'eina d'int\u00e8rpret de codi",
+                        "image_model": "Model de generaci\u00f3 d'imatges",
+                        "inline_citations": "Inclou enlla\u00e7os als resultats de la cerca web",
+                        "pro_mode": "Mode Pro",
+                        "reasoning_effort": "Esfor\u00e7 de raonament",
+                        "reasoning_summary": "Resum del raonament",
+                        "search_context_size": "Mida del context de cerca",
+                        "service_tier": "Nivell de servei",
+                        "user_location": "Inclou la ubicaci\u00f3 de casa",
+                        "web_search": "Activa la cerca web"
+                    },
+                    "data_description": {
+                        "code_interpreter": "Aquesta eina, que el model coneix com a eina python, li permet executar codi per respondre preguntes",
+                        "image_model": "Model a utilitzar per generar imatges",
+                        "inline_citations": "Si es desactiva, s'afegeix una indicaci\u00f3 addicional per demanar al model que no inclogui citacions de les fonts",
+                        "pro_mode": "Fa que el model treballi m\u00e9s per millorar la fiabilitat en tasques dif\u00edcils i que retorni una \u00fanica resposta final",
+                        "reasoning_effort": "Quants tokens de raonament ha de generar el model abans de crear una resposta a la indicaci\u00f3",
+                        "reasoning_summary": "Controla la llargada i el detall dels resums de raonament que proporciona el model",
+                        "search_context_size": "Orientaci\u00f3 general sobre quanta part de la finestra de context s'ha d'utilitzar per a la cerca",
+                        "service_tier": "Controla el cost i el temps de resposta",
+                        "user_location": "Refina els resultats de la cerca segons la ubicaci\u00f3 geogr\u00e0fica",
+                        "web_search": "Permet que el model cerqui la informaci\u00f3 m\u00e9s recent al web abans de generar una resposta"
+                    },
+                    "title": "Opcions espec\u00edfiques del model"
+                }
+            }
+        },
+        "ai_task_evaluate": {
+            "abort": {
+                "entry_not_loaded": "No es poden afegir elements mentre la configuraci\u00f3 est\u00e0 desactivada."
+            },
+            "entry_type": "Avaluaci\u00f3 de tasques d'IA",
+            "initiate_flow": {
+                "reconfigure": "Reconfigura l'avaluaci\u00f3 de tasques d'IA",
+                "user": "Afegeix una avaluaci\u00f3 de tasques d'IA"
+            },
+            "step": {
+                "init": {
+                    "data": {
+                        "chat_model": "Model",
+                        "name": "Nom"
+                    },
+                    "title": "Configura l'avaluaci\u00f3"
                 }
             }
         },
         "conversation": {
+            "abort": {
+                "entry_not_loaded": "No es poden afegir elements mentre la configuraci\u00f3 est\u00e0 desactivada."
+            },
+            "error": {
+                "code_interpreter_minimal_reasoning": "L'int\u00e8rpret de codi no \u00e9s compatible amb l'esfor\u00e7 de raonament m\u00ednim",
+                "model_not_supported": "Aquest model no \u00e9s compatible, selecciona'n un altre",
+                "web_search_minimal_reasoning": "Actualment, la cerca web no \u00e9s compatible amb l'esfor\u00e7 de raonament m\u00ednim"
+            },
+            "initiate_flow": {
+                "reconfigure": "Reconfigura l'agent de conversa",
+                "user": "Afegeix un agent de conversa"
+            },
             "step": {
                 "init": {
                     "data": {
+                        "chat_model": "Model",
+                        "max_tokens": "Nombre m\u00e0xim de 'tokens' que es retornaran a la resposta",
                         "name": "Nom",
-                        "prompt": "Instruccions"
+                        "prompt": "Instruccions",
+                        "store_responses": "Desa les sol\u00b7licituds i les respostes a OpenAI",
+                        "temperature": "Temperatura",
+                        "top_p": "Top P"
+                    },
+                    "data_description": {
+                        "llm_hass_api": "**Control de dispositius** nom\u00e9s accedeix a les entitats que exposes als assistents de veu. **Home Assistant** accedeix a tot i nom\u00e9s funciona per als administradors, no per als dispositius d'assistent de veu.",
+                        "prompt": "Indica com ha de respondre l'LLM. Pot ser una plantilla.",
+                        "store_responses": "Si s'activa, OpenAI desa les sol\u00b7licituds i les respostes, i es poden consultar als registres del teu tauler d'OpenAI"
                     }
+                },
+                "model": {
+                    "data": {
+                        "code_interpreter": "Activa l'eina d'int\u00e8rpret de codi",
+                        "image_model": "Model de generaci\u00f3 d'imatges",
+                        "inline_citations": "Inclou enlla\u00e7os als resultats de la cerca web",
+                        "pro_mode": "Mode Pro",
+                        "reasoning_effort": "Esfor\u00e7 de raonament",
+                        "reasoning_summary": "Resum del raonament",
+                        "search_context_size": "Mida del context de cerca",
+                        "service_tier": "Nivell de servei",
+                        "user_location": "Inclou la ubicaci\u00f3 de casa",
+                        "web_search": "Activa la cerca web"
+                    },
+                    "data_description": {
+                        "code_interpreter": "Aquesta eina, que el model coneix com a eina python, li permet executar codi per respondre preguntes",
+                        "image_model": "Model a utilitzar per generar imatges",
+                        "inline_citations": "Si es desactiva, s'afegeix una indicaci\u00f3 addicional per demanar al model que no inclogui citacions de les fonts",
+                        "pro_mode": "Fa que el model treballi m\u00e9s per millorar la fiabilitat en tasques dif\u00edcils i que retorni una \u00fanica resposta final",
+                        "reasoning_effort": "Quants tokens de raonament ha de generar el model abans de crear una resposta a la indicaci\u00f3",
+                        "reasoning_summary": "Controla la llargada i el detall dels resums de raonament que proporciona el model",
+                        "search_context_size": "Orientaci\u00f3 general sobre quanta part de la finestra de context s'ha d'utilitzar per a la cerca",
+                        "service_tier": "Controla el cost i el temps de resposta",
+                        "user_location": "Refina els resultats de la cerca segons la ubicaci\u00f3 geogr\u00e0fica",
+                        "web_search": "Permet que el model cerqui la informaci\u00f3 m\u00e9s recent al web abans de generar una resposta"
+                    },
+                    "title": "Opcions espec\u00edfiques del model"
                 }
             }
         },
         "stt": {
+            "abort": {
+                "entry_not_loaded": "No es poden afegir elements mentre la configuraci\u00f3 est\u00e0 desactivada."
+            },
+            "initiate_flow": {
+                "reconfigure": "Reconfigura el servei de veu-a-text",
+                "user": "Afegeix un servei de veu-a-text"
+            },
             "step": {
                 "init": {
                     "data": {
                         "name": "Nom",
                         "prompt": "Instruccions"
+                    },
+                    "data_description": {
+                        "chat_model": "Model a utilitzar per transcriure la veu.",
+                        "prompt": "Utilitza aquesta indicaci\u00f3 per millorar la qualitat de les transcripcions. Per obtenir els millors resultats, tradueix-la a l'idioma del proc\u00e9s. Consulta la documentaci\u00f3 per a m\u00e9s detalls."
                     }
                 }
             }
         },
         "tts": {
+            "abort": {
+                "entry_not_loaded": "No es poden afegir elements mentre la configuraci\u00f3 est\u00e0 desactivada."
+            },
+            "initiate_flow": {
+                "reconfigure": "Reconfigura el servei de text-a-veu",
+                "user": "Afegeix un servei de text-a-veu"
+            },
             "step": {
                 "init": {
                     "data": {
                         "name": "Nom",
                         "prompt": "Instruccions"
+                    },
+                    "data_description": {
+                        "prompt": "Controla aspectes de la parla, com ara l'accent, el registre emocional, l'entonaci\u00f3, les imitacions, la velocitat de la parla, el to, el xiuxiueig i molt m\u00e9s",
+                        "tts_speed": "Velocitat de la veu generada"
                     }
                 }
             }
+        }
+    },
+    "issues": {
+        "organization_verification_required": {
+            "description": "La teva organitzaci\u00f3 ha d'estar verificada per utilitzar aquest model. V\u00e9s a {platform_settings} i selecciona Verify Organization. Si l'acabes de verificar, l'acc\u00e9s pot trigar fins a 15 minuts a propagar-se.",
+            "title": "Cal verificar l'organitzaci\u00f3"
         }
     },
     "selector": {
@@ -67,12 +228,17 @@
             "options": {
                 "high": "Alt/a",
                 "low": "Baix/a",
-                "medium": "Mitj\u00e0/na"
+                "max": "M\u00e0xim/a",
+                "medium": "Mitj\u00e0/na",
+                "minimal": "M\u00ednim/a",
+                "xhigh": "Molt alt/a"
             }
         },
         "reasoning_summary": {
             "options": {
                 "auto": "Auto",
+                "concise": "Conc\u00eds",
+                "detailed": "Detallat",
                 "off": "OFF"
             }
         },

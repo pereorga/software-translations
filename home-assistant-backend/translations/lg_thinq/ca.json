@@ -4,21 +4,65 @@
             "already_configured": "El dispositiu ja est\u00e0 configurat"
         },
         "error": {
+            "cannot_connect": "Ha fallat la connexi\u00f3",
+            "exceeded_api_calls": "S'ha superat el nombre de crides a l'API.",
+            "exceeded_user_api_calls": "S'ha superat el nombre de crides a l'API d'usuari.",
+            "invalid_token": "El token no \u00e9s v\u00e0lid.",
+            "not_acceptable_terms": "No s'han acceptat les condicions del servei.",
+            "not_allowed_api_again": "L'usuari NO t\u00e9 perm\u00eds per fer la crida a l'API.",
+            "not_supported_country": "El pa\u00eds no \u00e9s compatible.",
             "token_unauthorized": "El 'token' \u00e9s inv\u00e0lid o no est\u00e0 autoritzat."
         },
         "step": {
+            "reconfigure": {
+                "data": {
+                    "country": "Pa\u00eds"
+                }
+            },
             "user": {
                 "data": {
                     "access_token": "Token d'acc\u00e9s personal",
                     "country": "Pa\u00eds"
-                }
+                },
+                "description": "Introdueix un [token d'acc\u00e9s personal (PAT)]({pat_url}) de ThinQ creat amb el teu compte d'LG ThinQ.",
+                "title": "Connecta't a ThinQ"
             }
         }
     },
     "entity": {
         "binary_sensor": {
+            "clean_light_reminder": {
+                "name": "Indicador de neteja"
+            },
+            "eco_friendly_mode": {
+                "name": "Ecol\u00f2gic"
+            },
+            "machine_clean_reminder": {
+                "name": "Recordatori de neteja de la m\u00e0quina"
+            },
+            "one_touch_filter": {
+                "name": "Filtre d'aire fresc"
+            },
             "operation_mode": {
                 "name": "Pot\u00e8ncia"
+            },
+            "power_save_enabled": {
+                "name": "Mode d'estalvi d'energia"
+            },
+            "remote_control_enabled": {
+                "name": "Engegada remota"
+            },
+            "remote_control_enabled_for_location": {
+                "name": "Engegada remota ({location})"
+            },
+            "rinse_refill": {
+                "name": "Cal reomplir l'abrillantador"
+            },
+            "sabbath_mode": {
+                "name": "Mode s\u00e0bat"
+            },
+            "signal_level": {
+                "name": "So d'av\u00eds"
             },
             "water_heater_operation_mode": {
                 "name": "Pot\u00e8ncia",
@@ -33,9 +77,19 @@
                     "fan_mode": {
                         "state": {
                             "auto": "Auto",
+                            "breeze": "Brisa suau",
                             "high": "Alt/a",
                             "low": "Baix/a",
-                            "medium": "Mitj\u00e0/na"
+                            "low_mid": "Baix-mitj\u00e0",
+                            "medium": "Mitj\u00e0/na",
+                            "mid_high": "Mitj\u00e0-alt",
+                            "slow_low": "Molt baix"
+                        }
+                    },
+                    "preset_mode": {
+                        "state": {
+                            "air_clean": "Purificaci\u00f3 de l'aire",
+                            "aroma": "Aroma"
                         }
                     }
                 }
@@ -46,8 +100,60 @@
                 "state_attributes": {
                     "event_type": {
                         "state": {
+                            "block_error": "La neteja s'ha aturat. Comprova si hi ha obstacles",
+                            "brush_error": "El raspall giratori t\u00e9 un problema",
+                            "bubble_error": "Error de bombolles",
+                            "cliff_error": "El sensor de prevenci\u00f3 de caigudes t\u00e9 un error",
+                            "clutch_error": "Error de l'embragatge",
+                            "compressor_error": "Error del compressor",
+                            "dispensing_error": "Error del dispensador",
+                            "door_close_error": "Error de porta tancada",
                             "door_open_error": "Porta oberta",
-                            "inner_lid_open_error": "Error de tapa oberta"
+                            "door_sensor_error": "Error del sensor de la porta",
+                            "dust_full_error": "El dip\u00f2sit de pols \u00e9s ple i s'ha de buidar",
+                            "empty_water_alert_error": "Buida el dip\u00f2sit d'aigua",
+                            "fan_motor_error": "Error de bloqueig del ventilador",
+                            "filter_clogging_error": "Error del filtre",
+                            "frozen_error": "Error de detecci\u00f3 de congelaci\u00f3",
+                            "heater_circuit_error": "Avaria del circuit de l'escalfador",
+                            "high_power_supply_error": "Error de l'alimentaci\u00f3 el\u00e8ctrica",
+                            "high_temperature_detection_error": "Error d'alta temperatura",
+                            "inner_lid_open_error": "Error de tapa oberta",
+                            "ir_sensor_error": "Error del sensor IR",
+                            "le2_error": "Error LE2",
+                            "le_error": "Error LE",
+                            "left_wheel_error": "La roda esquerra t\u00e9 un problema",
+                            "locked_motor_error": "Error del motor de tracci\u00f3",
+                            "mop_error": "No pot funcionar correctament sense la mopa col\u00b7locada",
+                            "motor_error": "Problema del motor",
+                            "motor_lock_error": "Error de bloqueig del motor",
+                            "move_error": "Les rodes no toquen a terra",
+                            "need_water_drain": "Buida el dip\u00f2sit d'aigua",
+                            "need_water_replenishment": "Omple el dip\u00f2sit d'aigua",
+                            "no_battery_error": "El robot aspirador t\u00e9 poca bateria",
+                            "no_dust_bin_error": "El dip\u00f2sit de pols no est\u00e0 instal\u00b7lat",
+                            "no_filter_error": "Error del filtre",
+                            "out_of_balance_error": "C\u00e0rrega desequilibrada",
+                            "overfill_error": "Error de sobreompliment",
+                            "part_malfunction_error": "Error AIE",
+                            "power_code_connection_error": "Error de connexi\u00f3 del cable d'alimentaci\u00f3",
+                            "power_fail_error": "Fallada d'alimentaci\u00f3",
+                            "right_wheel_error": "La roda dreta t\u00e9 un problema",
+                            "stack_error": "Error d'apilament",
+                            "steam_heat_error": "Error de l'escalfador de vapor",
+                            "suction_blocked_error": "El motor d'aspiraci\u00f3 est\u00e0 obstru\u00eft",
+                            "temperature_sensor_error": "Error del termistor",
+                            "time_to_run_the_tub_clean_cycle_error": "Es recomana netejar el tambor",
+                            "timeout_error": "Error per temps d'espera esgotat",
+                            "turbidity_sensor_error": "Error del sensor de terbolesa",
+                            "unbalanced_load_error": "C\u00e0rrega desequilibrada",
+                            "unknown_error": "L'aparell requereix atenci\u00f3",
+                            "vibration_sensor_error": "Error del sensor de vibraci\u00f3",
+                            "water_drain_error": "Error de desgu\u00e0s",
+                            "water_leakage_error": "Problema de fuita d'aigua",
+                            "water_leaks_error": "Problema de fuita d'aigua",
+                            "water_level_sensor_error": "Error del sensor d'aigua",
+                            "water_supply_error": "Error de subministrament d'aigua"
                         }
                     }
                 }
@@ -56,35 +162,166 @@
                 "state_attributes": {
                     "event_type": {
                         "state": {
-                            "door_is_open": "La porta \u00e9s oberta"
+                            "charging_is_complete": "La c\u00e0rrega s'ha completat",
+                            "cleaning_is_complete": "El cicle ha acabat",
+                            "cleaning_is_completed": "La neteja s'ha completat",
+                            "cleaning_is_failed": "La neteja ha fallat",
+                            "cooking_is_complete": "Apagat",
+                            "door_is_open": "La porta \u00e9s oberta",
+                            "drying_failed": "S'ha produ\u00eft un error a l'assecadora",
+                            "drying_is_complete": "L'assecat s'ha completat",
+                            "error_during_cleaning": "La neteja s'ha aturat a causa d'un error",
+                            "error_during_washing": "S'ha produ\u00eft un error a la rentadora",
+                            "error_has_occurred": "S'ha produ\u00eft un error",
+                            "filter_reset_complete": "S'ha restablert la vida \u00fatil del filtre",
+                            "frozen_is_complete": "Ice Plus ha acabat",
+                            "homeguard_is_stopped": "Home Guard s'ha aturat",
+                            "lack_of_water": "No hi ha aigua al dip\u00f2sit",
+                            "motion_is_detected": "S'ha enviat una fotografia perqu\u00e8 s'ha detectat moviment durant Home Guard",
+                            "need_to_check_location": "Cal comprovar la ubicaci\u00f3",
+                            "pollution_is_high": "La qualitat de l'aire est\u00e0 empitjorant r\u00e0pidament",
+                            "preheating_is_complete": "Preescalfament finalitzat",
+                            "rinse_is_not_enough": "Afegeix abrillantador per millorar l'assecat",
+                            "salt_refill_is_needed": "Afegeix sal per millorar la descalcificaci\u00f3",
+                            "scheduled_cleaning_starts": "Comen\u00e7a la neteja programada",
+                            "styling_is_complete": "L'estilitzat s'ha completat",
+                            "time_to_change_filter": "\u00c9s hora de substituir el filtre",
+                            "time_to_change_water_filter": "Cal substituir el filtre d'aigua",
+                            "time_to_clean": "Cal fer l'autoneteja",
+                            "time_to_clean_filter": "\u00c9s hora de netejar el filtre",
+                            "timer_is_complete": "El temporitzador ha acabat",
+                            "washing_is_complete": "El rentat s'ha completat",
+                            "water_filter_reset_complete": "S'ha restablert la vida \u00fatil del filtre d'aigua",
+                            "water_is_full": "El dip\u00f2sit d'aigua \u00e9s ple",
+                            "water_leak_has_occurred": "El rentaplats ha detectat una fuita d'aigua"
+                        }
+                    }
+                }
+            }
+        },
+        "humidifier": {
+            "dehumidifier": {
+                "state_attributes": {
+                    "mode": {
+                        "state": {
+                            "air_clean": "Purificaci\u00f3",
+                            "clothes_dry": "Roba",
+                            "intensive_dry": "Puntual",
+                            "rapid_humidity": "Jet"
+                        }
+                    }
+                }
+            },
+            "humidifier": {
+                "state_attributes": {
+                    "mode": {
+                        "state": {
+                            "humidify": "Nebulitzaci\u00f3",
+                            "humidify_and_air_clean": "Nebulitzaci\u00f3 i purificaci\u00f3"
                         }
                     }
                 }
             }
         },
         "number": {
+            "relative_hour_to_start": {
+                "name": "Encesa programada"
+            },
+            "relative_hour_to_start_for_location": {
+                "name": "Encesa programada ({location})"
+            },
+            "relative_hour_to_start_wm_for_location": {
+                "name": "Inici retardat ({location})"
+            },
+            "relative_hour_to_stop": {
+                "name": "Apagada programada"
+            },
+            "relative_hour_to_stop_for_location": {
+                "name": "Apagada programada ({location})"
+            },
+            "relative_hour_to_stop_wm": {
+                "name": "Final retardat"
+            },
+            "relative_hour_to_stop_wm_for_location": {
+                "name": "Final retardat ({location})"
+            },
+            "sleep_timer_relative_hour_to_stop": {
+                "name": "Temporitzador de son"
+            },
+            "sleep_timer_relative_hour_to_stop_for_location": {
+                "name": "Temporitzador de son ({location})"
+            },
             "target_humidity": {
                 "name": "Humitat objectiu"
             },
             "target_temperature": {
                 "name": "Temperatura"
+            },
+            "target_temperature_for_location": {
+                "name": "Temperatura ({location})"
+            },
+            "wind_temperature": {
+                "name": "Temperatura de l'aire"
             }
         },
         "select": {
             "air_clean_operation_mode": {
+                "name": "Purificaci\u00f3 de l'aire",
                 "state": {
                     "start": "Inicia",
                     "stop": "Atura"
                 }
             },
+            "cook_mode": {
+                "name": "Mode de cocci\u00f3",
+                "state": {
+                    "bake": "Cocci\u00f3",
+                    "convection_bake": "Cocci\u00f3 per convecci\u00f3",
+                    "convection_roast": "Rostit per convecci\u00f3",
+                    "crisp_convection": "Convecci\u00f3 cruixent",
+                    "roast": "Rostit"
+                }
+            },
+            "cook_mode_for_location": {
+                "name": "Mode de cocci\u00f3 ({location})",
+                "state": {
+                    "bake": "Cocci\u00f3",
+                    "convection_bake": "Cocci\u00f3 per convecci\u00f3",
+                    "convection_roast": "Rostit per convecci\u00f3",
+                    "crisp_convection": "Convecci\u00f3 cruixent",
+                    "roast": "Rostit"
+                }
+            },
             "current_job_mode": {
                 "state": {
-                    "auto": "Auto"
+                    "auto": "Auto",
+                    "baby_care": "Mode de cura del nad\u00f3",
+                    "circulator": "Impuls",
+                    "direct_clean": "Mode directe",
+                    "dual_clean": "Dual",
+                    "humidify": "Nebulitzaci\u00f3",
+                    "humidify_and_air_clean": "Nebulitzaci\u00f3 i purificaci\u00f3",
+                    "humidity": "Humit",
+                    "nature_clean": "Mode natural",
+                    "pet_clean": "Mode de mascotes",
+                    "smart": "Mode intel\u00b7ligent",
+                    "space_clean": "Mode de difusi\u00f3",
+                    "spot_clean": "Mode ampli",
+                    "up_feature": "Mode addicional"
+                }
+            },
+            "current_job_mode_dehumidifier": {
+                "state": {
+                    "air_clean": "Purificaci\u00f3",
+                    "clothes_dry": "Roba",
+                    "intensive_dry": "Puntual",
+                    "rapid_humidity": "Jet"
                 }
             },
             "current_job_mode_ventilator": {
                 "state": {
-                    "vent_auto": "Auto"
+                    "vent_auto": "Auto",
+                    "vent_heat_exchange": "Intercanvi de calor"
                 }
             },
             "display_light": {
@@ -96,38 +333,51 @@
                 }
             },
             "fresh_air_filter": {
+                "name": "Filtre d'aire fresc",
                 "state": {
                     "auto": "Auto",
                     "off": "OFF",
-                    "smart_off": "OFF"
+                    "replace": "Substituci\u00f3 del filtre",
+                    "smart_off": "OFF",
+                    "smart_on": "Emmagatzematge segur intel\u00b7ligent",
+                    "smart_power": "Emmagatzematge segur intel\u00b7ligent"
                 }
             },
             "hygiene_dry_mode": {
+                "name": "Mode d'assecat",
                 "state": {
+                    "normal": "Delicat",
                     "off": "OFF"
                 }
             },
             "monitoring_enabled": {
-                "name": "Sensor de qualitat de l'aire"
+                "name": "Sensor de qualitat de l'aire",
+                "state": {
+                    "on_working": "S'engega amb l'aparell"
+                }
             },
             "operation_mode": {
                 "state": {
                     "cancel": "Cancel\u00b7la",
                     "power_off": "Apaga",
                     "start": "Inicia",
-                    "stop": "Atura"
+                    "stop": "Atura",
+                    "wake_up": "Mode de son desactivat"
                 }
             },
             "operation_mode_for_location": {
+                "name": "Funcionament ({location})",
                 "state": {
                     "cancel": "Cancel\u00b7la",
                     "power_off": "Apaga",
                     "start": "Inicia",
-                    "stop": "Atura"
+                    "stop": "Atura",
+                    "wake_up": "Mode de son desactivat"
                 }
             },
             "wind_angle": {
                 "state": {
+                    "angle_140": "140\u00b0",
                     "off": "OFF"
                 }
             },
@@ -136,11 +386,33 @@
                     "auto": "Auto",
                     "high": "Alt/a",
                     "low": "Baix/a",
-                    "mid": "Mitj\u00e0/na"
+                    "mid": "Mitj\u00e0/na",
+                    "wind_1": "Nivell 1",
+                    "wind_10": "Nivell 10",
+                    "wind_2": "Nivell 2",
+                    "wind_3": "Nivell 3",
+                    "wind_4": "Nivell 4",
+                    "wind_5": "Nivell 5",
+                    "wind_6": "Nivell 6",
+                    "wind_7": "Nivell 7",
+                    "wind_8": "Nivell 8",
+                    "wind_9": "Nivell 9"
                 }
             }
         },
         "sensor": {
+            "absolute_to_start": {
+                "name": "Encesa programada"
+            },
+            "absolute_to_start_for_location": {
+                "name": "Encesa programada ({location})"
+            },
+            "absolute_to_stop": {
+                "name": "Apagada programada"
+            },
+            "absolute_to_stop_for_location": {
+                "name": "Apagada programada ({location})"
+            },
             "battery_level": {
                 "state": {
                     "high": "Ple/na",
@@ -149,69 +421,194 @@
                     "warning": "Buit"
                 }
             },
+            "beer_remain": {
+                "name": "Progr\u00e9s de la recepta"
+            },
+            "brightness": {
+                "name": "Intensitat de la il\u00b7luminaci\u00f3"
+            },
+            "brightness_for_location": {
+                "name": "Intensitat de la il\u00b7luminaci\u00f3 ({location})"
+            },
             "carbon_dioxide": {
                 "name": "Di\u00f2xid de carboni"
             },
             "cock_state": {
+                "name": "UVnano",
                 "state": {
                     "normal": "En espera"
                 }
             },
             "current_dish_washing_course": {
+                "name": "Cicle actual",
                 "state": {
                     "auto": "Auto",
-                    "normal": "Normal"
+                    "delicate": "Delicat",
+                    "download_cycle": "Cicle descarregat",
+                    "express": "Expr\u00e9s",
+                    "machine_clean": "Neteja de la m\u00e0quina",
+                    "normal": "Normal",
+                    "quick": "R\u00e0pid",
+                    "short_mode": "Mode curt",
+                    "steam": "Cura amb vapor"
                 }
             },
             "current_job_mode": {
                 "state": {
+                    "air_clean": "Purificaci\u00f3",
                     "auto": "Auto",
+                    "clothes_dry": "Roba",
+                    "edge": "Neteja de vores",
+                    "intensive_dry": "Puntual",
+                    "macro": "Mode personalitzat",
                     "normal": "Normal",
-                    "off": "OFF"
+                    "off": "OFF",
+                    "rapid_humidity": "Jet",
+                    "sector_base": "Cel\u00b7la per cel\u00b7la",
+                    "select": "El meu espai",
+                    "spot": "Mode localitzat en espiral",
+                    "zigzag": "Ziga-zaga"
                 }
             },
             "current_job_mode_stick_cleaner": {
                 "state": {
+                    "auto": "Baixa pot\u00e8ncia",
                     "normal": "Normal",
                     "off": "OFF"
                 }
             },
             "current_state": {
+                "name": "Estat actual",
                 "state": {
+                    "add_drain": "S'est\u00e0 omplint",
+                    "as_pop_up": "L'aparell requereix atenci\u00f3",
                     "cancel": "Cancel\u00b7la",
+                    "carbonation": "Carbonataci\u00f3",
+                    "change_condition": "Canvi de configuraci\u00f3",
                     "charging": "Carregant",
                     "charging_complete": "La c\u00e0rrega ha finalitzat",
+                    "checking_turbidity": "S'est\u00e0 detectant el nivell de brut\u00edcia",
+                    "cleaning_is_done": "Neteja finalitzada",
+                    "cool_down": "Refredament",
+                    "detecting": "S'est\u00e0 detectant",
+                    "detergent_amount": "S'est\u00e0 mostrant la quantitat de detergent",
+                    "diagnosis": "Diagn\u00f2stic intel\u00b7ligent en curs",
+                    "dispensing": "Dosificaci\u00f3 autom\u00e0tica",
+                    "display_loadsize": "Mida de la c\u00e0rrega",
+                    "during_aging": "Maduraci\u00f3",
+                    "during_fermentation": "Fermentaci\u00f3",
+                    "error": "L'aparell requereix atenci\u00f3",
+                    "extracting_capsule": "Elaboraci\u00f3 amb c\u00e0psules",
+                    "extraction_mode": "Emmagatzematge",
+                    "frozen_prevent_initial": "Protecci\u00f3 antigelades en espera",
+                    "frozen_prevent_pause": "Protecci\u00f3 antigelades en pausa",
+                    "frozen_prevent_running": "Protecci\u00f3 antigelades en curs",
                     "initial": "En espera",
                     "initializing": "En espera",
+                    "lock": "Bloqueig de controls",
+                    "macrosector": "Control remot en \u00fas",
+                    "melting": "Dissoluci\u00f3 del most",
+                    "monitoring_detecting": "Home Guard actiu",
+                    "monitoring_moving": "S'est\u00e0 tornant al punt d'inici",
+                    "monitoring_positioning": "S'est\u00e0 establint el punt d'inici de Home Guard",
+                    "night_dry": "Assecat nocturn",
+                    "oven_setting": "Placa de cocci\u00f3 connectada",
                     "pause": "Pausat/ada",
                     "paused": "Pausat/ada",
+                    "power_fail": "Fallada d'alimentaci\u00f3",
                     "power_off": "OFF",
                     "power_on": "ON",
+                    "preheat_complete": "Preescalfament finalitzat",
+                    "preheating_is_done": "Preescalfament finalitzat",
+                    "prepareing_fermentation": "S'est\u00e0 preparant",
+                    "presteam": "A punt per al vapor",
+                    "prewash": "Prerentat",
+                    "proofing": "Fermentaci\u00f3 de la massa",
+                    "refreshing": "Refrescament",
+                    "reservation": "Control remot en \u00fas",
                     "reserved": "Retard configurat",
+                    "rinse_hold": "En espera de l'esbandida",
                     "rinsing": "Esbandint",
                     "running": "En funcionament",
+                    "setdate": "Control remot en \u00fas",
+                    "shoes_module": "Assecat de sabates",
                     "sleep": "En mode dormint",
+                    "smart_grid_run": "Xarxa intel\u00b7ligent en funcionament",
+                    "soaking": "Remull",
+                    "softening": "Suavitzant",
                     "spinning": "Centrifugant",
-                    "standby": "En espera"
+                    "standby": "En espera",
+                    "steam_softening": "Suavitzaci\u00f3 amb vapor",
+                    "sterilize": "Esterilitzaci\u00f3",
+                    "temperature_stabilization": "Ajust de la temperatura",
+                    "wrinkle_care": "Antiarrugues"
                 }
             },
             "current_state_for_location": {
+                "name": "Estat actual ({location})",
                 "state": {
+                    "add_drain": "S'est\u00e0 omplint",
+                    "as_pop_up": "L'aparell requereix atenci\u00f3",
                     "cancel": "Cancel\u00b7la",
+                    "carbonation": "Carbonataci\u00f3",
+                    "change_condition": "Canvi de configuraci\u00f3",
                     "charging": "Carregant",
                     "charging_complete": "La c\u00e0rrega ha finalitzat",
+                    "checking_turbidity": "S'est\u00e0 detectant el nivell de brut\u00edcia",
+                    "cleaning_is_done": "Neteja finalitzada",
+                    "cool_down": "Refredament",
+                    "detecting": "S'est\u00e0 detectant",
+                    "detergent_amount": "S'est\u00e0 mostrant la quantitat de detergent",
+                    "diagnosis": "Diagn\u00f2stic intel\u00b7ligent en curs",
+                    "dispensing": "Dosificaci\u00f3 autom\u00e0tica",
+                    "display_loadsize": "Mida de la c\u00e0rrega",
+                    "during_aging": "Maduraci\u00f3",
+                    "during_fermentation": "Fermentaci\u00f3",
+                    "error": "L'aparell requereix atenci\u00f3",
+                    "extracting_capsule": "Elaboraci\u00f3 amb c\u00e0psules",
+                    "extraction_mode": "Emmagatzematge",
+                    "frozen_prevent_initial": "Protecci\u00f3 antigelades en espera",
+                    "frozen_prevent_pause": "Protecci\u00f3 antigelades en pausa",
+                    "frozen_prevent_running": "Protecci\u00f3 antigelades en curs",
                     "initial": "En espera",
                     "initializing": "En espera",
+                    "lock": "Bloqueig de controls",
+                    "macrosector": "Control remot en \u00fas",
+                    "melting": "Dissoluci\u00f3 del most",
+                    "monitoring_detecting": "Home Guard actiu",
+                    "monitoring_moving": "S'est\u00e0 tornant al punt d'inici",
+                    "monitoring_positioning": "S'est\u00e0 establint el punt d'inici de Home Guard",
+                    "night_dry": "Assecat nocturn",
+                    "oven_setting": "Placa de cocci\u00f3 connectada",
                     "pause": "Pausat/ada",
                     "paused": "Pausat/ada",
+                    "power_fail": "Fallada d'alimentaci\u00f3",
                     "power_off": "OFF",
                     "power_on": "ON",
+                    "preheat_complete": "Preescalfament finalitzat",
+                    "preheating_is_done": "Preescalfament finalitzat",
+                    "prepareing_fermentation": "S'est\u00e0 preparant",
+                    "presteam": "A punt per al vapor",
+                    "prewash": "Prerentat",
+                    "proofing": "Fermentaci\u00f3 de la massa",
+                    "refreshing": "Refrescament",
+                    "reservation": "Control remot en \u00fas",
                     "reserved": "Retard configurat",
+                    "rinse_hold": "En espera de l'esbandida",
                     "rinsing": "Esbandint",
                     "running": "En funcionament",
+                    "setdate": "Control remot en \u00fas",
+                    "shoes_module": "Assecat de sabates",
                     "sleep": "En mode dormint",
+                    "smart_grid_run": "Xarxa intel\u00b7ligent en funcionament",
+                    "soaking": "Remull",
+                    "softening": "Suavitzant",
                     "spinning": "Centrifugant",
-                    "standby": "En espera"
+                    "standby": "En espera",
+                    "steam_softening": "Suavitzaci\u00f3 amb vapor",
+                    "sterilize": "Esterilitzaci\u00f3",
+                    "temperature_stabilization": "Ajust de la temperatura",
+                    "wrinkle_care": "Antiarrugues"
                 }
             },
             "cycle_count": {
@@ -220,51 +617,251 @@
             "cycle_count_for_location": {
                 "name": "{location} cicles"
             },
+            "day_target_temperature": {
+                "name": "Temperatura de creixement di\u00fcrna"
+            },
+            "day_target_temperature_for_location": {
+                "name": "Temperatura de creixement di\u00fcrna ({location})"
+            },
+            "duration": {
+                "name": "Durada de la il\u00b7luminaci\u00f3"
+            },
+            "duration_for_location": {
+                "name": "Durada de la il\u00b7luminaci\u00f3 ({location})"
+            },
+            "elapsed_day_state": {
+                "name": "Per\u00edode d'elaboraci\u00f3"
+            },
+            "elapsed_day_total": {
+                "name": "Durada de l'elaboraci\u00f3"
+            },
+            "energy_usage_last_month": {
+                "name": "Energia del mes passat"
+            },
+            "energy_usage_today": {
+                "name": "Energia d'avui"
+            },
+            "energy_usage_yesterday": {
+                "name": "Energia d'ahir"
+            },
+            "filter_lifetime": {
+                "name": "Vida restant del filtre"
+            },
+            "flavor_capsule_1": {
+                "name": "Primer sabor",
+                "state": {
+                    "coriander": "Coriandre",
+                    "coriander_seed": "Coriandre"
+                }
+            },
+            "flavor_capsule_2": {
+                "name": "Segon sabor",
+                "state": {
+                    "coriander": "Coriandre",
+                    "coriander_seed": "Coriandre"
+                }
+            },
+            "flavor_info": {
+                "name": "Sabor"
+            },
             "fresh_air_filter": {
+                "name": "Filtre d'aire fresc",
                 "state": {
                     "auto": "Auto",
                     "off": "OFF",
-                    "smart_off": "OFF"
+                    "replace": "Substituci\u00f3 del filtre",
+                    "smart_off": "OFF",
+                    "smart_on": "Emmagatzematge segur intel\u00b7ligent",
+                    "smart_power": "Emmagatzematge segur intel\u00b7ligent"
                 }
             },
             "growth_mode": {
                 "state": {
+                    "ext_expert": "Mode de cultiu personalitzat",
+                    "ext_flower": "Flors",
+                    "ext_herb": "Herbes",
+                    "ext_leaf": "Verdures",
                     "standard": "Auto"
                 }
             },
             "growth_mode_for_location": {
+                "name": "Mode ({location})",
                 "state": {
+                    "ext_expert": "Mode de cultiu personalitzat",
+                    "ext_flower": "Flors",
+                    "ext_herb": "Herbes",
+                    "ext_leaf": "Verdures",
                     "standard": "Auto"
                 }
             },
+            "hop_oil_capsule_1": {
+                "name": "Primer ll\u00fapol",
+                "state": {
+                    "cascade": "Cascade",
+                    "chinook": "Chinook",
+                    "citrussy": "C\u00edtric",
+                    "fuggles": "Fuggles",
+                    "goldings": "Goldings",
+                    "hallertau": "Hallertau"
+                }
+            },
+            "hop_oil_capsule_2": {
+                "name": "Segon ll\u00fapol",
+                "state": {
+                    "cascade": "Cascade",
+                    "chinook": "Chinook",
+                    "citrussy": "C\u00edtric",
+                    "fuggles": "Fuggles",
+                    "goldings": "Goldings",
+                    "hallertau": "Hallertau"
+                }
+            },
+            "hop_oil_info": {
+                "name": "Ll\u00fapol"
+            },
+            "light_start": {
+                "name": "Hora d'encesa dels llums"
+            },
+            "light_start_for_location": {
+                "name": "Hora d'encesa dels llums ({location})"
+            },
             "monitoring_enabled": {
-                "name": "Sensor de qualitat de l'aire"
+                "name": "Sensor de qualitat de l'aire",
+                "state": {
+                    "on_working": "S'engega amb l'aparell"
+                }
+            },
+            "night_target_temperature": {
+                "name": "Temperatura de creixement nocturna"
+            },
+            "night_target_temperature_for_location": {
+                "name": "Temperatura de creixement nocturna ({location})"
             },
             "odor_level": {
+                "name": "Olor",
                 "state": {
-                    "normal": "Normal"
+                    "normal": "Normal",
+                    "very_strong": "Molt forta",
+                    "weak": "Feble"
+                }
+            },
+            "personalization_mode": {
+                "name": "Mode personal",
+                "state": {
+                    "auto_inside": "Mode autom\u00e0tic",
+                    "auto_outside": "Mode vinculat",
+                    "baby": "Mode de cura del nad\u00f3",
+                    "cooking": "Mode de cuina",
+                    "exercise": "Mode d'exercici",
+                    "pet": "Mode de mascotes",
+                    "sick_house": "Mode de casa nova",
+                    "smoke": "Mode de fum"
+                }
+            },
+            "power_level_for_location": {
+                "name": "Nivell de pot\u00e8ncia ({location})"
+            },
+            "recipe_name": {
+                "name": "Recepta de cervesa casolana",
+                "state": {
+                    "ipa": "IPA",
+                    "my_recipe": "La meva recepta",
+                    "pale_ale": "Pale ale",
+                    "pilsner": "Pilsner",
+                    "red_ale": "Red ale",
+                    "stout": "Stout"
+                }
+            },
+            "relative_to_start": {
+                "name": "Encesa programada"
+            },
+            "relative_to_start_for_location": {
+                "name": "Encesa programada ({location})"
+            },
+            "relative_to_start_wm_for_location": {
+                "name": "Inici retardat ({location})"
+            },
+            "relative_to_stop": {
+                "name": "Apagada programada"
+            },
+            "relative_to_stop_for_location": {
+                "name": "Apagada programada ({location})"
+            },
+            "relative_to_stop_wm": {
+                "name": "Final retardat"
+            },
+            "relative_to_stop_wm_for_location": {
+                "name": "Final retardat ({location})"
+            },
+            "remain_for_location": {
+                "name": "Temps restant ({location})"
+            },
+            "rinse_level": {
+                "name": "Nivell del dip\u00f2sit d'abrillantador",
+                "state": {
+                    "rinselevel_0": "0"
                 }
             },
             "room_air_current_temperature": {
                 "name": "Temperatura interior"
             },
+            "room_in_water_current_temperature": {
+                "name": "Temperatura d'entrada"
+            },
+            "room_out_water_current_temperature": {
+                "name": "Temperatura de sortida"
+            },
+            "running": {
+                "name": "Temps de funcionament"
+            },
+            "running_for_location": {
+                "name": "Temps de funcionament ({location})"
+            },
+            "sleep_timer_relative_to_stop": {
+                "name": "Temporitzador de son"
+            },
+            "sleep_timer_relative_to_stop_for_location": {
+                "name": "Temporitzador de son ({location})"
+            },
+            "softening_level": {
+                "name": "Nivell de descalcificaci\u00f3",
+                "state": {
+                    "softeninglevel_0": "0"
+                }
+            },
             "sterilizing_state": {
+                "name": "Esterilitzaci\u00f3 a alta temperatura",
                 "state": {
                     "cancel": "Cancel\u00b7la",
-                    "off": "OFF"
+                    "off": "OFF",
+                    "on": "S'est\u00e0 esterilitzant"
                 }
+            },
+            "target_for_location": {
+                "name": "Temps de cocci\u00f3 ({location})"
             },
             "target_temperature": {
                 "name": "Temperatura",
                 "state": {
+                    "freezer": "Congelador",
+                    "fridge": "Nevera",
                     "kimchi": "Kimchi",
-                    "off": "OFF"
+                    "meat_fish": "Carn/peix",
+                    "off": "OFF",
+                    "rice_grain": "Arr\u00f2s/cereals",
+                    "vegetable_fruit": "Verdura/fruita"
                 }
             },
             "target_temperature_for_location": {
+                "name": "Temperatura ({location})",
                 "state": {
+                    "freezer": "Congelador",
+                    "fridge": "Nevera",
                     "kimchi": "Kimchi",
-                    "off": "OFF"
+                    "meat_fish": "Carn/peix",
+                    "off": "OFF",
+                    "rice_grain": "Arr\u00f2s/cereals",
+                    "vegetable_fruit": "Verdura/fruita"
                 }
             },
             "temperature_state": {
@@ -275,17 +872,104 @@
                 }
             },
             "temperature_state_for_location": {
+                "name": "Temperatura ({location})",
                 "state": {
                     "high": "Alt/a",
                     "low": "Baix/a"
                 }
             },
+            "top_filter_remain_percent": {
+                "name": "Vida restant del filtre superior"
+            },
+            "total": {
+                "name": "Temps total"
+            },
+            "total_for_location": {
+                "name": "Temps total ({location})"
+            },
+            "total_pollution_level": {
+                "name": "Qualitat general de l'aire"
+            },
+            "used_time": {
+                "name": "\u00das del filtre d'aigua"
+            },
             "water_filter_1_remain_percent": {
                 "name": "Filtre d'aigua"
             },
+            "water_filter_2_remain_percent": {
+                "name": "Filtre d'aigua (etapa 2)"
+            },
+            "water_filter_3_remain_percent": {
+                "name": "Filtre d'aigua (etapa 3)"
+            },
             "water_filter_state": {
                 "name": "Filtre d'aigua"
+            },
+            "wind_volume_for_location": {
+                "name": "Velocitat de l'aire ({location})"
+            },
+            "wort_info": {
+                "name": "Most",
+                "state": {
+                    "deep_gold": "DeepGold",
+                    "hoppy": "Lupulat"
+                }
+            },
+            "yeast_info": {
+                "name": "Llevat",
+                "state": {
+                    "american_ale": "Ale americana",
+                    "english_ale": "Ale anglesa",
+                    "lager": "Lager",
+                    "weizen": "Weizen"
+                }
             }
+        },
+        "switch": {
+            "air_clean_operation_mode": {
+                "name": "Purificaci\u00f3 de l'aire"
+            },
+            "auto_mode": {
+                "name": "Mode autom\u00e0tic"
+            },
+            "display_light": {
+                "name": "Il\u00b7luminaci\u00f3"
+            },
+            "express_fridge": {
+                "name": "Refrigeraci\u00f3 r\u00e0pida"
+            },
+            "express_mode": {
+                "name": "Mode expr\u00e9s"
+            },
+            "hot_water_mode": {
+                "name": "Escalfament de l'aigua"
+            },
+            "humidity_warm_mode": {
+                "name": "Vapor calent"
+            },
+            "hygiene_dry_mode": {
+                "name": "Mode d'assecat"
+            },
+            "mood_lamp_state": {
+                "name": "Llum d'ambient"
+            },
+            "rapid_freeze": {
+                "name": "Congelaci\u00f3 r\u00e0pida"
+            },
+            "uv_nano": {
+                "name": "UVnano"
+            }
+        }
+    },
+    "exceptions": {
+        "connection_error": {
+            "message": "No s'ha pogut connectar al n\u00favol d'LG ThinQ. Torna-ho a provar m\u00e9s tard."
+        },
+        "device_not_connected": {
+            "message": "El dispositiu no est\u00e0 connectat al n\u00favol d'LG ThinQ"
+        },
+        "failed_to_connect_mqtt": {
+            "message": "No s'ha pogut connectar per MQTT: {error}"
         }
     }
 }

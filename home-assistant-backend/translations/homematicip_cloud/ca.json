@@ -6,6 +6,7 @@
             "unknown": "Error inesperat"
         },
         "error": {
+            "connection_aborted": "No s'ha pogut fer el registre, torna-ho a provar.",
             "invalid_sgtin_or_pin": "Codi PIN o SGTIN inv\u00e0lid, torna-ho a provar.",
             "press_the_button": "Si us plau, prem el bot\u00f3 blau.",
             "register_failed": "Error al registrar, torna-ho a provar.",
@@ -17,21 +18,48 @@
                     "hapid": "Identificador del punt d'acc\u00e9s (SGTIN)",
                     "name": "Nom (opcional, s'utilitza com a prefix de nom per a tots els dispositius)",
                     "pin": "Codi PIN"
-                }
+                },
+                "description": "Si est\u00e0s a punt de registrar un **Homematic IP HCU1**, prem el bot\u00f3 de la part superior del dispositiu abans de continuar.\n\nEl proc\u00e9s de registre s'ha de completar en 5 minuts."
             },
             "reauth_confirm": {
                 "data": {
                     "pin": "Codi PIN"
-                }
+                },
+                "description": "El token d'autenticaci\u00f3 del teu punt d'acc\u00e9s HomematicIP ja no \u00e9s v\u00e0lid. Prem **Envia** i despr\u00e9s prem el bot\u00f3 blau del punt d'acc\u00e9s per tornar-lo a registrar.",
+                "title": "Reautenticaci\u00f3 del punt d'acc\u00e9s HomematicIP"
             }
         }
     },
     "entity": {
+        "binary_sensor": {
+            "arming_blocked": {
+                "name": "Activaci\u00f3 bloquejada"
+            },
+            "chamber_degraded": {
+                "name": "Cambra degradada"
+            },
+            "heating": {
+                "name": "Escalfant"
+            },
+            "raining": {
+                "name": "Pluja"
+            },
+            "water_alarm": {
+                "name": "Alarma d'aigua"
+            }
+        },
+        "event": {
+            "button": {
+                "name": "Bot\u00f3 {channel}"
+            }
+        },
         "light": {
             "optical_signal_light": {
                 "state_attributes": {
                     "effect": {
                         "state": {
+                            "billow": "Ondulaci\u00f3",
+                            "blinking": "Parpelleig",
                             "on": "ON"
                         }
                     }
@@ -39,45 +67,263 @@
             }
         },
         "sensor": {
+            "channel_1_temperature": {
+                "name": "Temperatura del canal 1"
+            },
+            "channel_2_temperature": {
+                "name": "Temperatura del canal 2"
+            },
+            "client_role": {
+                "name": "Rol del client",
+                "state": {
+                    "admin": "Administrador",
+                    "restricted_user": "Usuari restringit",
+                    "urm_deactivated_fallback": "Gesti\u00f3 de drets d'usuari desactivada",
+                    "user": "Usuari"
+                }
+            },
+            "delta_temperature": {
+                "name": "Difer\u00e8ncia de temperatura"
+            },
+            "duty_cycle": {
+                "name": "Cicle de treball"
+            },
+            "heating": {
+                "name": "Calefacci\u00f3"
+            },
+            "height": {
+                "name": "Al\u00e7ada"
+            },
+            "smoke_detector_alarm_counter": {
+                "name": "Comptador d'alarmes"
+            },
+            "smoke_detector_dirt_level": {
+                "name": "Nivell de brut\u00edcia"
+            },
+            "smoke_detector_last_alarm": {
+                "name": "\u00daltima alarma"
+            },
+            "smoke_detector_last_test": {
+                "name": "\u00daltima prova"
+            },
+            "smoke_detector_test_counter": {
+                "name": "Comptador de proves"
+            },
+            "tilt_angle": {
+                "name": "Angle d'inclinaci\u00f3"
+            },
+            "tilt_state": {
+                "state": {
+                    "non_neutral": "No neutral",
+                    "tilted": "Inclinat"
+                }
+            },
+            "today_rain": {
+                "name": "Pluja d'avui"
+            },
+            "valve_state": {
+                "name": "Estat de la v\u00e0lvula {channel}",
+                "state": {
+                    "adaption_done": "Adaptaci\u00f3 completada",
+                    "adaption_in_progress": "Adaptaci\u00f3 en curs",
+                    "adjustment_too_big": "Ajust massa gran",
+                    "adjustment_too_small": "Ajust massa petit",
+                    "error_position": "Error de posici\u00f3",
+                    "run_to_start": "Anant a la posici\u00f3 inicial",
+                    "state_not_available": "Estat no disponible",
+                    "too_tight": "Massa ajustada",
+                    "wait_for_adaption": "Esperant l'adaptaci\u00f3"
+                }
+            },
+            "water_flow": {
+                "name": "Cabal d'aigua"
+            },
             "window_state": {
+                "name": "Estat de la finestra",
                 "state": {
                     "closed": "Tancat/ada",
-                    "open": "Obert/a"
+                    "open": "Obert/a",
+                    "tilted": "Inclinat/ada"
                 }
+            }
+        }
+    },
+    "exceptions": {
+        "access_point_not_found": {
+            "message": "No s'ha trobat cap punt d'acc\u00e9s amb l'ID {id}"
+        },
+        "alarm_activation_blocked": {
+            "message": "El sistema d'alarma no s'ha activat perqu\u00e8 els dispositius seg\u00fcents indiquen un problema: {devices}"
+        },
+        "alarm_activation_failed": {
+            "message": "El sistema d'alarma no ha acceptat l'estat sol\u00b7licitat"
+        },
+        "alarm_activation_outdated": {
+            "message": "El sistema d'alarma no s'ha activat perqu\u00e8 hi ha m\u00e9s sensors que indiquen un problema que en l'\u00faltim intent: {devices}"
+        },
+        "cloud_throttled": {
+            "message": "Homematic IP Cloud est\u00e0 limitant aquesta adre\u00e7a IP; es tornar\u00e0 a provar d'aqu\u00ed a {minutes} minuts"
+        },
+        "device_not_found": {
+            "message": "No s'ha trobat cap dispositiu Homematic IP amb l'ID {device_id}"
+        },
+        "pull_latch_failed": {
+            "message": "{device_name} no ha retirat el pestell; el punt d'acc\u00e9s ha retornat {error_code}"
+        },
+        "pull_latch_not_supported": {
+            "message": "{device_name} no \u00e9s un obridor de porta i no pot retirar el pestell"
+        },
+        "setup_failed": {
+            "message": "S'ha produ\u00eft un error en connectar-se a HomematicIP Cloud"
+        }
+    },
+    "selector": {
+        "arm_anyway_mode": {
+            "options": {
+                "away": "Fora",
+                "home": "A casa"
             }
         }
     },
     "services": {
         "activate_eco_mode_with_duration": {
+            "description": "Activa el mode eco durant un temps determinat.",
             "fields": {
+                "accesspoint_id": {
+                    "description": "ID del punt d'acc\u00e9s Homematic IP."
+                },
                 "duration": {
+                    "description": "Durada del mode eco, en minuts.",
                     "name": "Durada"
                 }
-            }
+            },
+            "name": "Activa el mode eco durant un temps"
         },
         "activate_eco_mode_with_period": {
-            "description": "Activa el mode eco fins a una hora determinada."
+            "description": "Activa el mode eco fins a una hora determinada.",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "ID del punt d'acc\u00e9s Homematic IP."
+                },
+                "endtime": {
+                    "description": "Hora en qu\u00e8 el mode eco s'ha de desactivar autom\u00e0ticament.",
+                    "name": "Hora de finalitzaci\u00f3"
+                }
+            },
+            "name": "Activa el mode eco fins a una hora"
+        },
+        "activate_vacation": {
+            "description": "Activa el mode vacances fins a una hora determinada.",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "ID del punt d'acc\u00e9s Homematic IP."
+                },
+                "endtime": {
+                    "description": "Hora en qu\u00e8 el mode vacances s'ha de desactivar autom\u00e0ticament.",
+                    "name": "Hora de finalitzaci\u00f3"
+                },
+                "temperature": {
+                    "description": "Temperatura de consigna durant el mode vacances."
+                }
+            },
+            "name": "Activa el mode vacances"
+        },
+        "arm_anyway": {
+            "description": "Activa el sistema d'alarma encara que hi hagi sensors que indiquin un problema. Els punts d'entrada que ho impedeixen queden sense vigil\u00e0ncia.",
+            "fields": {
+                "mode": {
+                    "description": "Activa la zona interior i l'exterior (fora) o nom\u00e9s l'exterior (a casa).",
+                    "name": "Mode"
+                }
+            },
+            "name": "Activa igualment"
+        },
+        "deactivate_eco_mode": {
+            "description": "Desactiva el mode eco immediatament.",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "ID del punt d'acc\u00e9s Homematic IP."
+                }
+            },
+            "name": "Desactiva el mode eco"
+        },
+        "deactivate_vacation": {
+            "description": "Desactiva el mode vacances immediatament.",
+            "fields": {
+                "accesspoint_id": {
+                    "description": "ID del punt d'acc\u00e9s Homematic IP."
+                }
+            },
+            "name": "Desactiva el mode vacances"
+        },
+        "dump_hap_config": {
+            "description": "Exporta la configuraci\u00f3 dels punts d'acc\u00e9s Homematic IP.",
+            "fields": {
+                "anonymize": {
+                    "description": "Si s'ha d'anonimitzar la configuraci\u00f3.",
+                    "name": "Anonimitza"
+                },
+                "config_output_file_prefix": {
+                    "description": "Nom del fitxer de configuraci\u00f3. Sempre s'hi afegeix el SGTIN del HAP.",
+                    "name": "Prefix del fitxer de sortida de la configuraci\u00f3"
+                },
+                "config_output_path": {
+                    "description": "Ruta on es desa la configuraci\u00f3. Per defecte \u00e9s 'El teu directori de configuraci\u00f3 de Home Assistant'.",
+                    "name": "Ruta de sortida de la configuraci\u00f3"
+                }
+            },
+            "name": "Exporta la configuraci\u00f3 del HAP"
+        },
+        "pull_latch": {
+            "description": "Retira el pestell d'un obridor de porta, opcionalment amb el PIN de la seva autoritzaci\u00f3 d'acc\u00e9s.",
+            "fields": {
+                "device_id": {
+                    "description": "Obridors de porta dels quals es retira el pestell.",
+                    "name": "Dispositius"
+                },
+                "pin": {
+                    "description": "PIN de l'autoritzaci\u00f3 d'acc\u00e9s. Nom\u00e9s cal si n'hi ha un de configurat.",
+                    "name": "PIN"
+                }
+            },
+            "name": "Retira el pestell"
         },
         "reset_energy_counter": {
+            "description": "Restableix el comptador d'energia d'una entitat de mesura.",
             "fields": {
                 "entity_id": {
+                    "description": "ID de l'entitat de mesura. Utilitza la paraula clau 'all' per restablir tots els comptadors d'energia.",
                     "name": "Entitat"
                 }
-            }
+            },
+            "name": "Restableix el comptador d'energia"
         },
         "set_active_climate_profile": {
+            "description": "Estableix l'\u00edndex del perfil de climatitzaci\u00f3 actiu.",
             "fields": {
+                "climate_profile_index": {
+                    "description": "\u00cdndex del perfil de climatitzaci\u00f3.",
+                    "name": "\u00cdndex del perfil de climatitzaci\u00f3"
+                },
                 "entity_id": {
+                    "description": "ID de l'entitat de climatitzaci\u00f3. Utilitza la paraula clau 'all' per canviar el perfil de totes les entitats.",
                     "name": "Entitat"
                 }
-            }
+            },
+            "name": "Estableix el perfil de climatitzaci\u00f3 actiu"
         },
         "set_home_cooling_mode": {
+            "description": "Estableix el mode de calefacci\u00f3/refrigeraci\u00f3 de tota la casa",
             "fields": {
+                "accesspoint_id": {
+                    "description": "ID del punt d'acc\u00e9s Homematic IP."
+                },
                 "cooling": {
+                    "description": "Activa-ho per al mode de refrigeraci\u00f3; desactiva-ho per al mode de calefacci\u00f3",
                     "name": "Refredant"
                 }
-            }
+            },
+            "name": "Estableix el mode de refrigeraci\u00f3 de la casa"
         }
     }
 }

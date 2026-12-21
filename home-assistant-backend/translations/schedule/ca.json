@@ -7,6 +7,7 @@
     },
     "conditions": {
         "is_off": {
+            "description": "Comprova si un o m\u00e9s blocs de programaci\u00f3 estan inactius actualment.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -14,9 +15,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "L'horari est\u00e0 inactiu"
         },
         "is_on": {
+            "description": "Comprova si un o m\u00e9s blocs de programaci\u00f3 estan actius actualment.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -24,7 +27,8 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "L'horari est\u00e0 actiu"
         }
     },
     "entity_component": {
@@ -49,6 +53,10 @@
         }
     },
     "services": {
+        "get_schedule": {
+            "description": "Obt\u00e9 les franges hor\u00e0ries configurades d'un o m\u00e9s horaris.",
+            "name": "Obt\u00e9n horari"
+        },
         "reload": {
             "description": "Recarrega els horaris des de la configuraci\u00f3 YAML",
             "name": "Torna a carregar horaris"
@@ -57,6 +65,7 @@
     "title": "Horari",
     "triggers": {
         "block_ended": {
+            "description": "Es dispara quan un o m\u00e9s blocs de programaci\u00f3 finalitzen.",
             "fields": {
                 "behavior": {
                     "name": "Dispara quan"
@@ -64,9 +73,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El bloc de programaci\u00f3 ha finalitzat"
         },
         "block_started": {
+            "description": "Es dispara quan un o m\u00e9s blocs de programaci\u00f3 comencen.",
             "fields": {
                 "behavior": {
                     "name": "Dispara quan"
@@ -74,7 +85,8 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El bloc de programaci\u00f3 ha comen\u00e7at"
         }
     }
 }

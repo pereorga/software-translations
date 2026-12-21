@@ -5,9 +5,37 @@
             "existing_instance_updated": "S'ha actualitzat la configuraci\u00f3 existent."
         },
         "error": {
-            "cannot_connect": "Ha fallat la connexi\u00f3"
+            "cannot_connect": "Ha fallat la connexi\u00f3",
+            "invalid_auth": "Autenticaci\u00f3 inv\u00e0lida",
+            "unknown": "Error inesperat"
         },
         "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "Contrasenya",
+                    "username": "Nom d'usuari"
+                },
+                "data_description": {
+                    "password": "Contrasenya per iniciar la sessi\u00f3 a AdGuard Home.",
+                    "username": "Nom d'usuari per iniciar la sessi\u00f3 a AdGuard Home."
+                },
+                "description": "AdGuard Home ha rebutjat les credencials. Introdueix el nom d'usuari i la contrasenya per iniciar la sessi\u00f3.",
+                "title": "L'autenticaci\u00f3 de {name} ha caducat"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Amfitri\u00f3",
+                    "password": "Contrasenya",
+                    "port": "Port",
+                    "ssl": "Utilitza un certificat SSL",
+                    "username": "Nom d'usuari",
+                    "verify_ssl": "Verifica el certificat SSL"
+                },
+                "data_description": {
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP del dispositiu que executa AdGuard Home."
+                },
+                "description": "Actualitza la configuraci\u00f3 de connexi\u00f3 de la inst\u00e0ncia d'AdGuard Home."
+            },
             "user": {
                 "data": {
                     "host": "[%key::common::config_flow::data::host%]",
@@ -52,6 +80,9 @@
             }
         },
         "switch": {
+            "dhcp": {
+                "name": "Servidor DHCP"
+            },
             "filtering": {
                 "name": "Filtratge"
             },
@@ -70,6 +101,32 @@
             "safe_search": {
                 "name": "Cerca segura"
             }
+        }
+    },
+    "exceptions": {
+        "action_failed": {
+            "message": "AdGuard Home no ha pogut completar l'acci\u00f3: {error}"
+        },
+        "authentication_failed": {
+            "message": "AdGuard Home ha rebutjat les credencials. Torna a autenticar-te amb un nom d'usuari i una contrasenya v\u00e0lids."
+        },
+        "cannot_connect": {
+            "message": "No s'ha pogut connectar amb AdGuard Home."
+        },
+        "config_entry_not_loaded": {
+            "message": "L'entrada de configuraci\u00f3 no s'ha carregat."
+        },
+        "error_while_turn_off": {
+            "message": "S'ha produ\u00eft un error en desactivar l'interruptor d'AdGuard Home."
+        },
+        "error_while_turn_on": {
+            "message": "S'ha produ\u00eft un error en activar l'interruptor d'AdGuard Home."
+        },
+        "install_update_failed": {
+            "message": "No s'ha pogut instal\u00b7lar l'actualitzaci\u00f3 d'AdGuard Home"
+        },
+        "update_failed": {
+            "message": "S'ha produ\u00eft un error en actualitzar AdGuard Home: {error}"
         }
     },
     "services": {
@@ -105,6 +162,16 @@
                 }
             },
             "name": "Activa l'URL"
+        },
+        "pause_protection": {
+            "description": "Posa en pausa la protecci\u00f3 d'AdGuard Home durant un temps; despr\u00e9s, AdGuard Home la torna a activar.",
+            "fields": {
+                "duration": {
+                    "description": "Temps durant el qual es posa en pausa la protecci\u00f3.",
+                    "name": "Durada"
+                }
+            },
+            "name": "Posa en pausa la protecci\u00f3"
         },
         "refresh": {
             "fields": {

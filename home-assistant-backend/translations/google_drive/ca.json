@@ -1,9 +1,17 @@
 {
+    "application_credentials": {
+        "description": "Segueix les [instruccions]({more_info_url}) per configurar la Cloud Console:\n\n1. Ves a la [pantalla de consentiment d'OAuth]({oauth_consent_url}) i configura-la.\n1. Ves a [Credencials]({oauth_creds_url}) i selecciona **Create Credentials**.\n1. A la llista desplegable, selecciona **OAuth client ID**.\n1. Selecciona **Web application** com a tipus d'aplicaci\u00f3.\n1. Afegeix `{redirect_url}` a *Authorized redirect URI*."
+    },
     "config": {
         "abort": {
+            "access_not_configured": "No s'ha pogut accedir a l'API de Google Drive:\n\n{message}",
             "already_configured": "El compte ja est\u00e0 configurat",
+            "create_folder_failure": "Error en crear la carpeta de Google Drive:\n\n{message}",
             "missing_configuration": "El component no est\u00e0 configurat. Mira'n la documentaci\u00f3.",
             "unknown": "Error inesperat"
+        },
+        "create_entry": {
+            "default": "S'utilitza la carpeta [{folder_name}]({url}). Pots canviar-li el nom a Google Drive com vulguis."
         },
         "step": {
             "pick_implementation": {
@@ -16,8 +24,51 @@
                 "title": "Selecciona el m\u00e8tode d'autenticaci\u00f3"
             },
             "reauth_confirm": {
+                "description": "La integraci\u00f3 Google Drive ha de tornar a autenticar el teu compte",
                 "title": "L'autenticaci\u00f3 de {name} ha caducat"
             }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "backups_size": {
+                "name": "Mida total de les c\u00f2pies de seguretat"
+            },
+            "storage_total": {
+                "name": "Emmagatzematge total disponible"
+            },
+            "storage_used": {
+                "name": "Emmagatzematge utilitzat"
+            },
+            "storage_used_in_drive": {
+                "name": "Emmagatzematge utilitzat a Drive"
+            },
+            "storage_used_in_drive_trash": {
+                "name": "Emmagatzematge utilitzat a la paperera de Drive"
+            }
+        }
+    },
+    "exceptions": {
+        "authentication_not_valid": {
+            "message": "La sessi\u00f3 OAuth no \u00e9s v\u00e0lida, cal tornar a autenticar-se"
+        },
+        "delete_failed": {
+            "message": "No s'ha pogut eliminar la c\u00f2pia de seguretat"
+        },
+        "download_failed": {
+            "message": "No s'ha pogut baixar la c\u00f2pia de seguretat"
+        },
+        "failed_to_get_folder": {
+            "message": "No s'ha pogut obtenir la carpeta {folder}"
+        },
+        "invalid_response_google_drive_error": {
+            "message": "Resposta inv\u00e0lida de Google Drive: {error}"
+        },
+        "list_failed": {
+            "message": "No s'han pogut llistar les c\u00f2pies de seguretat"
+        },
+        "upload_failed": {
+            "message": "No s'ha pogut pujar la c\u00f2pia de seguretat"
         }
     }
 }

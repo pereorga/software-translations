@@ -5,6 +5,7 @@
         },
         "error": {
             "already_configured": "El dispositiu ja est\u00e0 configurat",
+            "auth_missing": "Has de proporcionar una clau API o b\u00e9 un nom d'usuari i una contrasenya.",
             "cannot_connect": "Ha fallat la connexi\u00f3",
             "invalid_api_key": "Clau API inv\u00e0lida",
             "invalid_auth": "Autenticaci\u00f3 inv\u00e0lida",
@@ -17,19 +18,30 @@
                     "password": "Contrasenya",
                     "username": "Nom d'usuari"
                 },
+                "data_description": {
+                    "api_key": "Opcional, s'utilitza per als sensors generals del lloc",
+                    "password": "Obligat\u00f2ria si s'indica el nom d'usuari",
+                    "username": "Opcional, s'utilitza per a les estad\u00edstiques detallades de producci\u00f3 per m\u00f2dul"
+                },
+                "description": "Actualitza la clau API o les credencials del compte web del lloc {site_id}.",
                 "sections": {
                     "api_auth": {
                         "data": {
                             "api_key": "Clau API"
-                        }
+                        },
+                        "description": "Opcionalment, proporciona la clau API de SolarEdge. S'utilitza per als sensors detallats del lloc en temps real",
+                        "name": "Autenticaci\u00f3 amb clau API"
                     },
                     "web_auth": {
                         "data": {
                             "password": "Contrasenya",
                             "username": "Nom d'usuari"
-                        }
+                        },
+                        "description": "Opcionalment, proporciona les credencials del portal web de SolarEdge. S'utilitzen per a les estad\u00edstiques de producci\u00f3 per m\u00f2dul, que no s\u00f3n en temps real",
+                        "name": "Autenticaci\u00f3 amb compte web"
                     }
-                }
+                },
+                "title": "Reconfigura SolarEdge"
             },
             "user": {
                 "data": {
@@ -38,17 +50,27 @@
                     "password": "Contrasenya",
                     "username": "Nom d'usuari"
                 },
+                "data_description": {
+                    "api_key": "Opcional, s'utilitza per als sensors generals del lloc",
+                    "password": "Obligat\u00f2ria si s'indica el nom d'usuari",
+                    "username": "Opcional, s'utilitza per a les estad\u00edstiques detallades de producci\u00f3 per m\u00f2dul"
+                },
+                "description": "Proporciona l'ID del lloc i almenys un m\u00e8tode d'autenticaci\u00f3",
                 "sections": {
                     "api_auth": {
                         "data": {
                             "api_key": "Clau API"
-                        }
+                        },
+                        "description": "Opcionalment, proporciona la clau API de SolarEdge. S'utilitza per als sensors detallats del lloc en temps real",
+                        "name": "Autenticaci\u00f3 amb clau API"
                     },
                     "web_auth": {
                         "data": {
                             "password": "Contrasenya",
                             "username": "Nom d'usuari"
-                        }
+                        },
+                        "description": "Opcionalment, proporciona les credencials del portal web de SolarEdge. S'utilitzen per a les estad\u00edstiques de producci\u00f3 per m\u00f2dul, que no s\u00f3n en temps real",
+                        "name": "Autenticaci\u00f3 amb compte web"
                     }
                 }
             }
@@ -58,6 +80,12 @@
         "sensor": {
             "batteries": {
                 "name": "Bateries"
+            },
+            "battery_charge_energy": {
+                "name": "Energia carregada avui"
+            },
+            "battery_discharge_energy": {
+                "name": "Energia descarregada avui"
             },
             "consumption_energy": {
                 "name": "Energia consumida"
@@ -77,11 +105,20 @@
             "feedin_energy": {
                 "name": "Energia exportada"
             },
+            "gateways": {
+                "name": "Passarel\u00b7les"
+            },
+            "grid_flow_direction": {
+                "name": "Direcci\u00f3 del flux de la xarxa"
+            },
             "inverters": {
                 "name": "Inversors"
             },
             "lifetime_energy": {
                 "name": "Energia total"
+            },
+            "meters": {
+                "name": "Comptadors"
             },
             "power_consumption": {
                 "name": "Consum de pot\u00e8ncia"
@@ -103,7 +140,42 @@
             },
             "solar_power": {
                 "name": "Pot\u00e8ncia solar"
+            },
+            "storage_charge_energy": {
+                "name": "Energia carregada a l'emmagatzematge avui"
+            },
+            "storage_discharge_energy": {
+                "name": "Energia descarregada de l'emmagatzematge avui"
+            },
+            "storage_flow_direction": {
+                "name": "Direcci\u00f3 del flux de l'emmagatzematge",
+                "state": {
+                    "discharge": "Desc\u00e0rrega"
+                }
+            },
+            "storage_level": {
+                "name": "Nivell d'emmagatzematge"
             }
+        }
+    },
+    "exceptions": {
+        "api_request_failed": {
+            "message": "Error en sol\u00b7licitar les dades de {service}: {status}"
+        },
+        "cannot_retrieve_details": {
+            "message": "No s'han pogut obtenir els detalls de l'API de SolarEdge"
+        },
+        "data_unavailable": {
+            "message": "Les dades de {service} no estan disponibles a l'API"
+        },
+        "missing_data": {
+            "message": "Falten les dades de {service}, s'omet l'actualitzaci\u00f3"
+        },
+        "missing_details": {
+            "message": "Falten les dades de detalls a la resposta de SolarEdge"
+        },
+        "site_not_active": {
+            "message": "El lloc de SolarEdge no est\u00e0 actiu"
         }
     }
 }

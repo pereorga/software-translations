@@ -6,6 +6,8 @@
         "error": {
             "cannot_connect": "Ha fallat la connexi\u00f3",
             "invalid_auth": "Autenticaci\u00f3 inv\u00e0lida",
+            "invalid_config": "Organitzaci\u00f3, galleda o token inv\u00e0lids",
+            "invalid_database": "Base de dades inv\u00e0lida",
             "ssl_error": "Error del certificat SSL",
             "unknown": "Error inesperat"
         },
@@ -18,7 +20,12 @@
                     "url": "URL",
                     "username": "Nom d'usuari",
                     "verify_ssl": "Verifica el certificat SSL"
-                }
+                },
+                "data_description": {
+                    "database": "Nom de la base de dades.",
+                    "ssl_ca_cert": "Ruta al certificat SSL"
+                },
+                "title": "Configuraci\u00f3 d'InfluxDB"
             },
             "configure_v2": {
                 "data": {
@@ -26,6 +33,11 @@
                     "token": "Token d'API",
                     "url": "URL",
                     "verify_ssl": "Verifica el certificat SSL"
+                },
+                "data_description": {
+                    "bucket": "Nom de la galleda.",
+                    "organization": "Nom de l'organitzaci\u00f3.",
+                    "ssl_ca_cert": "Ruta al certificat SSL"
                 }
             },
             "reconfigure_v1": {
@@ -36,7 +48,13 @@
                     "url": "URL",
                     "username": "Nom d'usuari",
                     "verify_ssl": "Verifica el certificat SSL"
-                }
+                },
+                "data_description": {
+                    "database": "Nom de la base de dades.",
+                    "ssl_ca_cert": "Ruta al certificat SSL"
+                },
+                "description": "Actualitza la configuraci\u00f3 de connexi\u00f3 del servidor InfluxDB v1.x.",
+                "title": "Configuraci\u00f3 d'InfluxDB"
             },
             "reconfigure_v2": {
                 "data": {
@@ -44,7 +62,20 @@
                     "token": "Token d'API",
                     "url": "URL",
                     "verify_ssl": "Verifica el certificat SSL"
-                }
+                },
+                "data_description": {
+                    "bucket": "Nom de la galleda.",
+                    "organization": "Nom de l'organitzaci\u00f3.",
+                    "ssl_ca_cert": "Ruta al certificat SSL"
+                },
+                "description": "Actualitza la configuraci\u00f3 de connexi\u00f3 del servidor InfluxDB v2.x / v3."
+            },
+            "user": {
+                "menu_options": {
+                    "configure_v1": "InfluxDB v1.x",
+                    "configure_v2": "InfluxDB v2.x / v3"
+                },
+                "title": "Tria la versi\u00f3 d'InfluxDB"
             }
         }
     }

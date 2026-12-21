@@ -15,6 +15,19 @@
                 },
                 "description": "La contrasenya de {username} \u00e9s inv\u00e0lida."
             },
+            "reconfigure": {
+                "data": {
+                    "host": "Amfitri\u00f3",
+                    "password": "Contrasenya",
+                    "port": "Port",
+                    "ssl": "Utilitza un certificat SSL",
+                    "username": "Nom d'usuari",
+                    "verify_ssl": "Verifica el certificat SSL"
+                },
+                "data_description": {
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP del sistema que executa el monitor del sistema Glances."
+                }
+            },
             "user": {
                 "data": {
                     "host": "Amfitri\u00f3",
@@ -23,20 +36,89 @@
                     "ssl": "Utilitza un certificat SSL",
                     "username": "Nom d'usuari",
                     "verify_ssl": "Verifica el certificat SSL"
+                },
+                "data_description": {
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP del sistema que executa el monitor del sistema Glances."
                 }
             }
         }
     },
     "entity": {
         "sensor": {
+            "charge": {
+                "name": "C\u00e0rrega {sensor_label}"
+            },
+            "container_active": {
+                "name": "Contenidors actius"
+            },
+            "container_cpu_usage": {
+                "name": "\u00das de CPU dels contenidors"
+            },
+            "container_memory_used": {
+                "name": "Mem\u00f2ria utilitzada pels contenidors"
+            },
             "cpu_usage": {
                 "name": "\u00das de CPU"
+            },
+            "disk_free": {
+                "name": "Disc lliure {sensor_label}"
+            },
+            "disk_size": {
+                "name": "Mida del disc {sensor_label}"
+            },
+            "disk_usage": {
+                "name": "\u00das del disc {sensor_label}"
+            },
+            "disk_used": {
+                "name": "Disc utilitzat {sensor_label}"
+            },
+            "diskio_read": {
+                "name": "Lectura del disc {sensor_label}"
+            },
+            "diskio_write": {
+                "name": "Escriptura del disc {sensor_label}"
+            },
+            "fan_speed": {
+                "name": "Velocitat del ventilador {sensor_label}"
+            },
+            "gpu_memory_usage": {
+                "name": "\u00das de mem\u00f2ria {sensor_label}"
+            },
+            "gpu_processor_usage": {
+                "name": "\u00das del processador {sensor_label}"
+            },
+            "memory_use": {
+                "name": "Mem\u00f2ria utilitzada"
+            },
+            "network_rx": {
+                "name": "RX {sensor_label}"
+            },
+            "network_tx": {
+                "name": "TX {sensor_label}"
             },
             "process_running": {
                 "name": "En funcionament"
             },
+            "process_threads": {
+                "name": "Fils"
+            },
             "processor_load": {
                 "name": "C\u00e0rrega de la CPU"
+            },
+            "raid_available": {
+                "name": "{sensor_label} disponible"
+            },
+            "raid_used": {
+                "name": "{sensor_label} utilitzat"
+            },
+            "swap_usage": {
+                "name": "\u00das de la mem\u00f2ria d'intercanvi"
+            },
+            "swap_use": {
+                "name": "Mem\u00f2ria d'intercanvi utilitzada"
+            },
+            "temperature": {
+                "name": "Temperatura {sensor_label}"
             }
         }
     }

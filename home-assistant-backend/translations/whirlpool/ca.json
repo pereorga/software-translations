@@ -1,9 +1,13 @@
 {
+    "common": {
+        "account_locked_error": "El compte est\u00e0 bloquejat. Segueix les instruccions de l'aplicaci\u00f3 del fabricant per desbloquejar-lo"
+    },
     "config": {
         "abort": {
             "already_configured": "El compte ja est\u00e0 configurat"
         },
         "error": {
+            "account_locked": "El compte est\u00e0 bloquejat. Segueix les instruccions de l'aplicaci\u00f3 del fabricant per desbloquejar-lo",
             "cannot_connect": "Ha fallat la connexi\u00f3",
             "invalid_auth": "Autenticaci\u00f3 inv\u00e0lida",
             "no_appliances": "No s'han trobat aparells compatibles",
@@ -16,6 +20,11 @@
                     "password": "Contrasenya",
                     "region": "Regi\u00f3"
                 },
+                "data_description": {
+                    "brand": "La marca de l'aplicaci\u00f3 m\u00f2bil que fas servir o la marca dels aparells del teu compte",
+                    "password": "La contrasenya que fas servir per iniciar la sessi\u00f3 a l'aplicaci\u00f3 de Whirlpool/Maytag",
+                    "region": "La regi\u00f3 on es van comprar els teus aparells"
+                },
                 "title": "L'autenticaci\u00f3 de {name} ha caducat"
             },
             "user": {
@@ -24,24 +33,88 @@
                     "password": "Contrasenya",
                     "region": "Regi\u00f3",
                     "username": "Nom d'usuari"
-                }
+                },
+                "data_description": {
+                    "brand": "La marca de l'aplicaci\u00f3 m\u00f2bil que fas servir o la marca dels aparells del teu compte",
+                    "password": "La contrasenya que fas servir per iniciar la sessi\u00f3 a l'aplicaci\u00f3 de Whirlpool/Maytag",
+                    "region": "La regi\u00f3 on es van comprar els teus aparells",
+                    "username": "El nom d'usuari o l'adre\u00e7a electr\u00f2nica que fas servir per iniciar la sessi\u00f3 a l'aplicaci\u00f3 de Whirlpool/Maytag"
+                },
+                "title": "Configura el teu compte de Whirlpool"
             }
         }
     },
     "entity": {
+        "button": {
+            "oven_stop": {
+                "name": "Atura"
+            },
+            "oven_stop_lower": {
+                "name": "Atura el forn inferior"
+            },
+            "oven_stop_upper": {
+                "name": "Atura el forn superior"
+            }
+        },
+        "light": {
+            "oven_light": {
+                "name": "Llum"
+            },
+            "oven_light_lower": {
+                "name": "Llum del forn inferior"
+            },
+            "oven_light_upper": {
+                "name": "Llum del forn superior"
+            }
+        },
+        "number": {
+            "oven_target_temperature": {
+                "name": "Temperatura objectiu"
+            },
+            "oven_target_temperature_lower": {
+                "name": "Temperatura objectiu del forn inferior"
+            },
+            "oven_target_temperature_upper": {
+                "name": "Temperatura objectiu del forn superior"
+            }
+        },
         "select": {
             "oven_cook_mode": {
+                "name": "Mode de cocci\u00f3",
                 "state": {
+                    "air_fry": "Fregit amb aire",
+                    "bake": "Cocci\u00f3",
+                    "broil": "Gratinat",
+                    "convection_bake": "Cocci\u00f3 per convecci\u00f3",
+                    "convection_broil": "Gratinat per convecci\u00f3",
+                    "convection_roast": "Rostit per convecci\u00f3",
+                    "keep_warm": "Manteniment en calent",
                     "standby": "En espera"
                 }
             },
             "oven_cook_mode_lower": {
+                "name": "Mode de cocci\u00f3 del forn inferior",
                 "state": {
+                    "air_fry": "Fregit amb aire",
+                    "bake": "Cocci\u00f3",
+                    "broil": "Gratinat",
+                    "convection_bake": "Cocci\u00f3 per convecci\u00f3",
+                    "convection_broil": "Gratinat per convecci\u00f3",
+                    "convection_roast": "Rostit per convecci\u00f3",
+                    "keep_warm": "Manteniment en calent",
                     "standby": "En espera"
                 }
             },
             "oven_cook_mode_upper": {
+                "name": "Mode de cocci\u00f3 del forn superior",
                 "state": {
+                    "air_fry": "Fregit amb aire",
+                    "bake": "Cocci\u00f3",
+                    "broil": "Gratinat",
+                    "convection_bake": "Cocci\u00f3 per convecci\u00f3",
+                    "convection_broil": "Gratinat per convecci\u00f3",
+                    "convection_roast": "Rostit per convecci\u00f3",
+                    "keep_warm": "Manteniment en calent",
                     "standby": "En espera"
                 }
             }
@@ -50,27 +123,77 @@
             "dryer_state": {
                 "state": {
                     "complete": "Completat",
+                    "customer_focus_mode": "Mode client",
+                    "cycle_filling": "Cicle d'omplerta",
+                    "cycle_rinsing": "Cicle d'esbandida",
+                    "cycle_sensing": "Cicle de detecci\u00f3",
+                    "cycle_soaking": "Cicle de remull",
+                    "cycle_spinning": "Cicle de centrifugat",
+                    "cycle_washing": "Cicle de rentat",
+                    "delay_countdown": "Compte enrere del retard",
+                    "delay_paused": "Retard en pausa",
+                    "demo_mode": "Mode demostraci\u00f3",
+                    "factory_diagnostic_mode": "Mode diagn\u00f2stic de f\u00e0brica",
+                    "hard_stop_or_error": "Aturada for\u00e7ada o error",
+                    "life_test": "Prova de durabilitat",
                     "pause": "Pausat/ada",
-                    "standby": "En espera"
+                    "power_failure": "Fallada d'alimentaci\u00f3",
+                    "running_maincycle": "Executant el cicle principal",
+                    "running_postcycle": "Executant el postcicle",
+                    "service_diagnostic_mode": "Mode diagn\u00f2stic de servei",
+                    "smart_delay": "Retard intel\u00b7ligent",
+                    "smart_grid_pause": "Retard intel\u00b7ligent",
+                    "standby": "En espera",
+                    "system_initialize": "Inicialitzaci\u00f3 del sistema"
                 }
             },
             "end_time": {
                 "name": "Hora final"
             },
             "oven_cook_mode": {
+                "name": "Mode de cocci\u00f3",
                 "state": {
+                    "air_fry": "Fregit amb aire",
+                    "bake": "Cocci\u00f3",
+                    "broil": "Gratinat",
+                    "convection_bake": "Cocci\u00f3 per convecci\u00f3",
+                    "convection_broil": "Gratinat per convecci\u00f3",
+                    "convection_roast": "Rostit per convecci\u00f3",
+                    "keep_warm": "Manteniment en calent",
                     "standby": "En espera"
                 }
             },
             "oven_cook_mode_lower": {
+                "name": "Mode de cocci\u00f3 del forn inferior",
                 "state": {
+                    "air_fry": "Fregit amb aire",
+                    "bake": "Cocci\u00f3",
+                    "broil": "Gratinat",
+                    "convection_bake": "Cocci\u00f3 per convecci\u00f3",
+                    "convection_broil": "Gratinat per convecci\u00f3",
+                    "convection_roast": "Rostit per convecci\u00f3",
+                    "keep_warm": "Manteniment en calent",
                     "standby": "En espera"
                 }
             },
             "oven_cook_mode_upper": {
+                "name": "Mode de cocci\u00f3 del forn superior",
                 "state": {
+                    "air_fry": "Fregit amb aire",
+                    "bake": "Cocci\u00f3",
+                    "broil": "Gratinat",
+                    "convection_bake": "Cocci\u00f3 per convecci\u00f3",
+                    "convection_broil": "Gratinat per convecci\u00f3",
+                    "convection_roast": "Rostit per convecci\u00f3",
+                    "keep_warm": "Manteniment en calent",
                     "standby": "En espera"
                 }
+            },
+            "oven_current_temperature_lower": {
+                "name": "Temperatura actual del forn inferior"
+            },
+            "oven_current_temperature_upper": {
+                "name": "Temperatura actual del forn superior"
             },
             "oven_state": {
                 "state": {
@@ -78,20 +201,48 @@
                 }
             },
             "oven_state_lower": {
+                "name": "Estat del forn inferior",
                 "state": {
                     "standby": "En espera"
                 }
             },
             "oven_state_upper": {
+                "name": "Estat del forn superior",
                 "state": {
                     "standby": "En espera"
                 }
             },
+            "oven_target_temperature_lower": {
+                "name": "Temperatura objectiu del forn inferior"
+            },
+            "oven_target_temperature_upper": {
+                "name": "Temperatura objectiu del forn superior"
+            },
             "washer_state": {
                 "state": {
                     "complete": "Completat",
+                    "customer_focus_mode": "Mode client",
+                    "cycle_filling": "Cicle d'omplerta",
+                    "cycle_rinsing": "Cicle d'esbandida",
+                    "cycle_sensing": "Cicle de detecci\u00f3",
+                    "cycle_soaking": "Cicle de remull",
+                    "cycle_spinning": "Cicle de centrifugat",
+                    "cycle_washing": "Cicle de rentat",
+                    "delay_countdown": "Compte enrere del retard",
+                    "delay_paused": "Retard en pausa",
+                    "demo_mode": "Mode demostraci\u00f3",
+                    "factory_diagnostic_mode": "Mode diagn\u00f2stic de f\u00e0brica",
+                    "hard_stop_or_error": "Aturada for\u00e7ada o error",
+                    "life_test": "Prova de durabilitat",
                     "pause": "Pausat/ada",
-                    "standby": "En espera"
+                    "power_failure": "Fallada d'alimentaci\u00f3",
+                    "running_maincycle": "Executant el cicle principal",
+                    "running_postcycle": "Executant el postcicle",
+                    "service_diagnostic_mode": "Mode diagn\u00f2stic de servei",
+                    "smart_delay": "Retard intel\u00b7ligent",
+                    "smart_grid_pause": "Retard intel\u00b7ligent",
+                    "standby": "En espera",
+                    "system_initialize": "Inicialitzaci\u00f3 del sistema"
                 }
             },
             "whirlpool_tank": {
@@ -108,11 +259,44 @@
         }
     },
     "exceptions": {
+        "account_locked": {
+            "message": "El compte est\u00e0 bloquejat. Segueix les instruccions de l'aplicaci\u00f3 del fabricant per desbloquejar-lo"
+        },
+        "appliances_fetch_failed": {
+            "message": "No s'han pogut obtenir els aparells"
+        },
         "cannot_connect": {
             "message": "Ha fallat la connexi\u00f3"
         },
+        "cook_mode_change_while_cooking": {
+            "message": "El mode de cocci\u00f3 no es pot canviar mentre el forn cuina. Primer atura la cocci\u00f3 actual."
+        },
         "invalid_auth": {
             "message": "Autenticaci\u00f3 inv\u00e0lida"
+        },
+        "invalid_value_set": {
+            "message": "S'ha proporcionat un valor no v\u00e0lid"
+        },
+        "request_failed": {
+            "message": "Ha fallat la sol\u00b7licitud"
+        }
+    },
+    "issues": {
+        "deprecated_oven_cook_mode": {
+            "description": "El sensor `{entity_id}` ({entity_name}) est\u00e0 en des\u00fas i s'ha substitu\u00eft per l'entitat de selecci\u00f3 **Mode de cocci\u00f3**, que pot llegir i canviar el mode de cocci\u00f3 del forn.\n\nActualitza els taulers, plantilles, automatitzacions o scripts perqu\u00e8 utilitzin la nova entitat de selecci\u00f3 i, despr\u00e9s, desactiva `{entity_id}` perqu\u00e8 s'elimini.",
+            "title": "El sensor de mode de cocci\u00f3 del forn Whirlpool est\u00e0 en des\u00fas"
+        },
+        "deprecated_oven_cook_mode_scripts": {
+            "description": "El sensor `{entity_id}` ({entity_name}) est\u00e0 en des\u00fas i s'ha substitu\u00eft per l'entitat de selecci\u00f3 **Mode de cocci\u00f3**, que pot llegir i canviar el mode de cocci\u00f3 del forn.\n\nEncara s'utilitza a les automatitzacions o scripts seg\u00fcents:\n{items}\n\nActualitza'ls perqu\u00e8 utilitzin la nova entitat de selecci\u00f3 i, despr\u00e9s, desactiva `{entity_id}` perqu\u00e8 s'elimini.",
+            "title": "El sensor de mode de cocci\u00f3 del forn Whirlpool est\u00e0 en des\u00fas"
+        },
+        "deprecated_oven_target_temperature": {
+            "description": "El sensor `{entity_id}` ({entity_name}) est\u00e0 en des\u00fas i s'ha substitu\u00eft per l'entitat de n\u00famero **Temperatura objectiu**, que pot llegir i canviar la temperatura objectiu del forn.\n\nActualitza els taulers, plantilles, automatitzacions o scripts perqu\u00e8 utilitzin la nova entitat de n\u00famero i, despr\u00e9s, desactiva `{entity_id}` perqu\u00e8 s'elimini.",
+            "title": "El sensor de temperatura objectiu del forn Whirlpool est\u00e0 en des\u00fas"
+        },
+        "deprecated_oven_target_temperature_scripts": {
+            "description": "El sensor `{entity_id}` ({entity_name}) est\u00e0 en des\u00fas i s'ha substitu\u00eft per l'entitat de n\u00famero **Temperatura objectiu**, que pot llegir i canviar la temperatura objectiu del forn.\n\nEncara s'utilitza a les automatitzacions o scripts seg\u00fcents:\n{items}\n\nActualitza'ls perqu\u00e8 utilitzin la nova entitat de n\u00famero i, despr\u00e9s, desactiva `{entity_id}` perqu\u00e8 s'elimini.",
+            "title": "El sensor de temperatura objectiu del forn Whirlpool est\u00e0 en des\u00fas"
         }
     }
 }

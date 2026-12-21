@@ -3,14 +3,20 @@
         "abort": {
             "already_configured": "El dispositiu ja est\u00e0 configurat"
         },
+        "error": {
+            "not_allowed": "No es permet l'acc\u00e9s a la ruta del fitxer seleccionada"
+        },
         "step": {
             "notify": {
                 "data": {
                     "timestamp": "Marca de temps"
                 },
                 "data_description": {
+                    "file_path": "Ruta local del fitxer on s'escriur\u00e0 la notificaci\u00f3",
                     "timestamp": "Afegeix una marca de temps a la notificaci\u00f3"
-                }
+                },
+                "description": "Configura un servei que permet escriure notificacions en un fitxer.",
+                "title": "Servei de notificacions a un fitxer"
             },
             "sensor": {
                 "data": {
@@ -18,9 +24,33 @@
                     "value_template": "Plantilla de valor"
                 },
                 "data_description": {
+                    "file_path": "Ruta local del fitxer d'on s'obtindr\u00e0 el valor del sensor",
                     "unit_of_measurement": "Unitat de mesura del sensor"
+                },
+                "description": "Configura un sensor basat en un fitxer",
+                "title": "Sensor de fitxer"
+            },
+            "user": {
+                "description": "Tria una opci\u00f3",
+                "menu_options": {
+                    "notify": "Configura un servei de notificacions",
+                    "sensor": "Configura un sensor basat en un fitxer"
                 }
             }
+        }
+    },
+    "exceptions": {
+        "dir_not_allowed": {
+            "message": "No es permet l'acc\u00e9s a {filename}."
+        },
+        "file_decoding": {
+            "message": "No es pot llegir el fitxer {filename} com a {encoding}."
+        },
+        "no_access_to_path": {
+            "message": "No es pot llegir {filename}, no hi ha acc\u00e9s a la ruta; pot ser que calgui ajustar `allowlist_external_dirs` a `configuration.yaml`"
+        },
+        "unsupported_file_encoding": {
+            "message": "No es pot llegir {filename}: la codificaci\u00f3 de fitxer {encoding} no \u00e9s compatible."
         }
     },
     "options": {
@@ -36,6 +66,21 @@
                     "unit_of_measurement": "Unitat de mesura del sensor"
                 }
             }
+        }
+    },
+    "services": {
+        "read_file": {
+            "description": "Llegeix un fitxer i en retorna el contingut.",
+            "fields": {
+                "file_encoding": {
+                    "description": "Codificaci\u00f3 del fitxer (JSON, YAML).",
+                    "name": "Codificaci\u00f3 del fitxer"
+                },
+                "file_name": {
+                    "description": "Nom del fitxer que cal llegir."
+                }
+            },
+            "name": "Llegeix un fitxer"
         }
     }
 }

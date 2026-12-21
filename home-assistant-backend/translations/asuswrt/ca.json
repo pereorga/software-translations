@@ -1,13 +1,43 @@
 {
     "config": {
+        "abort": {
+            "unique_id_mismatch": "L'encaminador d'aquesta adre\u00e7a no \u00e9s el que es va configurar."
+        },
         "error": {
             "cannot_connect": "Ha fallat la connexi\u00f3",
             "invalid_host": "Nom de l'amfitri\u00f3 o adre\u00e7a IP inv\u00e0lids",
+            "pwd_and_ssh": "Proporciona la contrasenya o el fitxer de claus SSH, per\u00f2 no tots dos",
             "pwd_or_ssh": "Proporciona la contrasenya o el fitxer de claus SSH",
+            "pwd_required": "Cal una contrasenya per al protocol seleccionat",
             "ssh_not_file": "No s'ha trobat el fitxer de claus SSH",
             "unknown": "Error inesperat"
         },
         "step": {
+            "legacy": {
+                "data": {
+                    "mode": "Mode de funcionament de l'encaminador"
+                },
+                "description": "Introdueix els par\u00e0metres necessaris per connectar-te a l'encaminador"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Amfitri\u00f3",
+                    "password": "Contrasenya",
+                    "username": "Nom d'usuari"
+                },
+                "data_description": {
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP del teu encaminador ASUSWRT."
+                },
+                "sections": {
+                    "more_options": {
+                        "data": {
+                            "port": "Port (deixa-ho buit per utilitzar el del protocol per defecte)",
+                            "ssh_key": "Ruta al fitxer de claus SSH (en lloc de la contrasenya)"
+                        },
+                        "name": "M\u00e9s opcions"
+                    }
+                }
+            },
             "user": {
                 "data": {
                     "host": "Amfitri\u00f3",
@@ -24,6 +54,9 @@
     },
     "entity": {
         "sensor": {
+            "cpu_core_usage": {
+                "name": "\u00das del nucli {core_id} de la CPU"
+            },
             "cpu_usage": {
                 "name": "\u00das de CPU"
             },

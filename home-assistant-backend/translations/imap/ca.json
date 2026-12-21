@@ -6,6 +6,7 @@
         "error": {
             "cannot_connect": "Ha fallat la connexi\u00f3",
             "invalid_auth": "Autenticaci\u00f3 inv\u00e0lida",
+            "invalid_characters": "No es permeten els car\u00e0cters NUL, CR i LF",
             "invalid_charset": "El conjunt de car\u00e0cters especificat no \u00e9s compatible",
             "invalid_folder": "La carpeta seleccionada \u00e9s inv\u00e0lida",
             "invalid_search": "La cerca seleccionada \u00e9s inv\u00e0lida",
@@ -16,12 +17,16 @@
                 "data": {
                     "password": "Contrasenya"
                 },
+                "data_description": {
+                    "password": "Corregeix la contrasenya IMAP."
+                },
                 "description": "La contrasenya de {username} \u00e9s inv\u00e0lida.",
                 "title": "L'autenticaci\u00f3 de {name} ha caducat"
             },
             "user": {
                 "data": {
                     "charset": "Conjunt de car\u00e0cters",
+                    "event_message_data": "Dades del missatge que s'inclouran a les dades de l'esdeveniment `imap_content`:",
                     "folder": "Carpeta",
                     "password": "Contrasenya",
                     "port": "Port",
@@ -29,11 +34,46 @@
                     "server": "Servidor",
                     "username": "Nom d'usuari",
                     "verify_ssl": "Verifica el certificat SSL"
+                },
+                "data_description": {
+                    "charset": "Conjunt de car\u00e0cters utilitzat. Els valors habituals s\u00f3n `utf-8` o `US-ASCII`.",
+                    "event_message_data": "Tingues en compte que la mida de l'esdeveniment \u00e9s limitada i que, si el missatge \u00e9s massa gran, \u00e9s possible que no s'envi\u00ef tot el text del missatge amb l'esdeveniment.",
+                    "folder": "Normalment la carpeta \u00e9s `INBOX`, per\u00f2, per exemple, en el cas d'una subcarpeta anomenada `Test`, hauria de ser `INBOX.Test`.",
+                    "password": "Contrasenya IMAP",
+                    "port": "Port IMAP compatible amb SSL, normalment \u00e9s el 993.",
+                    "search": "Ordre de cerca IMAP, que per defecte \u00e9s `UnSeen UnDeleted`.",
+                    "server": "Servidor IMAP.",
+                    "ssl_cipher_list": "Si el servei IMAP nom\u00e9s admet xifratge antic, prova de canviar aquesta opci\u00f3.",
+                    "username": "Nom d'usuari IMAP.",
+                    "verify_ssl": "Recomanat, per assegurar que el certificat del servidor \u00e9s v\u00e0lid. Desactiva-ho si el certificat del servidor no \u00e9s de confian\u00e7a (p. ex., si \u00e9s autosignat)."
                 }
             }
         }
     },
+    "entity": {
+        "sensor": {
+            "imap_mail_count": {
+                "name": "Missatges",
+                "unit_of_measurement": "missatges"
+            }
+        }
+    },
     "exceptions": {
+        "copy_failed": {
+            "message": "No s'ha pogut copiar el missatge, error \"{error}\"."
+        },
+        "delete_failed": {
+            "message": "No s'ha pogut marcar el missatge per eliminar-lo, error \"{error}\"."
+        },
+        "expunge_failed": {
+            "message": "No s'ha pogut eliminar definitivament el missatge, error \"{error}\"."
+        },
+        "fetch_failed": {
+            "message": "No s'ha pogut obtenir el text del missatge, error \"{error}\"."
+        },
+        "imap_server_fail": {
+            "message": "El servidor IMAP no s'ha pogut connectar: {error}."
+        },
         "invalid_auth": {
             "message": "Autenticaci\u00f3 inv\u00e0lida"
         },
@@ -42,6 +82,9 @@
         },
         "invalid_folder": {
             "message": "La carpeta seleccionada \u00e9s inv\u00e0lida"
+        },
+        "invalid_part_index": {
+            "message": "\u00cdndex de part inv\u00e0lid."
         },
         "seen_failed": {
             "message": "No s'ha pogut marcar el missatge com a vist, error \"{error}\"."
@@ -52,6 +95,7 @@
             "already_configured": "Ja existeix una entrada amb aquestes carpetes i opcions de cerca.",
             "cannot_connect": "Ha fallat la connexi\u00f3",
             "invalid_auth": "Autenticaci\u00f3 inv\u00e0lida",
+            "invalid_characters": "No es permeten els car\u00e0cters NUL, CR i LF",
             "invalid_charset": "El conjunt de car\u00e0cters especificat no \u00e9s compatible",
             "invalid_folder": "La carpeta seleccionada \u00e9s inv\u00e0lida",
             "invalid_search": "La cerca seleccionada \u00e9s inv\u00e0lida"
@@ -60,9 +104,19 @@
             "init": {
                 "data": {
                     "custom_event_data_template": "Plantilla per crear dades d'esdeveniment personalitzades",
+                    "enable_push": "Activa Push-IMAP si el servidor ho admet. Desactiva-ho si les actualitzacions de Push-IMAP no s\u00f3n fiables.",
+                    "event_message_data": "Dades del missatge que s'inclouran a les dades de l'esdeveniment `imap_content`.",
                     "folder": "Carpeta",
                     "max_message_size": "Mida m\u00e0xima del missatge (2048 < mida < 30000)",
                     "search": "Cerca IMAP"
+                },
+                "data_description": {
+                    "custom_event_data_template": "Aquesta plantilla s'avalua quan es rep un missatge nou i el resultat s'afegeix a l'atribut `custom` de les dades de l'esdeveniment.",
+                    "enable_push": "Es recomana utilitzar Push-IMAP. El sondeig augmentar\u00e0 el temps de resposta.",
+                    "event_message_data": "Tingues en compte que la mida de l'esdeveniment \u00e9s limitada i que, si el missatge \u00e9s massa gran, \u00e9s possible que no s'envi\u00ef tot el text del missatge amb l'esdeveniment.",
+                    "folder": "Normalment la carpeta \u00e9s `INBOX`, per\u00f2, per exemple, en el cas d'una subcarpeta anomenada `Test`, hauria de ser `INBOX.Test`.",
+                    "max_message_size": "Limita la mida m\u00e0xima de l'esdeveniment. En lloc de passar el text (sencer) del missatge, \u00e9s millor utilitzar una plantilla.",
+                    "search": "Ordre de cerca IMAP, que per defecte \u00e9s `UnSeen UnDeleted`."
                 }
             }
         }
@@ -70,7 +124,8 @@
     "selector": {
         "event_message_data": {
             "options": {
-                "headers": "Cap\u00e7aleres del missatge"
+                "headers": "Cap\u00e7aleres del missatge",
+                "text": "Text del cos"
             }
         },
         "ssl_cipher_list": {
@@ -96,29 +151,18 @@
             "name": "Elimina missatge"
         },
         "fetch": {
-            "fields": {
-                "entry": {
-                    "name": "Entrada"
-                },
-                "uid": {
-                    "description": "Identificador de correu electr\u00f2nic (UID).",
-                    "name": "UID"
-                }
-            }
+            "description": "Obt\u00e9 un missatge de correu electr\u00f2nic del servidor.",
+            "name": "Obt\u00e9n missatge"
         },
         "fetch_part": {
+            "description": "Obt\u00e9 una part o un fitxer adjunt d'un missatge de correu electr\u00f2nic.",
             "fields": {
-                "entry": {
-                    "name": "Entrada"
-                },
                 "part": {
+                    "description": "\u00cdndex de la part del missatge.",
                     "name": "Part"
-                },
-                "uid": {
-                    "description": "Identificador de correu electr\u00f2nic (UID).",
-                    "name": "UID"
                 }
-            }
+            },
+            "name": "Obt\u00e9n part del missatge"
         },
         "move": {
             "fields": {

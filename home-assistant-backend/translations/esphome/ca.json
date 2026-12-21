@@ -164,10 +164,8 @@
                     "init": {
                         "description": "**El dispositiu `{name}` (`{model}`) a `{ip}` ha comunicat un canvi d'adre\u00e7a MAC de `{stored_mac}` a `{mac}`.**\n\nSi tens diversos dispositius amb el mateix nom, canvia el nom o elimina el que t\u00e9 l'adre\u00e7a MAC `{mac}` per evitar conflictes.\n\nSi \u00e9s un reempla\u00e7ament de maquinari, confirma que vols migrar la configuraci\u00f3 de Home Assistant al dispositiu nou amb l'adre\u00e7a MAC `{mac}`.",
                         "menu_options": {
-                            "manual": "Elimina el dispositiu o canvia-li el nom",
-                            "migrate": "Migra la configuraci\u00f3 al dispositiu nou"
-                        },
-                        "title": "Conflicte de dispositius per a {name}"
+                            "manual": "Elimina el dispositiu o canvia-li el nom"
+                        }
                     },
                     "manual": {
                         "description": "Per resoldre el conflicte, treu de la xarxa el dispositiu amb l'adre\u00e7a MAC `{mac}` i reinicia el que t\u00e9 l'adre\u00e7a MAC `{stored_mac}`, o b\u00e9 torna a instal\u00b7lar el microprogramari al dispositiu amb l'adre\u00e7a MAC `{mac}` amb un nom diferent de `{name}`. Quan ho hagis fet, torna a enviar el formulari.",

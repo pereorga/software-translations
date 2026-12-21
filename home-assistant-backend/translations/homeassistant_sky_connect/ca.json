@@ -2,10 +2,16 @@
     "config": {
         "abort": {
             "addon_set_config_failed": "No s'ha pogut establir la configuraci\u00f3 de {addon_name} .",
-            "zha_migration_failed": "La migraci\u00f3 ZHA no ha tingut \u00e8xit."
+            "fw_download_failed": "No s'ha pogut baixar el microprogramari {firmware_name} per al teu {model}. Assegura't que Home Assistant t\u00e9 acc\u00e9s a Internet i torna-ho a provar.",
+            "fw_install_failed": "No s'ha pogut instal\u00b7lar el microprogramari {firmware_name}. Consulta els registres de Home Assistant per a m\u00e9s informaci\u00f3.",
+            "otbr_still_using_stick": "L'aplicaci\u00f3 OpenThread Border Router est\u00e0 fent servir aquest {model}. Si fas servir la xarxa Thread, assegura't que tens altres encaminadors frontera. Desinstal\u00b7la l'aplicaci\u00f3 i torna-ho a provar.",
+            "unsupported_firmware": "No s'ha pogut determinar el microprogramari de la r\u00e0dio del teu {model}. Assegura't que cap altra integraci\u00f3 o aplicaci\u00f3 est\u00e0 intentant comunicar-se ara mateix amb el dispositiu. Si fas servir Home Assistant OS en una m\u00e0quina virtual o a Docker, assegura't que els permisos del dispositiu estan configurats correctament.",
+            "zha_migration_failed": "La migraci\u00f3 ZHA no ha tingut \u00e8xit.",
+            "zha_still_using_stick": "La integraci\u00f3 Zigbee Home Automation est\u00e0 fent servir aquest {model}. Migra la xarxa Zigbee a un altre adaptador o elimina la integraci\u00f3 i torna-ho a provar."
         },
         "flow_title": "{model}",
         "progress": {
+            "install_firmware": "S'est\u00e0 instal\u00b7lant el microprogramari {firmware_name}.\n\nNo facis cap canvi al maquinari ni al programari fins que acabi.",
             "install_otbr_addon": "Instal\u00b7lant aplicaci\u00f3"
         },
         "step": {
@@ -15,11 +21,72 @@
             "confirm_zigbee": {
                 "title": "S'ha completat la configuraci\u00f3 de Zigbee"
             },
+            "install_thread_firmware": {
+                "title": "S'est\u00e0 actualitzant l'adaptador"
+            },
+            "install_zigbee_firmware": {
+                "title": "S'est\u00e0 actualitzant l'adaptador"
+            },
+            "otbr_failed": {
+                "description": "La instal\u00b7laci\u00f3 de l'aplicaci\u00f3 OpenThread Border Router no s'ha completat correctament. Assegura't que cap altre programari est\u00e0 intentant comunicar-se amb {model}, que tens acc\u00e9s a Internet i que pots instal\u00b7lar altres aplicacions, i torna-ho a provar. Consulta els registres del Supervisor si el problema persisteix."
+            },
             "pick_firmware": {
+                "description": "Pots fer servir el teu {model} per a una xarxa Zigbee o Thread. Comprova quin tipus de dispositius vols afegir a Home Assistant. Sempre ho pots canviar m\u00e9s endavant.",
                 "menu_option_descriptions": {
-                    "pick_firmware_zigbee": "Protocol m\u00e9s com\u00fa."
+                    "pick_firmware_thread": "Se sol fer servir per a dispositius Matter sobre Thread.",
+                    "pick_firmware_thread_migrate": "Aix\u00f2 migrar\u00e0 el teu encaminador frontera Thread a l'adaptador nou.",
+                    "pick_firmware_zigbee": "Protocol m\u00e9s com\u00fa.",
+                    "pick_firmware_zigbee_migrate": "Aix\u00f2 traslladar\u00e0 la teva xarxa Zigbee a l'adaptador nou."
+                },
+                "menu_options": {
+                    "pick_firmware_thread_migrate": "Migra Thread a un adaptador nou",
+                    "pick_firmware_zigbee_migrate": "Migra Zigbee a un adaptador nou"
                 }
+            },
+            "show_z2m_docs_url": {
+                "description": "El teu {model} ja t\u00e9 el microprogramari Zigbee m\u00e9s recent.\nLlegeix la documentaci\u00f3 de Zigbee2MQTT per als adaptadors EmberZNet i copia la configuraci\u00f3 per al teu {model}: {z2m_docs_url}",
+                "title": "Configura Zigbee2MQTT"
+            },
+            "thread_not_supported": {
+                "description": "El teu {model} est\u00e0 connectat a Home Assistant a trav\u00e9s d'un dispositiu ESPHome de la teva xarxa. OpenThread Border Router necessita una connexi\u00f3 estable i de baixa lat\u00e8ncia amb la r\u00e0dio, i no es recomana fer-lo funcionar per Ethernet o Wi-Fi. Connecta {model} directament a l'ordinador de Home Assistant o, en lloc d'aix\u00f2, fes servir un OpenThread Border Router independent.",
+                "title": "Thread no est\u00e0 disponible aqu\u00ed"
+            },
+            "zigbee_installation_type": {
+                "description": "Tria el tipus d'instal\u00b7laci\u00f3 de l'adaptador Zigbee.",
+                "menu_option_descriptions": {
+                    "zigbee_intent_custom": "Instal\u00b7la i configura Zigbee manualment, per exemple amb Zigbee2MQTT.",
+                    "zigbee_intent_recommended": "Instal\u00b7la i configura Zigbee autom\u00e0ticament."
+                },
+                "menu_options": {
+                    "zigbee_intent_recommended": "Instal\u00b7laci\u00f3 recomanada"
+                },
+                "title": "Configura Zigbee"
+            },
+            "zigbee_integration": {
+                "menu_option_descriptions": {
+                    "zigbee_integration_other": "Per exemple, si vols fer servir l'adaptador amb Zigbee2MQTT.",
+                    "zigbee_integration_zha": "Permet que Home Assistant controli una xarxa Zigbee."
+                },
+                "title": "Selecciona el m\u00e8tode de Zigbee"
             }
+        }
+    },
+    "entity": {
+        "switch": {
+            "beta_firmware": {
+                "name": "Actualitzacions beta del microprogramari"
+            }
+        }
+    },
+    "exceptions": {
+        "device_disconnected": {
+            "message": "El dispositiu no est\u00e0 connectat"
+        },
+        "device_missing_migration": {
+            "message": "Falta el dispositiu USB {device}; no es pot migrar"
+        },
+        "duplicate_entry": {
+            "message": "Ja hi ha una altra entrada de configuraci\u00f3 per a l'adaptador amb el n\u00famero de s\u00e8rie {serial_number}"
         }
     },
     "issues": {
@@ -27,29 +94,44 @@
             "fix_flow": {
                 "abort": {
                     "addon_set_config_failed": "No s'ha pogut establir la configuraci\u00f3 de {addon_name} .",
+                    "fw_install_failed": "No s'ha pogut instal\u00b7lar el microprogramari {firmware_name}. Consulta els registres de Home Assistant per a m\u00e9s informaci\u00f3.",
                     "zha_migration_failed": "La migraci\u00f3 ZHA no ha tingut \u00e8xit."
+                },
+                "progress": {
+                    "install_zigbee_firmware": "Espera mentre s'instal\u00b7la el microprogramari nom\u00e9s de Zigbee al teu {hardware_name}. Pot trigar uns minuts.",
+                    "uninstall_multiprotocol_addon": "Espera mentre es desinstal\u00b7la l'aplicaci\u00f3 {addon_name}."
                 },
                 "step": {
                     "uninstall_addon": {
                         "data": {
                             "disable_multi_pan": "Desactiva el suport multiprotocol"
                         },
+                        "description": "El suport multiprotocol de la r\u00e0dio IEEE 802.15.4 del teu {hardware_name} ha quedat en des\u00fas. Torna a passar la r\u00e0dio al microprogramari nom\u00e9s de Zigbee perqu\u00e8 continu\u00ef funcionant en el futur.\n\nSi desactives el suport multiprotocol, es desactivar\u00e0 el suport de Thread proporcionat per {hardware_name}. Els teus dispositius Thread continuaran funcionant nom\u00e9s si tens un altre encaminador frontera Thread a prop.\n\nLa instal\u00b7laci\u00f3 del microprogramari Zigbee i la restauraci\u00f3 d'una c\u00f2pia de seguretat trigaran uns minuts.",
                         "title": "Elimina el suport multiprotocol de la r\u00e0dio IEEE 802.15.4."
                     }
                 }
-            }
+            },
+            "title": "El suport multiprotocol est\u00e0 en des\u00fas"
         }
     },
     "options": {
         "abort": {
             "addon_set_config_failed": "No s'ha pogut establir la configuraci\u00f3 de {addon_name} .",
-            "zha_migration_failed": "La migraci\u00f3 ZHA no ha tingut \u00e8xit."
+            "fw_download_failed": "No s'ha pogut baixar el microprogramari {firmware_name} per al teu {model}. Assegura't que Home Assistant t\u00e9 acc\u00e9s a Internet i torna-ho a provar.",
+            "fw_install_failed": "No s'ha pogut instal\u00b7lar el microprogramari {firmware_name}. Consulta els registres de Home Assistant per a m\u00e9s informaci\u00f3.",
+            "otbr_still_using_stick": "L'aplicaci\u00f3 OpenThread Border Router est\u00e0 fent servir aquest {model}. Si fas servir la xarxa Thread, assegura't que tens altres encaminadors frontera. Desinstal\u00b7la l'aplicaci\u00f3 i torna-ho a provar.",
+            "unsupported_firmware": "No s'ha pogut determinar el microprogramari de la r\u00e0dio del teu {model}. Assegura't que cap altra integraci\u00f3 o aplicaci\u00f3 est\u00e0 intentant comunicar-se ara mateix amb el dispositiu. Si fas servir Home Assistant OS en una m\u00e0quina virtual o a Docker, assegura't que els permisos del dispositiu estan configurats correctament.",
+            "zha_migration_failed": "La migraci\u00f3 ZHA no ha tingut \u00e8xit.",
+            "zha_still_using_stick": "La integraci\u00f3 Zigbee Home Automation est\u00e0 fent servir aquest {model}. Migra la xarxa Zigbee a un altre adaptador o elimina la integraci\u00f3 i torna-ho a provar."
         },
         "error": {
             "unknown": "Error inesperat"
         },
         "progress": {
-            "install_otbr_addon": "Instal\u00b7lant aplicaci\u00f3"
+            "install_firmware": "S'est\u00e0 instal\u00b7lant el microprogramari {firmware_name}.\n\nNo facis cap canvi al maquinari ni al programari fins que acabi.",
+            "install_otbr_addon": "Instal\u00b7lant aplicaci\u00f3",
+            "install_zigbee_firmware": "Espera mentre s'instal\u00b7la el microprogramari nom\u00e9s de Zigbee al teu {hardware_name}. Pot trigar uns minuts.",
+            "uninstall_multiprotocol_addon": "Espera mentre es desinstal\u00b7la l'aplicaci\u00f3 {addon_name}."
         },
         "step": {
             "addon_installed_other_device": {
@@ -80,6 +162,12 @@
             "confirm_zigbee": {
                 "title": "S'ha completat la configuraci\u00f3 de Zigbee"
             },
+            "install_thread_firmware": {
+                "title": "S'est\u00e0 actualitzant l'adaptador"
+            },
+            "install_zigbee_firmware": {
+                "title": "S'est\u00e0 actualitzant l'adaptador"
+            },
             "notify_channel_change": {
                 "description": "S'ha iniciat un canvi de canal de Zigbee i Thread. Finalitzar\u00e0 d'aqu\u00ed a {delay_minutes} minuts.",
                 "title": "Canvi de canal iniciat"
@@ -87,13 +175,32 @@
             "notify_unknown_multipan_user": {
                 "title": "Pot ser que calgui una configuraci\u00f3 manual"
             },
+            "otbr_failed": {
+                "description": "La instal\u00b7laci\u00f3 de l'aplicaci\u00f3 OpenThread Border Router no s'ha completat correctament. Assegura't que cap altre programari est\u00e0 intentant comunicar-se amb {model}, que tens acc\u00e9s a Internet i que pots instal\u00b7lar altres aplicacions, i torna-ho a provar. Consulta els registres del Supervisor si el problema persisteix."
+            },
             "pick_firmware": {
+                "description": "Pots fer servir el teu {model} per a una xarxa Zigbee o Thread. Comprova quin tipus de dispositius vols afegir a Home Assistant. Sempre ho pots canviar m\u00e9s endavant.",
                 "menu_option_descriptions": {
-                    "pick_firmware_zigbee": "Protocol m\u00e9s com\u00fa."
+                    "pick_firmware_thread": "Se sol fer servir per a dispositius Matter sobre Thread.",
+                    "pick_firmware_thread_migrate": "Aix\u00f2 migrar\u00e0 el teu encaminador frontera Thread a l'adaptador nou.",
+                    "pick_firmware_zigbee": "Protocol m\u00e9s com\u00fa.",
+                    "pick_firmware_zigbee_migrate": "Aix\u00f2 traslladar\u00e0 la teva xarxa Zigbee a l'adaptador nou."
+                },
+                "menu_options": {
+                    "pick_firmware_thread_migrate": "Migra Thread a un adaptador nou",
+                    "pick_firmware_zigbee_migrate": "Migra Zigbee a un adaptador nou"
                 }
             },
             "reconfigure_addon": {
                 "title": "Torna a configurar el suport multiprotocol de la r\u00e0dio IEEE 802.15.4"
+            },
+            "show_z2m_docs_url": {
+                "description": "El teu {model} ja t\u00e9 el microprogramari Zigbee m\u00e9s recent.\nLlegeix la documentaci\u00f3 de Zigbee2MQTT per als adaptadors EmberZNet i copia la configuraci\u00f3 per al teu {model}: {z2m_docs_url}",
+                "title": "Configura Zigbee2MQTT"
+            },
+            "thread_not_supported": {
+                "description": "El teu {model} est\u00e0 connectat a Home Assistant a trav\u00e9s d'un dispositiu ESPHome de la teva xarxa. OpenThread Border Router necessita una connexi\u00f3 estable i de baixa lat\u00e8ncia amb la r\u00e0dio, i no es recomana fer-lo funcionar per Ethernet o Wi-Fi. Connecta {model} directament a l'ordinador de Home Assistant o, en lloc d'aix\u00f2, fes servir un OpenThread Border Router independent.",
+                "title": "Thread no est\u00e0 disponible aqu\u00ed"
             },
             "uninstall_addon": {
                 "data": {
@@ -101,6 +208,24 @@
                 },
                 "description": "Si desactives el suport multiprotocol, la r\u00e0dio del teu {hardware_name} tornar\u00e0 a programar-se amb el microprogramari nom\u00e9s de Zigbee i es desactivar\u00e0 el suport de Thread proporcionat per {hardware_name}. Els teus dispositius Thread continuaran funcionant nom\u00e9s si tens un altre encaminador frontera Thread a prop. \n\nLa instal\u00b7laci\u00f3 del microprogramari Zigbee i la posterior restauraci\u00f3 d'una c\u00f2pia de seguretat trigaran uns minuts.",
                 "title": "Elimina el suport multiprotocol de la r\u00e0dio IEEE 802.15.4."
+            },
+            "zigbee_installation_type": {
+                "description": "Tria el tipus d'instal\u00b7laci\u00f3 de l'adaptador Zigbee.",
+                "menu_option_descriptions": {
+                    "zigbee_intent_custom": "Instal\u00b7la i configura Zigbee manualment, per exemple amb Zigbee2MQTT.",
+                    "zigbee_intent_recommended": "Instal\u00b7la i configura Zigbee autom\u00e0ticament."
+                },
+                "menu_options": {
+                    "zigbee_intent_recommended": "Instal\u00b7laci\u00f3 recomanada"
+                },
+                "title": "Configura Zigbee"
+            },
+            "zigbee_integration": {
+                "menu_option_descriptions": {
+                    "zigbee_integration_other": "Per exemple, si vols fer servir l'adaptador amb Zigbee2MQTT.",
+                    "zigbee_integration_zha": "Permet que Home Assistant controli una xarxa Zigbee."
+                },
+                "title": "Selecciona el m\u00e8tode de Zigbee"
             }
         }
     }

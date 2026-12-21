@@ -2,9 +2,11 @@
     "config": {
         "abort": {
             "already_configured": "El dispositiu ja est\u00e0 configurat",
+            "api_error": "Error en comunicar-se amb l'API de Mi: {error_detail}",
             "no_devices_found": "No s'han trobat dispositius a la xarxa"
         },
         "error": {
+            "api_device_not_found": "No s'ha trobat el dispositiu al teu compte Mi.",
             "decryption_failed": "La clau d'enlla\u00e7 proporcionada no ha funcionat, les dades del sensor no s'han pogut desxifrar. Comprova-la i torna-ho a provar.",
             "expected_24_characters": "S'espera una clau d'enlla\u00e7 de 24 car\u00e0cters hexadecimals.",
             "expected_32_characters": "S'espera una clau d'enlla\u00e7 de 32 car\u00e0cters hexadecimals."
@@ -18,7 +20,8 @@
                 "data": {
                     "password": "Contrasenya",
                     "username": "Nom d'usuari"
-                }
+                },
+                "description": "Proporciona el nom d'usuari i la contrasenya de l'aplicaci\u00f3 Mi. Aquesta informaci\u00f3 no es desar\u00e0 i nom\u00e9s s'utilitzar\u00e0 per recuperar la clau de xifrat del dispositiu. Els noms d'usuari i les contrasenyes distingeixen entre maj\u00fascules i min\u00fascules."
             },
             "confirm_slow": {
                 "description": "No s'ha em\u00e8s cap 'broadcast' des d'aquest dispositiu durant l'\u00faltim minut, per tant no estem segurs de si aquest dispositiu utilitza encriptaci\u00f3 o no. Aix\u00f2 pot ser perqu\u00e8 el dispositiu utilitza un interval de 'broadcast' lent. Confirma per afegir aquest dispositiu de totes maneres, i la pr\u00f2xima vegada que rebi un 'broadcast' se't demanar\u00e0 que introdueixis la seva clau d'enlla\u00e7 si \u00e9s necessari."
@@ -30,15 +33,13 @@
                 "description": "Les dades del sensor emeses estan xifrades. Per desxifrar-les necessites una clau d'enlla\u00e7 de 32 car\u00e0cters hexadecimals."
             },
             "get_encryption_key_4_5_choose_method": {
+                "description": "Un dispositiu Mi es pot configurar a Home Assistant de dues maneres diferents.\n\nPots introduir la clau d'enlla\u00e7 tu mateix, o b\u00e9 Home Assistant la pot importar des del teu compte Mi.",
                 "menu_options": {
                     "cloud_auth": "Compte Mi (recomanat)",
                     "get_encryption_key_4_5": "Introdueix la clau de xifrat manualment"
                 }
             },
             "get_encryption_key_legacy": {
-                "data": {
-                    "bindkey": "Clau d'enlla\u00e7 (bindkey)"
-                },
                 "description": "Les dades del sensor emeses estan xifrades. Per desxifrar-les necessites una clau d'enlla\u00e7 de 24 car\u00e0cters hexadecimals."
             },
             "user": {
@@ -50,7 +51,52 @@
         }
     },
     "device_automation": {
+        "trigger_subtype": {
+            "abnormal": "Anomalia",
+            "insufficient_area": "Superf\u00edcie insuficient",
+            "lock_inside_the_door": "Bloqueig des de l'interior",
+            "lock_outside_the_door": "Bloqueig des de l'exterior",
+            "low_quality_too_light_fuzzy": "Qualitat baixa (massa feble, borrosa)",
+            "match_failed": "Coincid\u00e8ncia fallida",
+            "match_successful": "Coincid\u00e8ncia correcta",
+            "release_the_antilock": "Doble bloqueig desactivat",
+            "skin_is_too_dry": "La pell \u00e9s massa seca",
+            "skin_is_too_wet": "La pell \u00e9s massa humida",
+            "turn_off_child_lock": "Bloqueig infantil desactivat",
+            "turn_on_antilock": "Doble bloqueig activat",
+            "turn_on_child_lock": "Bloqueig infantil activat",
+            "unlock_inside_the_door": "Desbloqueig des de l'interior",
+            "unlock_outside_the_door": "Desbloqueig des de l'exterior"
+        },
         "trigger_type": {
+            "button_air_exchange": "Bot\u00f3 de renovaci\u00f3 de l'aire \"{subtype}\"",
+            "button_brightness": "Bot\u00f3 de lluminositat \"{subtype}\"",
+            "button_color_temperature": "Bot\u00f3 de temperatura de color \"{subtype}\"",
+            "button_decrease_speed": "Bot\u00f3 de reduir la velocitat \"{subtype}\"",
+            "button_decrease_wind_speed": "Bot\u00f3 de reduir la velocitat del vent \"{subtype}\"",
+            "button_dry": "Bot\u00f3 d'assecat \"{subtype}\"",
+            "button_fan": "Bot\u00f3 de ventilador \"{subtype}\"",
+            "button_heat": "Bot\u00f3 de calefacci\u00f3 \"{subtype}\"",
+            "button_increase_speed": "Bot\u00f3 d'augmentar la velocitat \"{subtype}\"",
+            "button_increase_wind_speed": "Bot\u00f3 d'augmentar la velocitat del vent \"{subtype}\"",
+            "button_left": "Bot\u00f3 esquerre \"{subtype}\"",
+            "button_light": "Bot\u00f3 de llum \"{subtype}\"",
+            "button_m": "Bot\u00f3 M \"{subtype}\"",
+            "button_mid_left": "Bot\u00f3 central esquerre \"{subtype}\"",
+            "button_mid_right": "Bot\u00f3 central dret \"{subtype}\"",
+            "button_middle": "Bot\u00f3 central \"{subtype}\"",
+            "button_min": "Bot\u00f3 Min \"{subtype}\"",
+            "button_off": "Bot\u00f3 OFF \"{subtype}\"",
+            "button_on": "Bot\u00f3 ON \"{subtype}\"",
+            "button_plus": "Bot\u00f3 m\u00e9s \"{subtype}\"",
+            "button_power": "Bot\u00f3 d'engegada \"{subtype}\"",
+            "button_right": "Bot\u00f3 dret \"{subtype}\"",
+            "button_stop": "Bot\u00f3 d'aturada \"{subtype}\"",
+            "button_swing": "Bot\u00f3 d'oscil\u00b7laci\u00f3 \"{subtype}\"",
+            "button_timer_30_minutes": "Bot\u00f3 de temporitzador de 30 minuts \"{subtype}\"",
+            "button_timer_60_minutes": "Bot\u00f3 de temporitzador de 30 minuts \"{subtype}\"",
+            "button_wind_mode": "Bot\u00f3 de mode de vent \"{subtype}\"",
+            "button_wind_speed": "Bot\u00f3 de velocitat del vent \"{subtype}\"",
             "cube": "{subtype}",
             "dimmer": "{subtype}",
             "fingerprint": "{subtype}",
@@ -87,14 +133,71 @@
                 "state_attributes": {
                     "event_type": {
                         "state": {
+                            "error_nfc_frequently_unlocks": "Errors freq\u00fcents de desbloqueig amb NFC",
+                            "failure_to_unlock_frequently_in_multiple_ways": "Errors freq\u00fcents de desbloqueig amb diversos m\u00e8todes",
+                            "failure_to_unlock_the_vein_frequently": "Errors freq\u00fcents de desbloqueig per venes",
+                            "foreign_body_in_the_keyhole": "Cos estrany al forat del pany",
+                            "frequent_unlocking_with_incorrect_password": "Intents freq\u00fcents de desbloqueig amb una contrasenya incorrecta",
+                            "frequent_unlocking_with_wrong_fingerprints": "Intents freq\u00fcents de desbloqueig amb empremtes incorrectes",
+                            "hijacking_alarm": "Alarma de coacci\u00f3",
+                            "lock_picking": "Intent de for\u00e7ar el pany",
                             "mechanical_failure": "Fallada mec\u00e0nica",
+                            "operation_timeout_password_input_timeout": "S'ha esgotat el temps per introduir la contrasenya",
+                            "palmprints_frequently_fail_to_unlock": "Errors freq\u00fcents de desbloqueig amb el palmell",
                             "reset_button_is_pressed": "Bot\u00f3 de reinici premut",
                             "the_accessory_battery_is_low": "Bateria de l'accessori baixa",
                             "the_battery_level_is_less_than_10_percent": "El nivell de bateria \u00e9s inferior al 10%",
-                            "the_battery_level_is_less_than_5_percent": "El nivell de bateria \u00e9s inferior al 5%"
+                            "the_battery_level_is_less_than_5_percent": "El nivell de bateria \u00e9s inferior al 5%",
+                            "the_fingerprint_sensor_is_abnormal": "El sensor d'empremtes funciona de manera an\u00f2mala",
+                            "the_key_has_not_been_taken_out": "No s'ha tret la clau",
+                            "the_lock_sensor_is_faulty": "El sensor del pany est\u00e0 avariat",
+                            "the_safe_was_moved": "S'ha mogut la caixa forta",
+                            "the_wrong_key_is_frequently_unlocked": "Intents freq\u00fcents de desbloqueig amb una clau incorrecta",
+                            "timeout_is_not_locked_as_required": "No s'ha bloquejat dins del temps establert",
+                            "unlock_inside_the_door_after_arming": "Desbloqueig des de l'interior amb l'alarma activada",
+                            "unlocking_the_face_frequently_fails": "Errors freq\u00fcents de desbloqueig facial"
                         }
                     }
                 }
+            },
+            "fingerprint": {
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "insufficient_area": "Superf\u00edcie insuficient",
+                            "low_quality_too_light_fuzzy": "Qualitat baixa (massa feble, borrosa)",
+                            "match_failed": "Coincid\u00e8ncia fallida",
+                            "match_successful": "Coincid\u00e8ncia correcta",
+                            "skin_is_too_dry": "La pell \u00e9s massa seca",
+                            "skin_is_too_wet": "La pell \u00e9s massa humida"
+                        }
+                    }
+                }
+            },
+            "lock": {
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "abnormal": "Anomalia",
+                            "lock_inside_the_door": "Bloqueig des de l'interior",
+                            "lock_outside_the_door": "Bloqueig des de l'exterior",
+                            "release_the_antilock": "Doble bloqueig desactivat",
+                            "turn_off_child_lock": "Bloqueig infantil desactivat",
+                            "turn_on_antilock": "Doble bloqueig activat",
+                            "turn_on_child_lock": "Bloqueig infantil activat",
+                            "unlock_inside_the_door": "Desbloqueig des de l'interior",
+                            "unlock_outside_the_door": "Desbloqueig des de l'exterior"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "impedance": {
+                "name": "Imped\u00e0ncia"
+            },
+            "weight_non_stabilized": {
+                "name": "Pes no estabilitzat"
             }
         }
     }

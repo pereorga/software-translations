@@ -1,0 +1,101 @@
+{
+    "exceptions": {
+        "attachments_not_supported": {
+            "message": "L'entitat de tasca d'IA {entity_id} no admet fitxers adjunts."
+        },
+        "entity_not_found": {
+            "message": "No s'ha trobat l'entitat de tasca d'IA {entity_id}."
+        },
+        "evaluate_missing_input": {
+            "message": "L'avaluaci\u00f3 requereix un estat o fitxers adjunts."
+        },
+        "evaluate_not_supported": {
+            "message": "L'entitat de tasca d'IA {entity_id} no admet l'avaluaci\u00f3."
+        },
+        "generate_data_not_supported": {
+            "message": "L'entitat de tasca d'IA {entity_id} no admet la generaci\u00f3 de dades."
+        },
+        "generate_image_not_supported": {
+            "message": "L'entitat de tasca d'IA {entity_id} no admet la generaci\u00f3 d'imatges."
+        },
+        "local_attachments_only": {
+            "message": "Actualment nom\u00e9s s'admeten fitxers adjunts locals."
+        },
+        "no_entity": {
+            "message": "No s'ha proporcionat cap entity_id i no hi ha cap entitat preferida definida."
+        }
+    },
+    "services": {
+        "clear_images": {
+            "description": "Elimina les imatges generades per IA.",
+            "fields": {
+                "days": {
+                    "description": "Nom\u00e9s elimina les imatges amb una antiguitat superior a aquest nombre de dies. Deixa-ho en blanc per eliminar totes les imatges.",
+                    "name": "M\u00e9s antigues que"
+                }
+            },
+            "name": "Esborra les imatges"
+        },
+        "evaluate": {
+            "description": "Avalua preguntes a partir de l'estat i els fitxers adjunts proporcionats.",
+            "fields": {
+                "attachments": {
+                    "description": "Fitxers que s'avaluaran juntament amb l'estat. Els tipus admesos depenen de l'entitat seleccionada.",
+                    "name": "Fitxers adjunts"
+                },
+                "entity_id": {
+                    "description": "Entitat on s'executar\u00e0 la tasca. Si s'omet, s'utilitza l'entitat d'avaluaci\u00f3 preferida.",
+                    "name": "ID de l'entitat"
+                },
+                "questions": {
+                    "description": "Preguntes amb nom i un tipus (bool, choice o score), instruccions i criteris per a les preguntes de tipus choice i score.",
+                    "name": "Preguntes"
+                },
+                "state": {
+                    "description": "Text o dades JSON a avaluar. Opcional quan es proporcionen fitxers adjunts.",
+                    "name": "Estat"
+                }
+            },
+            "name": "Avalua"
+        },
+        "generate_data": {
+            "description": "Utilitza la IA per executar una tasca que genera dades.",
+            "fields": {
+                "attachments": {
+                    "description": "Llista de fitxers a adjuntar per a l'an\u00e0lisi multimodal amb IA.",
+                    "name": "Fitxers adjunts"
+                },
+                "entity_id": {
+                    "description": "ID de l'entitat on s'executar\u00e0 la tasca. Si no es proporciona, s'utilitzar\u00e0 l'entitat preferida."
+                },
+                "instructions": {
+                    "description": "Instruccions sobre qu\u00e8 cal fer."
+                },
+                "structure": {
+                    "description": "Si s'estableix, la tasca d'IA generar\u00e0 camps amb aquesta estructura. L'estructura \u00e9s un diccionari on les claus s\u00f3n els noms dels camps i els valors contenen una 'description', un 'selector' i un camp 'required' opcional.",
+                    "name": "Sortida estructurada"
+                },
+                "task_name": {
+                    "description": "Nom de la tasca."
+                }
+            },
+            "name": "Genera dades"
+        },
+        "generate_image": {
+            "description": "Utilitza la IA per generar una imatge.",
+            "fields": {
+                "attachments": {
+                    "description": "Llista de fitxers a adjuntar per utilitzar-los com a refer\u00e8ncia.",
+                    "name": "Fitxers adjunts"
+                },
+                "entity_id": {
+                    "description": "ID de l'entitat on s'executar\u00e0 la tasca."
+                },
+                "instructions": {
+                    "description": "Instruccions que descriuen la imatge que s'ha de generar."
+                }
+            }
+        }
+    },
+    "title": "Tasca d'IA"
+}

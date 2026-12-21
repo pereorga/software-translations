@@ -4,46 +4,246 @@
             "already_configured": "El dispositiu ja est\u00e0 configurat"
         },
         "error": {
-            "invalid_auth": "Autenticaci\u00f3 inv\u00e0lida"
+            "api_error_no_details": "S'ha produ\u00eft un error en comunicar-se amb la inst\u00e0ncia de Proxmox VE.",
+            "cannot_connect": "No es pot connectar amb el servidor Proxmox VE",
+            "invalid_auth": "Autenticaci\u00f3 inv\u00e0lida",
+            "no_nodes_found": "No s'ha trobat cap node actiu al servidor Proxmox VE.",
+            "no_vmlxc_found": "No s'ha trobat cap contenidor LXC ni cap m\u00e0quina virtual al servidor Proxmox VE.",
+            "ssl_error": "Ha fallat la comprovaci\u00f3 SSL. Comprova la configuraci\u00f3 SSL"
         },
         "step": {
             "reauth_confirm": {
                 "data": {
-                    "password": "Contrasenya"
-                }
+                    "password": "Contrasenya",
+                    "realm": "Domini",
+                    "token_id": "ID del token"
+                },
+                "data_description": {
+                    "password": "Contrasenya de l'usuari",
+                    "realm": "Especifica el domini d'autenticaci\u00f3",
+                    "token_id": "Nom que s'ha donat al token d'API",
+                    "token_value": "Secret generat per al token d'API"
+                },
+                "description": "La connexi\u00f3 amb el servidor Proxmox VE requereix tornar a autenticar-se. Actualitza les credencials per continuar.",
+                "title": "Reautenticaci\u00f3 de la integraci\u00f3 de Proxmox VE"
             },
             "reconfigure": {
                 "data": {
                     "host": "Amfitri\u00f3",
                     "port": "Port",
+                    "token": "Utilitza un token d'API",
                     "username": "Nom d'usuari",
                     "verify_ssl": "Verifica el certificat SSL"
-                }
+                },
+                "data_description": {
+                    "auth_method": "Selecciona el prove\u00efdor d'autenticaci\u00f3 del servidor Proxmox VE",
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP del servidor Proxmox VE",
+                    "port": "Port del servidor Proxmox VE (per defecte: 8006)",
+                    "token": "Activa-ho per utilitzar un token d'API o deixa-ho desactivat per autenticar-te amb una contrasenya",
+                    "username": "Nom d'usuari del servidor Proxmox VE",
+                    "verify_ssl": "Si s'han de verificar els certificats SSL. Desactiva-ho nom\u00e9s si tens un certificat autosignat"
+                },
+                "description": "Utilitza el formulari seg\u00fcent per reconfigurar la connexi\u00f3 amb el servidor Proxmox VE.",
+                "title": "Reconfigura la integraci\u00f3 de Proxmox VE"
             },
             "reconfigure_auth": {
                 "data": {
-                    "password": "Contrasenya"
-                }
+                    "password": "Contrasenya",
+                    "realm": "Domini",
+                    "token_id": "ID del token"
+                },
+                "data_description": {
+                    "password": "Contrasenya de l'usuari",
+                    "realm": "Especifica el domini d'autenticaci\u00f3",
+                    "token_id": "Nom que s'ha donat al token d'API",
+                    "token_value": "Secret generat per al token d'API"
+                },
+                "description": "Introdueix les credencials per autenticar-te amb Proxmox VE.",
+                "title": "Credencials de Proxmox VE"
             },
             "user": {
                 "data": {
                     "host": "Amfitri\u00f3",
                     "port": "Port",
+                    "token": "Utilitza un token d'API",
                     "username": "Nom d'usuari",
                     "verify_ssl": "Verifica el certificat SSL"
-                }
+                },
+                "data_description": {
+                    "auth_method": "Selecciona el prove\u00efdor d'autenticaci\u00f3 del servidor Proxmox VE",
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP del servidor Proxmox VE",
+                    "port": "Port del servidor Proxmox VE (per defecte: 8006)",
+                    "token": "Activa-ho per utilitzar un token d'API o deixa-ho desactivat per autenticar-te amb una contrasenya",
+                    "username": "Nom d'usuari del servidor Proxmox VE",
+                    "verify_ssl": "Si s'han de verificar els certificats SSL. Desactiva-ho nom\u00e9s si tens un certificat autosignat"
+                },
+                "description": "Introdueix les dades del servidor Proxmox VE per configurar la integraci\u00f3.",
+                "title": "Connexi\u00f3 amb Proxmox VE"
             },
             "user_auth": {
                 "data": {
-                    "password": "Contrasenya"
-                }
+                    "password": "Contrasenya",
+                    "realm": "Domini",
+                    "token_id": "ID del token"
+                },
+                "data_description": {
+                    "password": "Contrasenya de l'usuari",
+                    "realm": "Especifica el domini d'autenticaci\u00f3",
+                    "token_id": "Nom que s'ha donat al token d'API",
+                    "token_value": "Secret generat per al token d'API"
+                },
+                "description": "Introdueix les credencials per autenticar-te amb Proxmox VE.",
+                "title": "Credencials de Proxmox VE"
             }
         }
     },
     "entity": {
         "binary_sensor": {
+            "node_backup_status": {
+                "name": "Estat de la c\u00f2pia de seguretat"
+            },
             "status": {
                 "name": "Estat"
+            },
+            "storage_active": {
+                "name": "Emmagatzematge actiu"
+            },
+            "storage_enabled": {
+                "name": "Emmagatzematge activat"
+            },
+            "storage_shared": {
+                "name": "Emmagatzematge compartit",
+                "state": {
+                    "off": "No compartit"
+                }
+            }
+        },
+        "button": {
+            "hibernate": {
+                "name": "Susp\u00e8n"
+            },
+            "pause": {
+                "name": "Pausa"
+            },
+            "resume": {
+                "name": "Repr\u00e8n"
+            },
+            "shutdown": {
+                "name": "Apaga"
+            },
+            "start_all": {
+                "name": "Inicia-ho tot"
+            },
+            "suspend_all": {
+                "name": "Susp\u00e8n-ho tot"
+            }
+        },
+        "sensor": {
+            "container_disk": {
+                "name": "\u00das del disc"
+            },
+            "container_max_cpu": {
+                "name": "CPU m\u00e0xima"
+            },
+            "container_max_disk": {
+                "name": "\u00das m\u00e0xim del disc"
+            },
+            "container_max_memory": {
+                "name": "\u00das m\u00e0xim de mem\u00f2ria"
+            },
+            "container_memory_percentage": {
+                "name": "Percentatge d'\u00fas de mem\u00f2ria"
+            },
+            "container_netin": {
+                "name": "Xarxa entrant"
+            },
+            "container_netout": {
+                "name": "Xarxa sortint"
+            },
+            "node_backup_duration": {
+                "name": "Durada de la c\u00f2pia de seguretat"
+            },
+            "node_backup_last_backup": {
+                "name": "\u00daltima c\u00f2pia de seguretat"
+            },
+            "node_disk": {
+                "name": "\u00das del disc"
+            },
+            "node_max_cpu": {
+                "name": "CPU m\u00e0xima"
+            },
+            "node_max_disk": {
+                "name": "\u00das m\u00e0xim del disc"
+            },
+            "node_max_memory": {
+                "name": "\u00das m\u00e0xim de mem\u00f2ria"
+            },
+            "node_memory_percentage": {
+                "name": "Percentatge d'\u00fas de mem\u00f2ria"
+            },
+            "storage_total": {
+                "name": "Espai total"
+            },
+            "storage_used": {
+                "name": "Espai utilitzat"
+            },
+            "storage_used_percentage": {
+                "name": "Percentatge d'\u00fas de l'emmagatzematge"
+            },
+            "vm_disk": {
+                "name": "\u00das del disc"
+            },
+            "vm_max_cpu": {
+                "name": "CPU m\u00e0xima"
+            },
+            "vm_max_disk": {
+                "name": "\u00das m\u00e0xim del disc"
+            },
+            "vm_max_memory": {
+                "name": "\u00das m\u00e0xim de mem\u00f2ria"
+            },
+            "vm_memory_percentage": {
+                "name": "Percentatge d'\u00fas de mem\u00f2ria"
+            },
+            "vm_netin": {
+                "name": "Xarxa entrant"
+            },
+            "vm_netout": {
+                "name": "Xarxa sortint"
+            }
+        },
+        "update": {
+            "node_update": {
+                "name": "Actualitzaci\u00f3 de programari"
+            }
+        }
+    },
+    "exceptions": {
+        "api_error_details": {
+            "message": "S'ha produ\u00eft un error en comunicar-se amb la inst\u00e0ncia de Proxmox VE."
+        },
+        "cannot_connect": {
+            "message": "S'ha produ\u00eft un error en intentar connectar amb la inst\u00e0ncia de Proxmox VE."
+        },
+        "invalid_auth": {
+            "message": "S'ha produ\u00eft un error en intentar autenticar-se."
+        },
+        "permissions_error": {
+            "message": "No s'han pogut obtenir els permisos de Proxmox VE. Comprova les credencials i torna-ho a provar."
+        },
+        "ssl_error": {
+            "message": "S'ha produ\u00eft un error SSL."
+        },
+        "timeout_connect": {
+            "message": "S'ha esgotat el temps d'espera en intentar connectar amb la inst\u00e0ncia de Proxmox VE."
+        }
+    },
+    "selector": {
+        "auth_method": {
+            "options": {
+                "other": "Utilitza un altre domini (s'especifica al pas seg\u00fcent)",
+                "pam": "Usuari de Linux - autenticaci\u00f3 est\u00e0ndard PAM",
+                "pve": "Usuari de Proxmox - servidor d'autenticaci\u00f3 de Proxmox VE"
             }
         }
     }

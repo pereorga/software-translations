@@ -2,13 +2,20 @@
     "config": {
         "abort": {
             "already_configured": "El compte ja est\u00e0 configurat",
+            "missing_amc_scope": "Les API `Authentication API` i `Automower Connect API` no estan connectades a la teva aplicaci\u00f3 del Husqvarna Developer Portal.",
             "missing_configuration": "El component no est\u00e0 configurat. Mira'n la documentaci\u00f3.",
-            "unknown": "Error inesperat"
+            "no_mower_connected": "No hi ha cap tallagespa connectat a aquest compte.",
+            "unknown": "Error inesperat",
+            "wrong_account": "Nom\u00e9s pots tornar a autenticar aquesta entrada amb el mateix compte de Husqvarna."
         },
         "create_entry": {
             "default": "Autenticaci\u00f3 exitosa"
         },
         "step": {
+            "missing_scope": {
+                "description": "Per treure el m\u00e0xim profit d'aquesta integraci\u00f3, cal que les API `Authentication API` i `Automower Connect API` estiguin connectades. Assegura't que totes dues estiguin connectades al teu compte del [Husqvarna Developer Portal]({application_url}).",
+                "title": "Al teu compte li falten algunes connexions d'API"
+            },
             "pick_implementation": {
                 "data": {
                     "implementation": "Credencials d'aplicaci\u00f3"
@@ -19,8 +26,14 @@
                 "title": "Selecciona el m\u00e8tode d'autenticaci\u00f3"
             },
             "reauth_confirm": {
+                "description": "La integraci\u00f3 Husqvarna Automower ha de tornar a autenticar el teu compte",
                 "title": "L'autenticaci\u00f3 de {name} ha caducat"
             }
+        }
+    },
+    "device": {
+        "my_lawn": {
+            "name": "La meva gespa"
         }
     },
     "entity": {
@@ -29,71 +42,206 @@
                 "name": "Sortint de la base"
             }
         },
+        "button": {
+            "confirm_error": {
+                "name": "Confirma l'error"
+            },
+            "reset_cutting_blade_usage_time": {
+                "name": "Restableix el temps d'\u00fas de la fulla de tall"
+            }
+        },
         "event": {
             "message": {
                 "state_attributes": {
                     "event_type": {
                         "state": {
+                            "accessory_power_problem": "Problema d'alimentaci\u00f3 de l'accessori",
+                            "alarm_mower_in_motion": "Alarma! Tallagespa en moviment",
+                            "alarm_mower_lifted": "Alarma! Tallagespa aixecat",
+                            "alarm_mower_stopped": "Alarma! Tallagespa aturat",
+                            "alarm_mower_switched_off": "Alarma! Tallagespa apagat",
+                            "alarm_mower_tilted": "Alarma! Tallagespa inclinat",
+                            "alarm_outside_geofence": "Alarma! Fora de la geotanca",
+                            "angular_sensor_problem": "Problema amb el sensor angular",
+                            "auxiliary_cutting_means_blocked": "Mitjans de tall auxiliars bloquejats",
+                            "battery_near_end_of_life": "Bateria a prop del final de la vida \u00fatil",
+                            "battery_needs_replacement": "Cal substituir la bateria",
+                            "battery_problem": "Problema amb la bateria",
+                            "battery_restriction_due_to_ambient_temperature": "Restricci\u00f3 de la bateria per la temperatura ambient",
+                            "bluetooth_communication_with_charging_station_failed": "Ha fallat la comunicaci\u00f3 Bluetooth amb la base de c\u00e0rrega",
+                            "bluetooth_settings_changed": "S'ha canviat la configuraci\u00f3 del Bluetooth",
+                            "boundary_wire_problem": "Problema amb el cable delimitador",
+                            "camera_lens_blocked": "Lent de la c\u00e0mera obstru\u00efda",
+                            "camera_lens_wet": "Lent de la c\u00e0mera mullada",
+                            "can_error": "Error CAN",
+                            "cellular_settings_changed": "S'ha canviat la configuraci\u00f3 de la xarxa m\u00f2bil",
+                            "charging_aborted": "C\u00e0rrega interrompuda",
                             "charging_current_too_high": "Corrent de c\u00e0rrega massa alt",
+                            "charging_station_blocked": "Base de c\u00e0rrega bloquejada",
+                            "charging_system_problem": "Problema amb el sistema de c\u00e0rrega",
+                            "chassis_collision": "Col\u00b7lisi\u00f3 del xass\u00eds",
+                            "collision_sensor_defect": "Defecte del sensor de col\u00b7lisi\u00f3",
+                            "collision_sensor_error": "Error del sensor de col\u00b7lisi\u00f3",
+                            "collision_sensor_problem_front": "Problema amb el sensor de col\u00b7lisi\u00f3 frontal",
+                            "collision_sensor_problem_rear": "Problema amb el sensor de col\u00b7lisi\u00f3 posterior",
+                            "com_board_not_available": "Placa de comunicacions no disponible",
+                            "communication_circuit_board_sw_must_be_updated": "Cal actualitzar el programari de la placa de comunicacions",
+                            "complex_working_area": "\u00c0rea de treball complexa",
+                            "connection_changed": "S'ha canviat la connexi\u00f3",
+                            "connection_not_changed": "NO s'ha canviat la connexi\u00f3",
+                            "connectivity_problem": "Problema de connectivitat",
+                            "connectivity_settings_restored": "S'ha restaurat la configuraci\u00f3 de connectivitat",
+                            "cutting_disc_lost": "Disc de tall perdut",
+                            "cutting_drive_motor_1_defect": "Defecte del motor 1 d'accionament del tall",
+                            "cutting_drive_motor_2_defect": "Defecte del motor 2 d'accionament del tall",
+                            "cutting_drive_motor_3_defect": "Defecte del motor 3 d'accionament del tall",
+                            "cutting_height_blocked": "Al\u00e7ada de tall bloquejada",
+                            "cutting_height_problem": "Problema amb l'al\u00e7ada de tall",
+                            "cutting_height_problem_curr": "Problema amb l'al\u00e7ada de tall, corrent",
+                            "cutting_height_problem_dir": "Problema amb l'al\u00e7ada de tall, direcci\u00f3",
+                            "cutting_height_problem_drive": "Problema amb l'al\u00e7ada de tall, accionament",
                             "cutting_motor_problem": "Problema amb el motor de tall",
                             "cutting_stopped_slope_too_steep": "Tall aturat - pendent massa pronunciat",
+                            "cutting_system_blocked": "Sistema de tall bloquejat",
                             "cutting_system_imbalance_warning": "Desequilibri del sistema de tall",
                             "cutting_system_major_imbalance": "Desequilibri important del sistema de tall",
+                            "destination_blocked": "Destinaci\u00f3 bloquejada",
+                            "destination_not_reachable": "Destinaci\u00f3 inaccessible",
+                            "difficult_finding_home": "Dificultat per trobar la base",
+                            "docking_sensor_defect": "Defecte del sensor d'acoblament",
                             "electronic_problem": "Problema electr\u00f2nic",
                             "empty_battery": "Bateria buida",
+                            "epos_accessory_missing": "Falta l'accessori EPOS",
                             "error": "Error",
                             "error_at_power_up": "Error en engegar",
                             "fatal_error": "Error fatal",
+                            "firmware_has_been_updated": "S'ha actualitzat el microprogramari",
+                            "folding_cutting_deck_sensor_defect": "Defecte del sensor de la plataforma de tall plegable",
+                            "folding_sensor_activated": "Sensor de plegament activat",
+                            "geofence_problem": "Problema amb la geotanca",
+                            "gps_navigation_problem": "Problema de navegaci\u00f3 GPS",
                             "guide_1_not_found": "No s'ha trobat la guia 1",
                             "guide_2_not_found": "No s'ha trobat la guia 2",
                             "guide_3_not_found": "No s'ha trobat la guia 3",
                             "guide_calibration_accomplished": "Calibraci\u00f3 de la guia realitzada",
                             "guide_calibration_failed": "Ha fallat la calibraci\u00f3 de la guia",
+                            "high_charging_power_loss": "P\u00e8rdua elevada de pot\u00e8ncia de c\u00e0rrega",
+                            "high_internal_power_loss": "P\u00e8rdua elevada de pot\u00e8ncia interna",
+                            "high_internal_temperature": "Temperatura interna elevada",
+                            "high_temperature_in_cutting_motor_center": "Temperatura elevada al motor de tall, central",
+                            "high_temperature_in_cutting_motor_left": "Temperatura elevada al motor de tall, esquerre",
+                            "high_temperature_in_cutting_motor_right": "Temperatura elevada al motor de tall, dret",
+                            "imbalanced_auxiliary_cutting_disc_detected": "S'ha detectat un desequilibri al disc de tall auxiliar",
+                            "internal_voltage_error": "Error de tensi\u00f3 interna",
+                            "invalid_battery_combination_invalid_combination_of_different_battery_types": "Combinaci\u00f3 de bateries inv\u00e0lida - Combinaci\u00f3 inv\u00e0lida de diferents tipus de bateria.",
+                            "invalid_software_configuration": "Configuraci\u00f3 del programari inv\u00e0lida",
+                            "invalid_sub_device_combination": "Combinaci\u00f3 de subdispositius inv\u00e0lida",
                             "invalid_system_configuration": "Configuraci\u00f3 del sistema inv\u00e0lida",
                             "left_brush_motor_overloaded": "Motor del raspall esquerre sobrecarregat",
+                            "lift_sensor_defect": "Defecte del sensor d'elevaci\u00f3",
+                            "lifted": "Aixecat",
+                            "lifted_in_link_arm": "Aixecat al bra\u00e7 d'enlla\u00e7",
+                            "limited_cutting_height_range": "Interval d'al\u00e7ada de tall limitat",
+                            "loop_sensor_defect": "Defecte del sensor del bucle",
+                            "loop_sensor_problem_front": "Problema amb el sensor frontal del bucle",
+                            "loop_sensor_problem_left": "Problema amb el sensor esquerre del bucle",
+                            "loop_sensor_problem_rear": "Problema amb el sensor posterior del bucle",
+                            "loop_sensor_problem_right": "Problema amb el sensor dret del bucle",
                             "low_battery": "Bateria baixa",
+                            "memory_circuit_problem": "Problema amb el circuit de mem\u00f2ria",
+                            "mower_installation_position_changed": "S'ha canviat la posici\u00f3 d'instal\u00b7laci\u00f3 del tallagespa",
+                            "mower_lifted": "Tallagespa aixecat",
+                            "mower_tilted": "Tallagespa inclinat",
+                            "multiple_reference_stations_detected": "S'han detectat diverses estacions de refer\u00e8ncia",
+                            "no_accurate_position_from_satellites": "Sense posici\u00f3 precisa dels sat\u00e8l\u00b7lits",
+                            "no_charging_station_signal": "Sense senyal de la base de c\u00e0rrega",
                             "no_confirmed_position": "Sense posici\u00f3 confirmada",
+                            "no_correction_data_available": "No hi ha dades de correcci\u00f3 disponibles",
                             "no_drive": "Sense conducci\u00f3",
                             "no_error": "Cap error",
+                            "no_loop_signal": "Sense senyal del bucle",
                             "no_power_in_charging_station": "Sense electricitat a la base de c\u00e0rrega",
                             "no_response_from_charger": "Sense resposta del carregador",
                             "off": "OFF",
+                            "outside_working_area": "Fora de l'\u00e0rea de treball",
+                            "partly_uncut_area": "\u00c0rea parcialment sense tallar",
+                            "pin_code_changed": "S'ha canviat el codi PIN",
                             "poor_signal_quality": "Qualitat del senyal dolenta",
+                            "poor_vision_performance": "Rendiment de visi\u00f3 deficient",
+                            "radar_problem": "Problema amb el radar",
+                            "reference_station_communication_problem": "Problema de comunicaci\u00f3 amb l'estaci\u00f3 de refer\u00e8ncia",
                             "right_brush_motor_overloaded": "Motor del raspall dret sobrecarregat",
+                            "safety_function_faulty": "Funci\u00f3 de seguretat defectuosa",
+                            "self_diagnostic_error": "Error d'autodiagn\u00f2stic",
                             "settings_restored": "S'ha restaurat la configuraci\u00f3",
                             "sim_card_locked": "Targeta SIM bloquejada",
                             "sim_card_not_found": "Targeta SIM no trobada",
                             "sim_card_requires_pin": "La targeta SIM necessita un PIN",
+                            "sitemap_changed": "S'ha canviat el mapa del terreny",
+                            "slipped_mower_has_slipped_situation_not_solved_with_moving_pattern": "Lliscament - El tallagespa ha relliscat. La situaci\u00f3 no s'ha resolt amb el patr\u00f3 de moviment",
                             "slope_too_steep": "Pendent massa pronunciat",
                             "sms_could_not_be_sent": "No s'ha pogut enviar l'SMS",
                             "stop_button_problem": "Problema amb el bot\u00f3 d'STOP",
                             "stopped": "Parat",
                             "stuck_in_charging_station": "Encallat a la base de c\u00e0rrega",
+                            "switch_cord_problem": "Problema amb el cable de l'interruptor",
                             "temporary_battery_problem": "Problema temporal de bateria",
                             "tilt_sensor_problem": "Problema amb el sensor d'inclinaci\u00f3",
                             "too_high_discharge_current": "Corrent de desc\u00e0rrega massa alt",
                             "too_high_internal_current": "Corrent intern massa alt",
                             "trapped": "Atrapat",
+                            "ultrasonic_problem": "Problema amb els ultrasons",
                             "ultrasonic_sensor_1_defect": "Defecte amb el sensor ultras\u00f2nic 1",
                             "ultrasonic_sensor_2_defect": "Defecte amb el sensor ultras\u00f2nic 2",
                             "ultrasonic_sensor_3_defect": "Defecte amb el sensor ultras\u00f2nic 3",
                             "ultrasonic_sensor_4_defect": "Defecte amb el sensor ultras\u00f2nic 4",
+                            "unexpected_cutting_height_adj": "Ajust inesperat de l'al\u00e7ada de tall",
                             "unexpected_error": "Error inesperat",
                             "upside_down": "Cap per avall",
+                            "vision_system_error": "Error del sistema de visi\u00f3",
+                            "vision_system_malfunction": "Mal funcionament del sistema de visi\u00f3",
+                            "wait_power_up": "Esperant l'engegada",
+                            "wait_updating": "Esperant l'actualitzaci\u00f3",
+                            "water_hose_found_in_working_area": "S'ha trobat una m\u00e0nega a l'\u00e0rea de treball",
                             "weak_gps_signal": "Senyal GPS d\u00e8bil",
-                            "wrong_pin_code": "Codi PIN incorrecte"
+                            "wheel_brush_motor_problem": "Problema amb el motor del raspall de les rodes",
+                            "wheel_drive_problem_left": "Problema amb la tracci\u00f3 de la roda esquerra",
+                            "wheel_drive_problem_rear_left": "Problema amb la tracci\u00f3 de la roda posterior esquerra",
+                            "wheel_drive_problem_rear_right": "Problema amb la tracci\u00f3 de la roda posterior dreta",
+                            "wheel_drive_problem_right": "Problema amb la tracci\u00f3 de la roda dreta",
+                            "wheel_motor_blocked_left": "Motor de la roda esquerra bloquejat",
+                            "wheel_motor_blocked_rear_left": "Motor de la roda posterior esquerra bloquejat",
+                            "wheel_motor_blocked_rear_right": "Motor de la roda posterior dreta bloquejat",
+                            "wheel_motor_blocked_right": "Motor de la roda dreta bloquejat",
+                            "wheel_motor_overloaded_left": "Motor de la roda esquerra sobrecarregat",
+                            "wheel_motor_overloaded_rear_left": "Motor de la roda posterior esquerra sobrecarregat",
+                            "wheel_motor_overloaded_rear_right": "Motor de la roda posterior dreta sobrecarregat",
+                            "wheel_motor_overloaded_right": "Motor de la roda dreta sobrecarregat",
+                            "wi_fi_settings_changed": "S'ha canviat la configuraci\u00f3 de la Wi-Fi",
+                            "work_area_not_valid": "\u00c0rea de treball no v\u00e0lida",
+                            "work_area_tampered": "\u00c0rea de treball manipulada",
+                            "wrong_loop_signal": "Senyal del bucle incorrecte",
+                            "wrong_pin_code": "Codi PIN incorrecte",
+                            "zone_generator_problem": "Problema amb el generador de zona"
                         }
                     },
                     "severity": {
                         "state": {
-                            "error": "Error"
+                            "error": "Error",
+                            "sw": "Programari"
                         }
                     }
                 }
             }
         },
+        "number": {
+            "cutting_height": {
+                "name": "Al\u00e7ada de tall"
+            }
+        },
         "select": {
             "headlight_mode": {
+                "name": "Mode dels fars",
                 "state": {
                     "always_off": "Sempre OFF",
                     "always_on": "Sempre ON",
@@ -103,63 +251,200 @@
             }
         },
         "sensor": {
+            "cutting_blade_usage_time": {
+                "name": "Temps d'\u00fas de la fulla de tall"
+            },
             "error": {
                 "state": {
+                    "accessory_power_problem": "Problema d'alimentaci\u00f3 de l'accessori",
+                    "alarm_mower_in_motion": "Alarma! Tallagespa en moviment",
+                    "alarm_mower_lifted": "Alarma! Tallagespa aixecat",
+                    "alarm_mower_stopped": "Alarma! Tallagespa aturat",
+                    "alarm_mower_switched_off": "Alarma! Tallagespa apagat",
+                    "alarm_mower_tilted": "Alarma! Tallagespa inclinat",
+                    "alarm_outside_geofence": "Alarma! Fora de la geotanca",
+                    "angular_sensor_problem": "Problema amb el sensor angular",
+                    "auxiliary_cutting_means_blocked": "Mitjans de tall auxiliars bloquejats",
+                    "battery_near_end_of_life": "Bateria a prop del final de la vida \u00fatil",
+                    "battery_needs_replacement": "Cal substituir la bateria",
+                    "battery_problem": "Problema amb la bateria",
+                    "battery_restriction_due_to_ambient_temperature": "Restricci\u00f3 de la bateria per la temperatura ambient",
+                    "bluetooth_communication_with_charging_station_failed": "Ha fallat la comunicaci\u00f3 Bluetooth amb la base de c\u00e0rrega",
+                    "bluetooth_settings_changed": "S'ha canviat la configuraci\u00f3 del Bluetooth",
+                    "boundary_wire_problem": "Problema amb el cable delimitador",
+                    "camera_lens_blocked": "Lent de la c\u00e0mera obstru\u00efda",
+                    "camera_lens_wet": "Lent de la c\u00e0mera mullada",
+                    "can_error": "Error CAN",
+                    "cellular_settings_changed": "S'ha canviat la configuraci\u00f3 de la xarxa m\u00f2bil",
+                    "charging_aborted": "C\u00e0rrega interrompuda",
                     "charging_current_too_high": "Corrent de c\u00e0rrega massa alt",
+                    "charging_station_blocked": "Base de c\u00e0rrega bloquejada",
+                    "charging_system_problem": "Problema amb el sistema de c\u00e0rrega",
+                    "chassis_collision": "Col\u00b7lisi\u00f3 del xass\u00eds",
+                    "collision_sensor_defect": "Defecte del sensor de col\u00b7lisi\u00f3",
+                    "collision_sensor_error": "Error del sensor de col\u00b7lisi\u00f3",
+                    "collision_sensor_problem_front": "Problema amb el sensor de col\u00b7lisi\u00f3 frontal",
+                    "collision_sensor_problem_rear": "Problema amb el sensor de col\u00b7lisi\u00f3 posterior",
+                    "com_board_not_available": "Placa de comunicacions no disponible",
+                    "communication_circuit_board_sw_must_be_updated": "Cal actualitzar el programari de la placa de comunicacions",
+                    "complex_working_area": "\u00c0rea de treball complexa",
+                    "connection_changed": "S'ha canviat la connexi\u00f3",
+                    "connection_not_changed": "NO s'ha canviat la connexi\u00f3",
+                    "connectivity_problem": "Problema de connectivitat",
+                    "connectivity_settings_restored": "S'ha restaurat la configuraci\u00f3 de connectivitat",
+                    "cutting_disc_lost": "Disc de tall perdut",
+                    "cutting_drive_motor_1_defect": "Defecte del motor 1 d'accionament del tall",
+                    "cutting_drive_motor_2_defect": "Defecte del motor 2 d'accionament del tall",
+                    "cutting_drive_motor_3_defect": "Defecte del motor 3 d'accionament del tall",
+                    "cutting_height_blocked": "Al\u00e7ada de tall bloquejada",
+                    "cutting_height_problem": "Problema amb l'al\u00e7ada de tall",
+                    "cutting_height_problem_curr": "Problema amb l'al\u00e7ada de tall, corrent",
+                    "cutting_height_problem_dir": "Problema amb l'al\u00e7ada de tall, direcci\u00f3",
+                    "cutting_height_problem_drive": "Problema amb l'al\u00e7ada de tall, accionament",
                     "cutting_motor_problem": "Problema amb el motor de tall",
                     "cutting_stopped_slope_too_steep": "Tall aturat - pendent massa pronunciat",
+                    "cutting_system_blocked": "Sistema de tall bloquejat",
                     "cutting_system_imbalance_warning": "Desequilibri del sistema de tall",
                     "cutting_system_major_imbalance": "Desequilibri important del sistema de tall",
+                    "destination_blocked": "Destinaci\u00f3 bloquejada",
+                    "destination_not_reachable": "Destinaci\u00f3 inaccessible",
+                    "difficult_finding_home": "Dificultat per trobar la base",
+                    "docking_sensor_defect": "Defecte del sensor d'acoblament",
                     "electronic_problem": "Problema electr\u00f2nic",
                     "empty_battery": "Bateria buida",
+                    "epos_accessory_missing": "Falta l'accessori EPOS",
                     "error": "Error",
                     "error_at_power_up": "Error en engegar",
                     "fatal_error": "Error fatal",
+                    "firmware_has_been_updated": "S'ha actualitzat el microprogramari",
+                    "folding_cutting_deck_sensor_defect": "Defecte del sensor de la plataforma de tall plegable",
+                    "folding_sensor_activated": "Sensor de plegament activat",
+                    "geofence_problem": "Problema amb la geotanca",
+                    "gps_navigation_problem": "Problema de navegaci\u00f3 GPS",
                     "guide_1_not_found": "No s'ha trobat la guia 1",
                     "guide_2_not_found": "No s'ha trobat la guia 2",
                     "guide_3_not_found": "No s'ha trobat la guia 3",
                     "guide_calibration_accomplished": "Calibraci\u00f3 de la guia realitzada",
                     "guide_calibration_failed": "Ha fallat la calibraci\u00f3 de la guia",
+                    "high_charging_power_loss": "P\u00e8rdua elevada de pot\u00e8ncia de c\u00e0rrega",
+                    "high_internal_power_loss": "P\u00e8rdua elevada de pot\u00e8ncia interna",
+                    "high_internal_temperature": "Temperatura interna elevada",
+                    "high_temperature_in_cutting_motor_center": "Temperatura elevada al motor de tall, central",
+                    "high_temperature_in_cutting_motor_left": "Temperatura elevada al motor de tall, esquerre",
+                    "high_temperature_in_cutting_motor_right": "Temperatura elevada al motor de tall, dret",
+                    "imbalanced_auxiliary_cutting_disc_detected": "S'ha detectat un desequilibri al disc de tall auxiliar",
+                    "internal_voltage_error": "Error de tensi\u00f3 interna",
+                    "invalid_battery_combination_invalid_combination_of_different_battery_types": "Combinaci\u00f3 de bateries inv\u00e0lida - Combinaci\u00f3 inv\u00e0lida de diferents tipus de bateria.",
+                    "invalid_software_configuration": "Configuraci\u00f3 del programari inv\u00e0lida",
+                    "invalid_sub_device_combination": "Combinaci\u00f3 de subdispositius inv\u00e0lida",
                     "invalid_system_configuration": "Configuraci\u00f3 del sistema inv\u00e0lida",
                     "left_brush_motor_overloaded": "Motor del raspall esquerre sobrecarregat",
+                    "lift_sensor_defect": "Defecte del sensor d'elevaci\u00f3",
+                    "lifted": "Aixecat",
+                    "lifted_in_link_arm": "Aixecat al bra\u00e7 d'enlla\u00e7",
+                    "limited_cutting_height_range": "Interval d'al\u00e7ada de tall limitat",
+                    "loop_sensor_defect": "Defecte del sensor del bucle",
+                    "loop_sensor_problem_front": "Problema amb el sensor frontal del bucle",
+                    "loop_sensor_problem_left": "Problema amb el sensor esquerre del bucle",
+                    "loop_sensor_problem_rear": "Problema amb el sensor posterior del bucle",
+                    "loop_sensor_problem_right": "Problema amb el sensor dret del bucle",
                     "low_battery": "Bateria baixa",
+                    "memory_circuit_problem": "Problema amb el circuit de mem\u00f2ria",
+                    "mower_installation_position_changed": "S'ha canviat la posici\u00f3 d'instal\u00b7laci\u00f3 del tallagespa",
+                    "mower_lifted": "Tallagespa aixecat",
+                    "mower_tilted": "Tallagespa inclinat",
+                    "multiple_reference_stations_detected": "S'han detectat diverses estacions de refer\u00e8ncia",
+                    "no_accurate_position_from_satellites": "Sense posici\u00f3 precisa dels sat\u00e8l\u00b7lits",
+                    "no_charging_station_signal": "Sense senyal de la base de c\u00e0rrega",
                     "no_confirmed_position": "Sense posici\u00f3 confirmada",
+                    "no_correction_data_available": "No hi ha dades de correcci\u00f3 disponibles",
                     "no_drive": "Sense conducci\u00f3",
                     "no_error": "Cap error",
+                    "no_loop_signal": "Sense senyal del bucle",
                     "no_power_in_charging_station": "Sense electricitat a la base de c\u00e0rrega",
                     "no_response_from_charger": "Sense resposta del carregador",
                     "off": "OFF",
+                    "outside_working_area": "Fora de l'\u00e0rea de treball",
+                    "partly_uncut_area": "\u00c0rea parcialment sense tallar",
+                    "pin_code_changed": "S'ha canviat el codi PIN",
                     "poor_signal_quality": "Qualitat del senyal dolenta",
+                    "poor_vision_performance": "Rendiment de visi\u00f3 deficient",
+                    "radar_problem": "Problema amb el radar",
+                    "reference_station_communication_problem": "Problema de comunicaci\u00f3 amb l'estaci\u00f3 de refer\u00e8ncia",
                     "right_brush_motor_overloaded": "Motor del raspall dret sobrecarregat",
+                    "safety_function_faulty": "Funci\u00f3 de seguretat defectuosa",
+                    "self_diagnostic_error": "Error d'autodiagn\u00f2stic",
                     "settings_restored": "S'ha restaurat la configuraci\u00f3",
                     "sim_card_locked": "Targeta SIM bloquejada",
                     "sim_card_not_found": "Targeta SIM no trobada",
                     "sim_card_requires_pin": "La targeta SIM necessita un PIN",
+                    "sitemap_changed": "S'ha canviat el mapa del terreny",
+                    "slipped_mower_has_slipped_situation_not_solved_with_moving_pattern": "Lliscament - El tallagespa ha relliscat. La situaci\u00f3 no s'ha resolt amb el patr\u00f3 de moviment",
                     "slope_too_steep": "Pendent massa pronunciat",
                     "sms_could_not_be_sent": "No s'ha pogut enviar l'SMS",
                     "stop_button_problem": "Problema amb el bot\u00f3 d'STOP",
                     "stopped": "Parat",
                     "stuck_in_charging_station": "Encallat a la base de c\u00e0rrega",
+                    "switch_cord_problem": "Problema amb el cable de l'interruptor",
                     "temporary_battery_problem": "Problema temporal de bateria",
                     "tilt_sensor_problem": "Problema amb el sensor d'inclinaci\u00f3",
                     "too_high_discharge_current": "Corrent de desc\u00e0rrega massa alt",
                     "too_high_internal_current": "Corrent intern massa alt",
                     "trapped": "Atrapat",
+                    "ultrasonic_problem": "Problema amb els ultrasons",
                     "ultrasonic_sensor_1_defect": "Defecte amb el sensor ultras\u00f2nic 1",
                     "ultrasonic_sensor_2_defect": "Defecte amb el sensor ultras\u00f2nic 2",
                     "ultrasonic_sensor_3_defect": "Defecte amb el sensor ultras\u00f2nic 3",
                     "ultrasonic_sensor_4_defect": "Defecte amb el sensor ultras\u00f2nic 4",
+                    "unexpected_cutting_height_adj": "Ajust inesperat de l'al\u00e7ada de tall",
                     "unexpected_error": "Error inesperat",
                     "upside_down": "Cap per avall",
+                    "vision_system_error": "Error del sistema de visi\u00f3",
+                    "vision_system_malfunction": "Mal funcionament del sistema de visi\u00f3",
+                    "wait_power_up": "Esperant l'engegada",
+                    "wait_updating": "Esperant l'actualitzaci\u00f3",
+                    "water_hose_found_in_working_area": "S'ha trobat una m\u00e0nega a l'\u00e0rea de treball",
                     "weak_gps_signal": "Senyal GPS d\u00e8bil",
-                    "wrong_pin_code": "Codi PIN incorrecte"
+                    "wheel_brush_motor_problem": "Problema amb el motor del raspall de les rodes",
+                    "wheel_drive_problem_left": "Problema amb la tracci\u00f3 de la roda esquerra",
+                    "wheel_drive_problem_rear_left": "Problema amb la tracci\u00f3 de la roda posterior esquerra",
+                    "wheel_drive_problem_rear_right": "Problema amb la tracci\u00f3 de la roda posterior dreta",
+                    "wheel_drive_problem_right": "Problema amb la tracci\u00f3 de la roda dreta",
+                    "wheel_motor_blocked_left": "Motor de la roda esquerra bloquejat",
+                    "wheel_motor_blocked_rear_left": "Motor de la roda posterior esquerra bloquejat",
+                    "wheel_motor_blocked_rear_right": "Motor de la roda posterior dreta bloquejat",
+                    "wheel_motor_blocked_right": "Motor de la roda dreta bloquejat",
+                    "wheel_motor_overloaded_left": "Motor de la roda esquerra sobrecarregat",
+                    "wheel_motor_overloaded_rear_left": "Motor de la roda posterior esquerra sobrecarregat",
+                    "wheel_motor_overloaded_rear_right": "Motor de la roda posterior dreta sobrecarregat",
+                    "wheel_motor_overloaded_right": "Motor de la roda dreta sobrecarregat",
+                    "wi_fi_settings_changed": "S'ha canviat la configuraci\u00f3 de la Wi-Fi",
+                    "work_area_not_valid": "\u00c0rea de treball no v\u00e0lida",
+                    "work_area_tampered": "\u00c0rea de treball manipulada",
+                    "wrong_loop_signal": "Senyal del bucle incorrecte",
+                    "wrong_pin_code": "Codi PIN incorrecte",
+                    "zone_generator_problem": "Problema amb el generador de zona"
+                }
+            },
+            "inactive_reason": {
+                "name": "Motiu d'inactivitat",
+                "state": {
+                    "none": "Sense inactivitat",
+                    "planning": "Planificant",
+                    "searching_for_satellites": "Cercant sat\u00e8l\u00b7lits"
                 }
             },
             "mode": {
                 "name": "Mode",
                 "state": {
-                    "demo": "Demostraci\u00f3"
+                    "demo": "Demostraci\u00f3",
+                    "main_area": "\u00c0rea principal",
+                    "poi": "Punt d'inter\u00e8s",
+                    "secondary_area": "\u00c0rea secund\u00e0ria"
                 }
+            },
+            "next_start_timestamp": {
+                "name": "Pr\u00f2xima engegada"
             },
             "number_of_charging_cycles": {
                 "name": "Nombre de cicles de c\u00e0rrega"
@@ -167,21 +452,32 @@
             "number_of_collisions": {
                 "name": "Nombre de col\u00b7lisions"
             },
+            "remaining_charging_time": {
+                "name": "Temps de c\u00e0rrega restant"
+            },
             "restricted_reason": {
                 "name": "Motiu restringit",
                 "state": {
                     "all_work_areas_completed": "Totes les \u00e0rees de treball finalitzades",
+                    "amazon_alexa": "Amazon Alexa",
                     "daily_limit": "L\u00edmit diari",
+                    "developer_portal": "Developer Portal",
                     "external": "Extern",
                     "fota": "Actualitzaci\u00f3 remota del microprogramari en execuci\u00f3",
                     "frost": "Gelada",
+                    "gardena_smart_system": "Gardena Smart System",
                     "google_assistant": "Google Assistant",
                     "home_assistant": "Home Assistant",
                     "ifttt": "IFTTT",
+                    "ifttt_applets": "Applets d'IFTTT",
+                    "ifttt_calendar_connection": "Connexi\u00f3 de calendari d'IFTTT",
                     "none": "Sense restriccions",
                     "not_applicable": "No aplicable",
                     "park_override": "Sobreescriptura d'aparcament",
                     "sensor": "Temporitzador meteorol\u00f2gic",
+                    "smart_routine": "Rutina intel\u00b7ligent gen\u00e8rica",
+                    "smart_routine_rain_guard": "Protecci\u00f3 contra la pluja",
+                    "smart_routine_wildlife_protection": "Protecci\u00f3 de la fauna",
                     "week_schedule": "Programaci\u00f3 setmanal"
                 }
             },
@@ -199,10 +495,38 @@
             },
             "total_searching_time": {
                 "name": "Temps total de cerca"
+            },
+            "work_area": {
+                "name": "\u00c0rea de treball",
+                "state": {
+                    "no_work_area_active": "Cap \u00e0rea de treball activa"
+                },
+                "state_attributes": {
+                    "work_area_id_assignment": {
+                        "name": "Assignaci\u00f3 d'ID de les \u00e0rees de treball"
+                    }
+                }
+            },
+            "work_area_last_time_completed": {
+                "name": "\u00daltima finalitzaci\u00f3"
+            },
+            "work_area_progress": {
+                "name": "Progressi\u00f3"
+            }
+        },
+        "switch": {
+            "enable_schedule": {
+                "name": "Activa la programaci\u00f3"
+            },
+            "stay_out_zones": {
+                "name": "Evita {stay_out_zone}"
             }
         }
     },
     "exceptions": {
+        "command_send_failed": {
+            "message": "No s'ha pogut enviar l'ordre: {exception}"
+        },
         "work_area_not_existing": {
             "message": "L'\u00e0rea de treball seleccionada no existeix."
         },
@@ -220,11 +544,17 @@
     },
     "services": {
         "override_schedule": {
+            "description": "Fa que el tallagespa segui o s'aparqui durant un temps determinat i sobreescriu totes les programacions.",
             "fields": {
                 "duration": {
                     "name": "Durada"
+                },
+                "override_mode": {
+                    "description": "Amb quina acci\u00f3 s'ha de sobreescriure la programaci\u00f3.",
+                    "name": "Mode de sobreescriptura"
                 }
-            }
+            },
+            "name": "Sobreescriu la programaci\u00f3"
         },
         "override_schedule_work_area": {
             "fields": {

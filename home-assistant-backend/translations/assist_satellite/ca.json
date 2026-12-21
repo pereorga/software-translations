@@ -7,6 +7,7 @@
     },
     "conditions": {
         "is_idle": {
+            "description": "Comprova si un o m\u00e9s sat\u00e8l\u00b7lits d'Assist estan inactius.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -14,9 +15,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El sat\u00e8l\u00b7lit est\u00e0 inactiu"
         },
         "is_listening": {
+            "description": "Comprova si un o m\u00e9s sat\u00e8l\u00b7lits d'Assist estan escoltant.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -24,9 +27,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El sat\u00e8l\u00b7lit est\u00e0 escoltant"
         },
         "is_processing": {
+            "description": "Comprova si un o m\u00e9s sat\u00e8l\u00b7lits d'Assist estan processant.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -34,9 +39,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El sat\u00e8l\u00b7lit est\u00e0 processant"
         },
         "is_responding": {
+            "description": "Comprova si un o m\u00e9s sat\u00e8l\u00b7lits d'Assist estan responent.",
             "fields": {
                 "behavior": {
                     "name": "Es continua si"
@@ -44,19 +51,114 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El sat\u00e8l\u00b7lit est\u00e0 responent"
         }
     },
     "entity_component": {
         "_": {
+            "name": "Sat\u00e8l\u00b7lit d'Assist",
             "state": {
                 "idle": "Inactiu",
-                "listening": "Escoltant"
+                "listening": "Escoltant",
+                "processing": "Processant",
+                "responding": "Responent"
             }
         }
     },
+    "exceptions": {
+        "builtin_agent_start_conversation_not_supported": {
+            "message": "L'agent de conversa integrat no permet iniciar converses."
+        },
+        "invalid_entity_id": {
+            "message": "ID d'entitat de sat\u00e8l\u00b7lit d'Assist no v\u00e0lid: {entity_id}."
+        },
+        "no_answer": {
+            "message": "No s'ha rebut cap resposta del sat\u00e8l\u00b7lit."
+        },
+        "tts_engine_not_found": {
+            "message": "No s'ha trobat el motor de text-a-veu {engine}."
+        }
+    },
+    "selector": {
+        "answers": {
+            "fields": {
+                "id": "ID de la resposta"
+            }
+        }
+    },
+    "services": {
+        "announce": {
+            "description": "Fa que un sat\u00e8l\u00b7lit d'Assist anunci\u00ef un missatge.",
+            "fields": {
+                "media_id": {
+                    "description": "ID del contingut multim\u00e8dia que s'anunciar\u00e0 en lloc d'utilitzar text-a-veu.",
+                    "name": "ID del contingut multim\u00e8dia"
+                },
+                "message": {
+                    "description": "Missatge que s'anunciar\u00e0."
+                },
+                "preannounce": {
+                    "description": "Reprodueix un so abans de l'anunci.",
+                    "name": "Av\u00eds previ"
+                },
+                "preannounce_media_id": {
+                    "description": "ID del contingut multim\u00e8dia personalitzat que es reproduir\u00e0 abans de l'anunci.",
+                    "name": "ID del contingut multim\u00e8dia de l'av\u00eds previ"
+                }
+            },
+            "name": "Anuncia des del sat\u00e8l\u00b7lit"
+        },
+        "ask_question": {
+            "description": "Fa que un sat\u00e8l\u00b7lit d'Assist formuli una pregunta i obtingui la resposta de l'usuari.",
+            "fields": {
+                "answers": {
+                    "description": "Respostes possibles a la pregunta.",
+                    "name": "Respostes"
+                },
+                "entity_id": {
+                    "description": "Entitat de sat\u00e8l\u00b7lit d'Assist on es far\u00e0 la pregunta."
+                },
+                "question": {
+                    "description": "Pregunta que es far\u00e0."
+                },
+                "question_media_id": {
+                    "description": "ID del contingut multim\u00e8dia de la pregunta que s'utilitzar\u00e0 en lloc del text-a-veu.",
+                    "name": "ID del contingut multim\u00e8dia de la pregunta"
+                }
+            },
+            "name": "Fes una pregunta des del sat\u00e8l\u00b7lit"
+        },
+        "start_conversation": {
+            "description": "Inicia una conversa des d'un sat\u00e8l\u00b7lit d'Assist.",
+            "fields": {
+                "extra_system_prompt": {
+                    "description": "Proporciona informaci\u00f3 de context a la IA sobre la sol\u00b7licitud.",
+                    "name": "Indicaci\u00f3 addicional del sistema"
+                },
+                "preannounce": {
+                    "description": "Reprodueix un so abans del missatge o contingut multim\u00e8dia inicial.",
+                    "name": "Av\u00eds previ"
+                },
+                "preannounce_media_id": {
+                    "description": "ID del contingut multim\u00e8dia personalitzat que es reproduir\u00e0 abans del missatge o contingut multim\u00e8dia inicial.",
+                    "name": "ID del contingut multim\u00e8dia de l'av\u00eds previ"
+                },
+                "start_media_id": {
+                    "description": "ID del contingut multim\u00e8dia amb qu\u00e8 es comen\u00e7ar\u00e0 en lloc d'utilitzar text-a-veu.",
+                    "name": "ID del contingut multim\u00e8dia"
+                },
+                "start_message": {
+                    "description": "Missatge amb qu\u00e8 es comen\u00e7ar\u00e0."
+                }
+            },
+            "name": "Inicia una conversa des del sat\u00e8l\u00b7lit"
+        }
+    },
+    "title": "Sat\u00e8l\u00b7lit d'Assist",
     "triggers": {
         "idle": {
+            "description": "Es dispara quan un o m\u00e9s sat\u00e8l\u00b7lits d'Assist passen a estar inactius despr\u00e9s d'haver processat una ordre.",
             "fields": {
                 "behavior": {
                     "name": "Dispara quan"
@@ -64,9 +166,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El sat\u00e8l\u00b7lit ha quedat inactiu"
         },
         "listening": {
+            "description": "Es dispara quan un o m\u00e9s sat\u00e8l\u00b7lits d'Assist comencen a escoltar una ordre d'alg\u00fa.",
             "fields": {
                 "behavior": {
                     "name": "Dispara quan"
@@ -74,9 +178,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El sat\u00e8l\u00b7lit ha comen\u00e7at a escoltar"
         },
         "processing": {
+            "description": "Es dispara quan un o m\u00e9s sat\u00e8l\u00b7lits d'Assist comencen a processar una ordre despr\u00e9s d'haver-la sentit.",
             "fields": {
                 "behavior": {
                     "name": "Dispara quan"
@@ -84,9 +190,11 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El sat\u00e8l\u00b7lit ha comen\u00e7at a processar"
         },
         "responding": {
+            "description": "Es dispara quan un o m\u00e9s sat\u00e8l\u00b7lits d'Assist comencen a respondre a una ordre despr\u00e9s d'haver-la processat, o comencen a anunciar alguna cosa.",
             "fields": {
                 "behavior": {
                     "name": "Dispara quan"
@@ -94,7 +202,8 @@
                 "for": {
                     "name": "Durant almenys"
                 }
-            }
+            },
+            "name": "El sat\u00e8l\u00b7lit ha comen\u00e7at a respondre"
         }
     }
 }

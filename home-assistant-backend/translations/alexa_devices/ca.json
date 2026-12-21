@@ -1,6 +1,10 @@
 {
     "common": {
-        "data_code": "Contrasenya d'un sol \u00fas (codi OTP)"
+        "data_code": "Contrasenya d'un sol \u00fas (codi OTP)",
+        "data_description_code": "La contrasenya d'un sol \u00fas per iniciar la sessi\u00f3 al teu compte. Actualment, nom\u00e9s s'admeten tokens d'aplicacions OTP.",
+        "data_description_password": "La contrasenya del teu compte d'Amazon.",
+        "data_description_username": "L'adre\u00e7a electr\u00f2nica del teu compte d'Amazon.",
+        "device_id_description": "L'ID del dispositiu al qual s'enviar\u00e0 l'ordre."
     },
     "config": {
         "abort": {
@@ -11,21 +15,33 @@
         },
         "error": {
             "cannot_connect": "Ha fallat la connexi\u00f3",
+            "cannot_retrieve_data": "No s'han pogut obtenir les dades d'Amazon. Torna-ho a provar m\u00e9s tard.",
             "invalid_auth": "Autenticaci\u00f3 inv\u00e0lida",
             "unknown": "Error inesperat"
         },
         "flow_title": "{username}",
+        "progress": {
+            "login": "S'est\u00e0 iniciant la sessi\u00f3 i s'estan cercant dispositius Alexa. Aix\u00f2 pot trigar uns quants minuts si tens molts dispositius vinculats al teu compte d'Amazon."
+        },
         "step": {
             "reauth_confirm": {
                 "data": {
                     "code": "Contrasenya d'un sol \u00fas (codi OTP)",
                     "password": "Contrasenya"
+                },
+                "data_description": {
+                    "code": "La contrasenya d'un sol \u00fas per iniciar la sessi\u00f3 al teu compte. Actualment, nom\u00e9s s'admeten tokens d'aplicacions OTP.",
+                    "password": "La contrasenya del teu compte d'Amazon."
                 }
             },
             "reconfigure": {
                 "data": {
                     "code": "Contrasenya d'un sol \u00fas (codi OTP)",
                     "password": "Contrasenya"
+                },
+                "data_description": {
+                    "code": "La contrasenya d'un sol \u00fas per iniciar la sessi\u00f3 al teu compte. Actualment, nom\u00e9s s'admeten tokens d'aplicacions OTP.",
+                    "password": "La contrasenya del teu compte d'Amazon."
                 }
             },
             "user": {
@@ -33,6 +49,229 @@
                     "code": "Contrasenya d'un sol \u00fas (codi OTP)",
                     "password": "Contrasenya",
                     "username": "Nom d'usuari"
+                },
+                "data_description": {
+                    "code": "La contrasenya d'un sol \u00fas per iniciar la sessi\u00f3 al teu compte. Actualment, nom\u00e9s s'admeten tokens d'aplicacions OTP.",
+                    "password": "La contrasenya del teu compte d'Amazon.",
+                    "username": "L'adre\u00e7a electr\u00f2nica del teu compte d'Amazon."
+                }
+            }
+        }
+    },
+    "entity": {
+        "climate": {
+            "thermostat": {
+                "state_attributes": {
+                    "fan_mode": {
+                        "state": {
+                            "auto": "Auto",
+                            "circulate": "Circulaci\u00f3",
+                            "on": "ON"
+                        }
+                    }
+                }
+            }
+        },
+        "event": {
+            "voice_event": {
+                "name": "Esdeveniment de veu"
+            }
+        },
+        "notify": {
+            "announce": {
+                "name": "Anunci"
+            }
+        },
+        "number": {
+            "active_brightness": {
+                "name": "Brillantor activa"
+            },
+            "inactive_brightness": {
+                "name": "Brillantor inactiva"
+            }
+        },
+        "select": {
+            "default_device": {
+                "name": "Dispositiu per defecte"
+            },
+            "dropin": {
+                "name": "Drop In",
+                "state": {
+                    "all": "Permet Drop In de tothom",
+                    "home": "Permet Drop In dels membres de la llar",
+                    "off": "No permetis Drop In"
+                }
+            }
+        },
+        "sensor": {
+            "alarm": {
+                "name": "Propera alarma"
+            },
+            "reminder": {
+                "name": "Proper recordatori"
+            },
+            "timer": {
+                "name": "Proper temporitzador"
+            },
+            "voc_index": {
+                "name": "\u00cdndex de compostos org\u00e0nics vol\u00e0tils"
+            }
+        },
+        "switch": {
+            "announcements": {
+                "name": "Anuncis"
+            },
+            "aqm_led": {
+                "name": "Indicador LED"
+            },
+            "communications": {
+                "name": "Comunicacions"
+            }
+        },
+        "todo": {
+            "shop": {
+                "name": "Llista de compres"
+            },
+            "todo": {
+                "name": "Llista de tasques"
+            }
+        }
+    },
+    "exceptions": {
+        "cannot_connect_with_error": {
+            "message": "Error en connectar: {error}"
+        },
+        "cannot_retrieve_data_with_error": {
+            "message": "Error en obtenir les dades: {error}"
+        },
+        "cannot_set_feature_with_error": {
+            "message": "Error en configurar la funci\u00f3 del dispositiu: {error}"
+        },
+        "device_serial_number_missing": {
+            "message": "Falta el n\u00famero de s\u00e8rie del dispositiu: {device_id}"
+        },
+        "invalid_auth": {
+            "message": "Credencials d'autenticaci\u00f3 no v\u00e0lides: {error}"
+        },
+        "invalid_info_skill_value": {
+            "message": "S'ha especificat una habilitat d'informaci\u00f3 no v\u00e0lida: {info_skill}"
+        },
+        "invalid_music_provider": {
+            "message": "El prove\u00efdor de m\u00fasica {provider} no est\u00e0 disponible"
+        },
+        "invalid_sound_value": {
+            "message": "S'ha especificat un so no v\u00e0lid: {sound}"
+        },
+        "invalid_user_input": {
+            "message": "Alexa ha rebutjat l'acci\u00f3 perqu\u00e8 l'entrada no \u00e9s v\u00e0lida"
+        },
+        "select_option_not_found": {
+            "message": "No s'ha trobat l'opci\u00f3 seleccionada: {option}"
+        },
+        "unknown_exception": {
+            "message": "S'ha produ\u00eft un error desconegut: {error}"
+        }
+    },
+    "selector": {
+        "info_skill": {
+            "options": {
+                "calendar_next": "Calendari: proper esdeveniment",
+                "calendar_today": "Calendari: agenda d'avui",
+                "calendar_tomorrow": "Calendari: agenda de dem\u00e0",
+                "cleanup": "Anima'm a endre\u00e7ar",
+                "flash_briefing": "Resum de not\u00edcies",
+                "fun_fact": "Explica'm una curiositat",
+                "good_morning": "Bon dia",
+                "goodnight": "Desitja'm bona nit",
+                "im_home": "Dona'm la benvinguda a casa",
+                "national_news": "Not\u00edcies nacionals",
+                "sing_song": "Canta una can\u00e7\u00f3",
+                "tell_joke": "Explica'm un acudit",
+                "tell_story": "Explica'm una hist\u00f2ria",
+                "traffic": "Tr\u00e0nsit"
+            }
+        },
+        "sound": {
+            "options": {
+                "air_horn_03": "Botzina d'aire",
+                "amzn_sfx_cat_meow_1x_01": "Miol de gat",
+                "amzn_sfx_church_bell_1x_02": "Campana d'esgl\u00e9sia",
+                "amzn_sfx_crowd_applause_01": "Aplaudiments del p\u00fablic",
+                "amzn_sfx_dog_med_bark_1x_02": "Lladruc de gos",
+                "amzn_sfx_doorbell_01": "Timbre 1",
+                "amzn_sfx_doorbell_chime_01": "Timbre 2",
+                "amzn_sfx_doorbell_chime_02": "Timbre 3",
+                "amzn_sfx_large_crowd_cheer_01": "Ovaci\u00f3 del p\u00fablic",
+                "amzn_sfx_lion_roar_02": "Rugit de lle\u00f3",
+                "amzn_sfx_rooster_crow_01": "Gall",
+                "amzn_sfx_scifi_alarm_01": "Sirenes",
+                "amzn_sfx_scifi_alarm_04": "Alerta vermella",
+                "amzn_sfx_scifi_engines_on_02": "Motors engegats",
+                "amzn_sfx_scifi_sheilds_up_01": "Escuts activats",
+                "amzn_sfx_trumpet_bugle_04": "Trompeta",
+                "amzn_sfx_wolf_howl_02": "Udol de llop",
+                "bell_02": "Campanes",
+                "boing_01": "Boing 1",
+                "boing_03": "Boing 2",
+                "buzzers_pistols_01": "Brunzidor",
+                "christmas_05": "Campanes de Nadal",
+                "clock_01": "Rellotge fent tic-tac",
+                "futuristic_10": "Aeronau",
+                "halloween_bats": "Ratpenats de Halloween",
+                "halloween_crows": "Cornelles de Halloween",
+                "halloween_footsteps": "Passos esgarrifosos de Halloween",
+                "halloween_wind": "Vent de Halloween",
+                "halloween_wolf": "Llop de Halloween",
+                "holiday_halloween_ghost": "Fantasma de Halloween",
+                "horror_10": "Porta esgarrifosa de Halloween",
+                "med_system_alerts_minimal_dragon_short": "Drac amist\u00f3s",
+                "med_system_alerts_minimal_owl_short": "Mussol content",
+                "med_system_alerts_minimals_blue_wave_small": "Sonata del m\u00f3n submar\u00ed",
+                "med_system_alerts_minimals_galaxy_short": "Gal\u00e0xia infinita",
+                "med_system_alerts_minimals_panda_short": "Cria de panda",
+                "med_system_alerts_minimals_tiger_short": "Tigre juganer",
+                "med_ui_success_generic_1-1": "\u00c8xit 1",
+                "squeaky_12": "Porta que grinyola",
+                "zap_01": "Desc\u00e0rrega"
+            }
+        }
+    },
+    "services": {
+        "send_info_skill": {
+            "description": "Envia una ordre d'habilitat d'informaci\u00f3 a un dispositiu",
+            "fields": {
+                "device_id": {
+                    "description": "L'ID del dispositiu al qual s'enviar\u00e0 l'ordre."
+                },
+                "info_skill": {
+                    "description": "L'ordre d'habilitat d'informaci\u00f3 que s'enviar\u00e0.",
+                    "name": "Ordre d'habilitat d'informaci\u00f3 d'Alexa"
+                }
+            },
+            "name": "Envia una ordre d'habilitat d'informaci\u00f3"
+        },
+        "send_sound": {
+            "description": "Envia un so a un dispositiu",
+            "fields": {
+                "device_id": {
+                    "description": "L'ID del dispositiu al qual s'enviar\u00e0 l'ordre."
+                },
+                "sound": {
+                    "description": "El fitxer de so que es reproduir\u00e0.",
+                    "name": "Fitxer de so d'habilitat d'Alexa"
+                }
+            },
+            "name": "Envia un so"
+        },
+        "send_text_command": {
+            "description": "Envia una ordre de text a un dispositiu",
+            "fields": {
+                "device_id": {
+                    "description": "L'ID del dispositiu al qual s'enviar\u00e0 l'ordre."
+                },
+                "text_command": {
+                    "description": "L'ordre de text que s'enviar\u00e0.",
+                    "name": "Ordre de text d'Alexa"
                 }
             }
         }

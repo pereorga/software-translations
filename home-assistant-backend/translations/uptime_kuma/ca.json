@@ -6,42 +6,153 @@
         "error": {
             "cannot_connect": "Ha fallat la connexi\u00f3",
             "invalid_auth": "Autenticaci\u00f3 inv\u00e0lida",
-            "unknown": "Error inesperat"
+            "invalid_data": "S'han rebut dades inv\u00e0lides, comprova l'URL",
+            "unknown": "Error inesperat",
+            "version_unsupported": "Cal Uptime Kuma 2.0.0 o posterior"
         },
         "step": {
             "hassio_confirm": {
                 "data": {
                     "api_key": "Clau API"
-                }
+                },
+                "data_description": {
+                    "api_key": "Introdueix una clau API. Per crear-ne una de nova, v\u00e9s a **Settings \u2192 API Keys** i selecciona **Add API Key**"
+                },
+                "description": "Vols configurar Home Assistant perqu\u00e8 es connecti al servei d'Uptime Kuma proporcionat per l'aplicaci\u00f3: {addon}?",
+                "title": "Uptime Kuma via aplicaci\u00f3 de Home Assistant"
             },
             "reauth_confirm": {
                 "data": {
                     "api_key": "Clau API"
-                }
+                },
+                "data_description": {
+                    "api_key": "Introdueix una clau API. Per crear-ne una de nova, v\u00e9s a **Settings \u2192 API Keys** i selecciona **Add API Key**"
+                },
+                "description": "La clau API de **{name}** \u00e9s inv\u00e0lida. Per tornar a autenticar-te amb Uptime Kuma, introdueix una clau API nova a continuaci\u00f3",
+                "title": "Reautenticaci\u00f3 amb Uptime Kuma: {name}"
             },
             "reconfigure": {
                 "data": {
                     "api_key": "Clau API",
                     "url": "URL",
                     "verify_ssl": "Verifica el certificat SSL"
-                }
+                },
+                "data_description": {
+                    "api_key": "Introdueix una clau API. Per crear-ne una de nova, v\u00e9s a **Settings \u2192 API Keys** i selecciona **Add API Key**",
+                    "url": "Introdueix l'URL completa de la inst\u00e0ncia d'Uptime Kuma. Assegura't d'incloure-hi el protocol (`http` o `https`), el nom d'amfitri\u00f3 o l'adre\u00e7a IP, el n\u00famero de port (si no \u00e9s el port per defecte) i, si escau, el prefix del cam\u00ed. Exemple: `{example_url}`",
+                    "verify_ssl": "Activa la verificaci\u00f3 del certificat SSL per a connexions segures. Desactiva-la nom\u00e9s si et connectes a una inst\u00e0ncia d'Uptime Kuma amb un certificat autosignat o mitjan\u00e7ant una adre\u00e7a IP"
+                },
+                "title": "Actualitza la configuraci\u00f3 d'Uptime Kuma"
             },
             "user": {
                 "data": {
                     "api_key": "Clau API",
                     "url": "URL",
                     "verify_ssl": "Verifica el certificat SSL"
-                }
+                },
+                "data_description": {
+                    "api_key": "Introdueix una clau API. Per crear-ne una de nova, v\u00e9s a **Settings \u2192 API Keys** i selecciona **Add API Key**",
+                    "url": "Introdueix l'URL completa de la inst\u00e0ncia d'Uptime Kuma. Assegura't d'incloure-hi el protocol (`http` o `https`), el nom d'amfitri\u00f3 o l'adre\u00e7a IP, el n\u00famero de port (si no \u00e9s el port per defecte) i, si escau, el prefix del cam\u00ed. Exemple: `{example_url}`",
+                    "verify_ssl": "Activa la verificaci\u00f3 del certificat SSL per a connexions segures. Desactiva-la nom\u00e9s si et connectes a una inst\u00e0ncia d'Uptime Kuma amb un certificat autosignat o mitjan\u00e7ant una adre\u00e7a IP"
+                },
+                "description": "Configura el servei de monitoratge **Uptime Kuma**"
             }
         }
     },
     "entity": {
         "sensor": {
+            "avg_response_time_1d": {
+                "name": "Temps de resposta \u00d8 (1 dia)"
+            },
+            "avg_response_time_30d": {
+                "name": "Temps de resposta \u00d8 (30 dies)"
+            },
+            "avg_response_time_365d": {
+                "name": "Temps de resposta \u00d8 (365 dies)"
+            },
+            "cert_days_remaining": {
+                "name": "Caducitat del certificat"
+            },
+            "hostname": {
+                "name": "Nom d'amfitri\u00f3 monitorat"
+            },
+            "port": {
+                "name": "Port monitorat"
+            },
+            "response_time": {
+                "name": "Temps de resposta"
+            },
+            "tags": {
+                "unit_of_measurement": "etiquetes"
+            },
             "type": {
+                "name": "Tipus de monitor",
                 "state": {
-                    "ping": "Ping"
+                    "dns": "DNS",
+                    "gamedig": "GameDig",
+                    "globalping": "Globalping",
+                    "grpc_keyword": "gRPC(s) - Paraula clau",
+                    "http": "HTTP(s)",
+                    "json_query": "HTTP(s) - Consulta JSON",
+                    "kafka_producer": "Productor de Kafka",
+                    "keyword": "HTTP(s) - Paraula clau",
+                    "mongodb": "MongoDB",
+                    "mysql": "MySQL/MariaDB",
+                    "ntp": "NTP",
+                    "oracledb": "Oracle Database",
+                    "ping": "Ping",
+                    "pm2": "Proc\u00e9s PM2",
+                    "port": "Port TCP",
+                    "postgres": "PostgreSQL",
+                    "rabbit_mq": "RabbitMQ",
+                    "radius": "RADIUS",
+                    "real_browser": "HTTP(s) - Motor de navegador",
+                    "redis": "Redis",
+                    "sftp": "SFTP",
+                    "sip_options": "SIP OPTIONS Ping",
+                    "smtp": "SMTP",
+                    "snmp": "SNMP",
+                    "sqlserver": "Microsoft SQL Server",
+                    "steam": "Servidor de jocs de Steam",
+                    "system_service": "Servei del sistema",
+                    "tailscale_ping": "Tailscale Ping",
+                    "websocket_upgrade": "WebSocket-Upgrade"
                 }
+            },
+            "uptime_1d": {
+                "name": "Temps en funcionament (1 dia)"
+            },
+            "uptime_30d": {
+                "name": "Temps en funcionament (30 dies)"
+            },
+            "uptime_365d": {
+                "name": "Temps en funcionament (365 dies)"
+            },
+            "url": {
+                "name": "URL monitorada"
             }
+        },
+        "update": {
+            "update": {
+                "name": "Versi\u00f3 d'Uptime Kuma"
+            }
+        }
+    },
+    "exceptions": {
+        "auth_failed_exception": {
+            "message": "Ha fallat l'autenticaci\u00f3 amb Uptime Kuma. Comprova que la clau API \u00e9s correcta i encara \u00e9s v\u00e0lida"
+        },
+        "parsing_failed_exception": {
+            "message": "S'han rebut dades inv\u00e0lides. Verifica que l'URL d'Uptime Kuma \u00e9s correcta"
+        },
+        "request_failed_exception": {
+            "message": "Ha fallat la connexi\u00f3 amb Uptime Kuma"
+        },
+        "unsupported_version": {
+            "message": "Les versions d'Uptime Kuma anteriors a la 2.0.0 ja no s\u00f3n compatibles. Actualitza a Uptime Kuma 2.0.0 o posterior per utilitzar aquesta integraci\u00f3."
+        },
+        "update_check_failed": {
+            "message": "No s'ha pogut comprovar si hi ha cap actualitzaci\u00f3 nova d'Uptime Kuma"
         }
     }
 }

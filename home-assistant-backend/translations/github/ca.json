@@ -7,6 +7,9 @@
     },
     "config_subentries": {
         "repository": {
+            "abort": {
+                "already_configured": "El repositori ja est\u00e0 configurat"
+            },
             "entry_type": "Repositori",
             "initiate_flow": {
                 "user": "Afegeix repositori"
@@ -15,6 +18,9 @@
                 "user": {
                     "data": {
                         "repository": "Repositori"
+                    },
+                    "data_description": {
+                        "repository": "El repositori que s'ha de seguir"
                     }
                 }
             }
@@ -23,10 +29,18 @@
     "entity": {
         "sensor": {
             "discussions_count": {
-                "name": "Discussions"
+                "name": "Discussions",
+                "unit_of_measurement": "discussions"
+            },
+            "followers": {
+                "unit_of_measurement": "seguidors"
+            },
+            "following": {
+                "unit_of_measurement": "usuaris"
             },
             "forks_count": {
-                "name": "C\u00f2pies ('forks')"
+                "name": "C\u00f2pies ('forks')",
+                "unit_of_measurement": "c\u00f2pies"
             },
             "issues_count": {
                 "name": "Problemes"
@@ -46,17 +60,36 @@
             "latest_release": {
                 "name": "\u00daltim llan\u00e7ament"
             },
+            "latest_release_downloads": {
+                "name": "Baixades de l'\u00faltim llan\u00e7ament",
+                "unit_of_measurement": "baixades"
+            },
             "latest_tag": {
                 "name": "\u00daltima etiqueta"
             },
+            "merged_pulls_count": {
+                "name": "Sol\u00b7licituds 'pull' fusionades",
+                "unit_of_measurement": "sol\u00b7licituds 'pull'"
+            },
+            "public_gists": {
+                "name": "Gists p\u00fablics",
+                "unit_of_measurement": "gists"
+            },
+            "public_repos": {
+                "name": "Repositoris p\u00fablics",
+                "unit_of_measurement": "repositoris"
+            },
             "pulls_count": {
-                "name": "Sol\u00b7licituds 'pull'"
+                "name": "Sol\u00b7licituds 'pull'",
+                "unit_of_measurement": "sol\u00b7licituds 'pull'"
             },
             "stargazers_count": {
-                "name": "Estrelles"
+                "name": "Estrelles",
+                "unit_of_measurement": "estrelles"
             },
             "subscribers_count": {
-                "name": "Visualitzadors"
+                "name": "Visualitzadors",
+                "unit_of_measurement": "visualitzadors"
             }
         }
     }

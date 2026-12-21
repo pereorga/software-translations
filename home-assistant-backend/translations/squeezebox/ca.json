@@ -1,43 +1,102 @@
 {
     "config": {
         "abort": {
-            "already_configured": "El dispositiu ja est\u00e0 configurat"
+            "already_configured": "El dispositiu ja est\u00e0 configurat",
+            "unique_id_mismatch": "El servidor no coincideix amb l'LMS configurat. Afegeix-lo com a entrada nova."
         },
         "error": {
             "cannot_connect": "Ha fallat la connexi\u00f3",
             "invalid_auth": "Autenticaci\u00f3 inv\u00e0lida",
+            "missing_uuid": "El teu LMS no ha proporcionat cap identificador \u00fanic i no \u00e9s compatible amb aquesta integraci\u00f3. Comprova i actualitza la versi\u00f3 de l'LMS.",
             "no_server_found": "No s'ha pogut descobrir el servidor autom\u00e0ticament.",
             "unknown": "Error inesperat"
         },
         "flow_title": "{host}",
+        "progress": {
+            "start_discovery": "S'est\u00e0 intentant descobrir servidors LMS nous\n\nTrigar\u00e0 uns 5 segons",
+            "title": "Descobriment d'LMS"
+        },
         "step": {
+            "choose_server": {
+                "data": {
+                    "server_list": "Llista de servidors"
+                },
+                "data_description": {
+                    "server_list": "Selecciona el servidor que vols configurar."
+                },
+                "title": "Servidors descoberts"
+            },
+            "discovery_failed": {
+                "description": "No s'ha descobert cap LMS a la xarxa.",
+                "menu_options": {
+                    "edit": "Introdueix la configuraci\u00f3 manualment"
+                },
+                "title": "Ha fallat el descobriment"
+            },
             "edit": {
                 "data": {
                     "host": "Amfitri\u00f3",
+                    "https": "Connecta per HTTPS (requereix un servidor intermediari invers)",
                     "password": "Contrasenya",
                     "port": "Port",
                     "username": "Nom d'usuari"
                 },
                 "data_description": {
-                    "host": "Adre\u00e7a IP o nom d'amfitri\u00f3 de l'LMS."
+                    "host": "Adre\u00e7a IP o nom d'amfitri\u00f3 de l'LMS.",
+                    "https": "Connecta a l'LMS per HTTPS (requereix un servidor intermediari invers).",
+                    "password": "La contrasenya d'LMS Advanced Security (si s'ha definit).",
+                    "port": "El port de la interf\u00edcie web de l'LMS. Per defecte \u00e9s 9000.",
+                    "username": "El nom d'usuari d'LMS Advanced Security (si s'ha definit)."
                 }
             },
             "edit_discovered": {
                 "data": {
                     "password": "Contrasenya",
                     "username": "Nom d'usuari"
-                }
+                },
+                "description": "Amfitri\u00f3 de l'LMS: {host}, port {port}",
+                "title": "Edita la informaci\u00f3 de connexi\u00f3 addicional"
             },
             "edit_integration_discovered": {
                 "data": {
                     "password": "Contrasenya",
                     "username": "Nom d'usuari"
-                }
+                },
+                "description": "{desc}",
+                "title": "Edita la informaci\u00f3 de connexi\u00f3 addicional"
+            },
+            "reauth_confirm": {
+                "data": {
+                    "password": "Contrasenya",
+                    "username": "Nom d'usuari"
+                },
+                "data_description": {
+                    "password": "La contrasenya d'LMS Advanced Security.",
+                    "username": "El nom d'usuari d'LMS Advanced Security."
+                },
+                "description": "L'LMS de {host} ha rebutjat les credencials. Introdueix les credencials actuals.",
+                "title": "L'autenticaci\u00f3 de {name} ha caducat"
+            },
+            "user": {
+                "menu_options": {
+                    "edit": "Introdueix la configuraci\u00f3 manualment",
+                    "start_discovery": "Descobreix LMS nous"
+                },
+                "title": "Configuraci\u00f3 de l'LMS"
             }
         }
     },
     "entity": {
         "binary_sensor": {
+            "alarm_active": {
+                "name": "Alarma activa"
+            },
+            "alarm_snooze": {
+                "name": "Alarma posposada"
+            },
+            "alarm_upcoming": {
+                "name": "Alarma propera"
+            },
             "needsrestart": {
                 "name": "Cal reiniciar"
             },
@@ -45,53 +104,230 @@
                 "name": "Re-escaneig de biblioteca"
             }
         },
+        "button": {
+            "bass_down": {
+                "name": "Abaixa els baixos"
+            },
+            "bass_up": {
+                "name": "Apuja els baixos"
+            },
+            "brightness_down": {
+                "name": "Abaixa la brillantor"
+            },
+            "brightness_up": {
+                "name": "Apuja la brillantor"
+            },
+            "preset": {
+                "name": "Preconfiguraci\u00f3 {index}"
+            },
+            "treble_down": {
+                "name": "Abaixa els aguts"
+            },
+            "treble_up": {
+                "name": "Apuja els aguts"
+            }
+        },
         "sensor": {
+            "alarm_next": {
+                "name": "Propera alarma"
+            },
             "info_total_albums": {
                 "name": "Total d'\u00e0lbums",
                 "unit_of_measurement": "\u00e0lbums"
             },
             "info_total_artists": {
-                "name": "Total d'artistes"
+                "name": "Total d'artistes",
+                "unit_of_measurement": "artistes"
             },
             "info_total_duration": {
                 "name": "Durada total"
             },
             "info_total_genres": {
-                "name": "Total de g\u00e8neres"
+                "name": "Total de g\u00e8neres",
+                "unit_of_measurement": "g\u00e8neres"
             },
             "info_total_songs": {
-                "name": "Total de can\u00e7ons"
+                "name": "Total de can\u00e7ons",
+                "unit_of_measurement": "can\u00e7ons"
             },
             "lastscan": {
                 "name": "\u00daltim escaneig"
+            },
+            "other_player_count": {
+                "name": "Reproductors fora del servei",
+                "unit_of_measurement": "reproductors"
+            },
+            "player_count": {
+                "name": "Nombre de reproductors",
+                "unit_of_measurement": "reproductors"
+            }
+        },
+        "switch": {
+            "alarm": {
+                "name": "Alarma ({alarm_id})"
+            },
+            "alarms_enabled": {
+                "name": "Alarmes activades"
+            }
+        },
+        "update": {
+            "newplugins": {
+                "name": "Connectors actualitzats"
+            },
+            "newversion": {
+                "name": "Lyrion Music Server"
             }
         }
     },
     "exceptions": {
+        "browse_media_not_found": {
+            "message": "No s'ha trobat el contingut multim\u00e8dia: {type} / {id}."
+        },
+        "browse_media_type_not_supported": {
+            "message": "Tipus de contingut multim\u00e8dia no compatible: {media_type}."
+        },
+        "call_method_failed": {
+            "message": "No s'ha pogut cridar el m\u00e8tode {command}."
+        },
+        "call_query_failed": {
+            "message": "No s'ha pogut consultar el m\u00e8tode {command}."
+        },
+        "clear_playlist_failed": {
+            "message": "No s'ha pogut esborrar la llista de reproducci\u00f3."
+        },
+        "coordinator_no_data": {
+            "message": "No s'han rebut dades de la consulta d'estat."
+        },
+        "generate_image_url_failed": {
+            "message": "No s'ha pogut generar l'URL de la imatge de la pista amb ID {track_id}."
+        },
+        "init_auth_failed": {
+            "message": "Ha fallat l'autenticaci\u00f3 amb {host}."
+        },
+        "init_get_status_failed": {
+            "message": "No s'ha pogut obtenir l'estat de l'LMS {host} (estat HTTP: {http_status}). Es tornar\u00e0 a provar."
+        },
+        "init_missing_uuid": {
+            "message": "A la resposta d'estat de l'LMS {host} hi falten dades essencials (UUID)."
+        },
+        "init_timeout": {
+            "message": "S'ha esgotat el temps d'espera en connectar a l'LMS {host}."
+        },
+        "invalid_announce_media_type": {
+            "message": "Nom\u00e9s es pot reproduir com a anunci el tipus 'music' (s'ha rebut el tipus {media_type})."
+        },
+        "invalid_announce_timeout": {
+            "message": "{announce_timeout} ha de ser un nombre m\u00e9s gran que 0."
+        },
+        "invalid_announce_volume": {
+            "message": "{announce_volume} ha de ser un nombre m\u00e9s gran que 0 i m\u00e9s petit o igual que 1."
+        },
+        "invalid_search_media_content_type": {
+            "message": "Si s'especifica, el tipus de contingut multim\u00e8dia ha de ser un d'aquests: {media_content_type}"
+        },
+        "join_cannot_find_other_player": {
+            "message": "No s'ha trobat cap reproductor amb l'entity_id {other_player_entity_id}."
+        },
+        "join_cannot_join_unknown_player": {
+            "message": "No s'ha pogut unir el reproductor desconegut {other_player_entity_id}."
+        },
+        "load_playlist_failed": {
+            "message": "No s'ha pogut carregar la llista de reproducci\u00f3 amb l'ordre {cmd}."
+        },
+        "load_url_failed": {
+            "message": "No s'ha pogut carregar l'URL multim\u00e8dia {media_id} amb l'ordre {cmd}."
+        },
+        "next_track_failed": {
+            "message": "No s'ha pogut passar a la pista seg\u00fcent."
+        },
+        "pause_failed": {
+            "message": "No s'ha pogut posar en pausa la reproducci\u00f3."
+        },
+        "play_failed": {
+            "message": "No s'ha pogut iniciar la reproducci\u00f3."
+        },
         "play_pause_failed": {
             "message": "No s'ha pogut alternar entre reproducci\u00f3 i pausa."
+        },
+        "press_failed": {
+            "message": "No s'ha pogut executar l'acci\u00f3 del bot\u00f3 {action}."
+        },
+        "previous_track_failed": {
+            "message": "No s'ha pogut tornar a la pista anterior."
+        },
+        "seek_failed": {
+            "message": "No s'ha pogut canviar la posici\u00f3 de reproducci\u00f3 a {position} segons."
+        },
+        "set_mute_failed": {
+            "message": "No s'ha pogut silenciar o activar el so del reproductor."
+        },
+        "set_repeat_failed": {
+            "message": "No s'ha pogut establir el mode de repetici\u00f3."
+        },
+        "set_shuffle_failed": {
+            "message": "No s'ha pogut establir el mode aleatori."
+        },
+        "set_volume_failed": {
+            "message": "No s'ha pogut establir el volum al {volume}%."
+        },
+        "stop_failed": {
+            "message": "No s'ha pogut aturar la reproducci\u00f3."
+        },
+        "turn_off_failed": {
+            "message": "No s'ha pogut apagar el reproductor."
+        },
+        "turn_on_failed": {
+            "message": "No s'ha pogut encendre el reproductor."
+        },
+        "unjoin_failed": {
+            "message": "No s'ha pogut desincronitzar el reproductor."
+        },
+        "update_restart_failed": {
+            "message": "Error en intentar actualitzar els connectors de l'LMS: ha fallat el reinici."
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "browse_limit": "L\u00edmit d'exploraci\u00f3",
+                    "volume_step": "Pas de volum"
+                },
+                "data_description": {
+                    "browse_limit": "Nombre m\u00e0xim d'elements en explorar o en una llista de reproducci\u00f3.",
+                    "volume_step": "Quantitat en qu\u00e8 s'ajusta el volum en apujar-lo o abaixar-lo."
+                },
+                "title": "Configuraci\u00f3 de l'LMS"
+            }
         }
     },
     "services": {
         "call_method": {
+            "description": "Crida una API JSONRPC personalitzada de Squeezebox.",
             "fields": {
                 "command": {
+                    "description": "Ordre que es passa a l'LMS (p0 a la documentaci\u00f3 de la CLI).",
                     "name": "Comanda"
                 },
                 "parameters": {
+                    "description": "Llista de par\u00e0metres addicionals que es passen a l'LMS (p1, ..., pN a la documentaci\u00f3 de la CLI).",
                     "name": "Par\u00e0metres"
                 }
             }
         },
         "call_query": {
+            "description": "Crida una API JSONRPC personalitzada de Squeezebox. El resultat es desar\u00e0 a l'atribut 'query_result' de l'entitat de Squeezebox.",
             "fields": {
                 "command": {
+                    "description": "Ordre que es passa a l'LMS (p0 a la documentaci\u00f3 de la CLI).",
                     "name": "Comanda"
                 },
                 "parameters": {
+                    "description": "Llista de par\u00e0metres addicionals que es passen a l'LMS (p1, ..., pN a la documentaci\u00f3 de la CLI).",
                     "name": "Par\u00e0metres"
                 }
-            }
+            },
+            "name": "Crida una consulta"
         }
     }
 }

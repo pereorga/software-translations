@@ -12,70 +12,166 @@
             "api": {
                 "data": {
                     "api_key": "Clau API"
-                }
+                },
+                "description": "Obt\u00e9n la teva clau API [aqu\u00ed]({api_key_url})."
             },
             "reauth_confirm": {
+                "description": "La teva clau API actual, {api_key}, ja no \u00e9s v\u00e0lida. Introdueix una clau API v\u00e0lida nova.",
                 "title": "L'autenticaci\u00f3 de {name} ha caducat"
             }
         }
     },
     "config_subentries": {
         "ai_task_data": {
+            "abort": {
+                "entry_not_loaded": "No es poden afegir elements mentre la configuraci\u00f3 est\u00e0 desactivada."
+            },
+            "entry_type": "Tasca d'IA",
+            "initiate_flow": {
+                "reconfigure": "Reconfigura la tasca d'IA",
+                "user": "Afegeix una tasca d'IA"
+            },
             "step": {
                 "set_options": {
                     "data": {
                         "chat_model": "Model",
+                        "dangerous_block_threshold": "Promou, facilita o encoratja actes perjudicials",
+                        "harassment_block_threshold": "Comentaris negatius o perjudicials dirigits a la identitat o a atributs protegits",
+                        "hate_block_threshold": "Contingut groller, irrespectu\u00f3s o obsc\u00e8",
                         "max_tokens": "Nombre m\u00e0xim de 'tokens' que es retornaran a la resposta",
                         "name": "Nom",
+                        "sexual_block_threshold": "Cont\u00e9 refer\u00e8ncies a actes sexuals o altre contingut lasciu",
                         "temperature": "Temperatura",
+                        "thinking_budget": "Pressupost de pensament",
+                        "thinking_level": "Nivell de pensament",
                         "top_k": "Top K",
                         "top_p": "Top P"
+                    },
+                    "data_description": {
+                        "temperature": "Nom\u00e9s s'envia per als models Gemini m\u00e9s antics i per als models que no s\u00f3n Gemini. Els models Gemini m\u00e9s nous i els \u00e0lies de text m\u00e9s recents utilitzen els valors predeterminats del model; es conserva el valor que has desat.",
+                        "thinking_budget": "Pressupost de tokens per al raonament del model (nom\u00e9s Gemini 2.5). Utilitza -1 per al mode autom\u00e0tic o 0 per desactivar-lo (no disponible per a Gemini 2.5 Pro).",
+                        "thinking_level": "Nivell de pensament per als models de text Gemini 3 i posteriors, inclosos els \u00e0lies m\u00e9s recents. Els nivells no compatibles utilitzen el valor predeterminat del model; es conserva l'opci\u00f3 desada. Gemini 2.5 utilitza el pressupost de pensament en lloc d'aix\u00f2. \u00abM\u00ednim\u00bb no garanteix que el pensament estigui desactivat.",
+                        "top_k": "Nom\u00e9s s'envia per als models Gemini m\u00e9s antics i per als models que no s\u00f3n Gemini. Els models Gemini m\u00e9s nous i els \u00e0lies de text m\u00e9s recents utilitzen els valors predeterminats del model; es conserva el valor que has desat.",
+                        "top_p": "Nom\u00e9s s'envia per als models Gemini m\u00e9s antics i per als models que no s\u00f3n Gemini. Els models Gemini m\u00e9s nous i els \u00e0lies de text m\u00e9s recents utilitzen els valors predeterminats del model; es conserva el valor que has desat."
                     }
                 }
             }
         },
         "conversation": {
+            "abort": {
+                "entry_not_loaded": "No es poden afegir elements mentre la configuraci\u00f3 est\u00e0 desactivada."
+            },
+            "error": {
+                "invalid_google_search_option": "Google Search nom\u00e9s es pot activar si no hi ha res seleccionat a l'opci\u00f3 \u00abEines d'IA\u00bb."
+            },
+            "initiate_flow": {
+                "reconfigure": "Reconfigura l'agent de conversa",
+                "user": "Afegeix un agent de conversa"
+            },
             "step": {
                 "set_options": {
                     "data": {
                         "chat_model": "Model",
+                        "dangerous_block_threshold": "Promou, facilita o encoratja actes perjudicials",
+                        "enable_google_search_tool": "Activa l'eina Google Search",
+                        "harassment_block_threshold": "Comentaris negatius o perjudicials dirigits a la identitat o a atributs protegits",
+                        "hate_block_threshold": "Contingut groller, irrespectu\u00f3s o obsc\u00e8",
                         "max_tokens": "Nombre m\u00e0xim de 'tokens' que es retornaran a la resposta",
                         "name": "Nom",
                         "prompt": "Instruccions",
+                        "sexual_block_threshold": "Cont\u00e9 refer\u00e8ncies a actes sexuals o altre contingut lasciu",
                         "temperature": "Temperatura",
+                        "thinking_budget": "Pressupost de pensament",
+                        "thinking_level": "Nivell de pensament",
                         "top_k": "Top K",
                         "top_p": "Top P"
+                    },
+                    "data_description": {
+                        "enable_google_search_tool": "Nom\u00e9s funciona si no hi ha res seleccionat a l'opci\u00f3 \u00abEines d'IA\u00bb. Consulta la documentaci\u00f3 per veure una soluci\u00f3 alternativa per utilitzar-la amb \u00abControl de dispositius\u00bb.",
+                        "llm_hass_api": "**Control de dispositius** nom\u00e9s accedeix a les entitats que exposes als assistents de veu. **Home Assistant** accedeix a tot i nom\u00e9s funciona per als administradors, no per als dispositius d'assistent de veu.",
+                        "prompt": "Indica com ha de respondre l'LLM. Pot ser una plantilla.",
+                        "temperature": "Nom\u00e9s s'envia per als models Gemini m\u00e9s antics i per als models que no s\u00f3n Gemini. Els models Gemini m\u00e9s nous i els \u00e0lies de text m\u00e9s recents utilitzen els valors predeterminats del model; es conserva el valor que has desat.",
+                        "thinking_budget": "Pressupost de tokens per al raonament del model (nom\u00e9s Gemini 2.5). Utilitza -1 per al mode autom\u00e0tic o 0 per desactivar-lo (no disponible per a Gemini 2.5 Pro).",
+                        "thinking_level": "Nivell de pensament per als models de text Gemini 3 i posteriors, inclosos els \u00e0lies m\u00e9s recents. Els nivells no compatibles utilitzen el valor predeterminat del model; es conserva l'opci\u00f3 desada. Gemini 2.5 utilitza el pressupost de pensament en lloc d'aix\u00f2. \u00abM\u00ednim\u00bb no garanteix que el pensament estigui desactivat.",
+                        "top_k": "Nom\u00e9s s'envia per als models Gemini m\u00e9s antics i per als models que no s\u00f3n Gemini. Els models Gemini m\u00e9s nous i els \u00e0lies de text m\u00e9s recents utilitzen els valors predeterminats del model; es conserva el valor que has desat.",
+                        "top_p": "Nom\u00e9s s'envia per als models Gemini m\u00e9s antics i per als models que no s\u00f3n Gemini. Els models Gemini m\u00e9s nous i els \u00e0lies de text m\u00e9s recents utilitzen els valors predeterminats del model; es conserva el valor que has desat."
                     }
                 }
             }
         },
         "stt": {
+            "abort": {
+                "entry_not_loaded": "No es poden afegir elements mentre la configuraci\u00f3 est\u00e0 desactivada."
+            },
+            "initiate_flow": {
+                "reconfigure": "Reconfigura el servei de veu-a-text",
+                "user": "Afegeix un servei de veu-a-text"
+            },
             "step": {
                 "set_options": {
                     "data": {
                         "chat_model": "Model",
+                        "dangerous_block_threshold": "Promou, facilita o encoratja actes perjudicials",
+                        "harassment_block_threshold": "Comentaris negatius o perjudicials dirigits a la identitat o a atributs protegits",
+                        "hate_block_threshold": "Contingut groller, irrespectu\u00f3s o obsc\u00e8",
                         "max_tokens": "Nombre m\u00e0xim de 'tokens' que es retornaran a la resposta",
                         "name": "Nom",
                         "prompt": "Instruccions",
+                        "sexual_block_threshold": "Cont\u00e9 refer\u00e8ncies a actes sexuals o altre contingut lasciu",
                         "temperature": "Temperatura",
+                        "thinking_budget": "Pressupost de pensament",
+                        "thinking_level": "Nivell de pensament",
                         "top_k": "Top K",
                         "top_p": "Top P"
+                    },
+                    "data_description": {
+                        "prompt": "Indica com ha de transcriure l'\u00e0udio l'LLM.",
+                        "temperature": "Nom\u00e9s s'envia per als models Gemini m\u00e9s antics i per als models que no s\u00f3n Gemini. Els models Gemini m\u00e9s nous i els \u00e0lies de text m\u00e9s recents utilitzen els valors predeterminats del model; es conserva el valor que has desat.",
+                        "thinking_budget": "Pressupost de tokens per al raonament del model (nom\u00e9s Gemini 2.5). Utilitza -1 per al mode autom\u00e0tic o 0 per desactivar-lo (no disponible per a Gemini 2.5 Pro).",
+                        "thinking_level": "Nivell de pensament per als models de text Gemini 3 i posteriors, inclosos els \u00e0lies m\u00e9s recents. Els nivells no compatibles utilitzen el valor predeterminat del model; es conserva l'opci\u00f3 desada. Gemini 2.5 utilitza el pressupost de pensament en lloc d'aix\u00f2. \u00abM\u00ednim\u00bb no garanteix que el pensament estigui desactivat.",
+                        "top_k": "Nom\u00e9s s'envia per als models Gemini m\u00e9s antics i per als models que no s\u00f3n Gemini. Els models Gemini m\u00e9s nous i els \u00e0lies de text m\u00e9s recents utilitzen els valors predeterminats del model; es conserva el valor que has desat.",
+                        "top_p": "Nom\u00e9s s'envia per als models Gemini m\u00e9s antics i per als models que no s\u00f3n Gemini. Els models Gemini m\u00e9s nous i els \u00e0lies de text m\u00e9s recents utilitzen els valors predeterminats del model; es conserva el valor que has desat."
                     }
                 }
             }
         },
         "tts": {
+            "abort": {
+                "entry_not_loaded": "No es poden afegir elements mentre la configuraci\u00f3 est\u00e0 desactivada."
+            },
+            "initiate_flow": {
+                "reconfigure": "Reconfigura el servei de text-a-veu",
+                "user": "Afegeix un servei de text-a-veu"
+            },
             "step": {
                 "set_options": {
                     "data": {
                         "chat_model": "Model",
+                        "dangerous_block_threshold": "Promou, facilita o encoratja actes perjudicials",
+                        "harassment_block_threshold": "Comentaris negatius o perjudicials dirigits a la identitat o a atributs protegits",
+                        "hate_block_threshold": "Contingut groller, irrespectu\u00f3s o obsc\u00e8",
                         "max_tokens": "Nombre m\u00e0xim de 'tokens' que es retornaran a la resposta",
                         "name": "Nom",
+                        "sexual_block_threshold": "Cont\u00e9 refer\u00e8ncies a actes sexuals o altre contingut lasciu",
                         "temperature": "Temperatura",
                         "top_k": "Top K",
                         "top_p": "Top P"
+                    },
+                    "data_description": {
+                        "temperature": "Nom\u00e9s s'envia per als models de text-a-veu de Gemini m\u00e9s antics. Els models m\u00e9s nous utilitzen el valor predeterminat del model; es conserva el valor que has desat."
                     }
                 }
+            }
+        }
+    },
+    "selector": {
+        "thinking_level": {
+            "options": {
+                "auto": "Autom\u00e0tic",
+                "high": "Alt",
+                "low": "Baix",
+                "medium": "Mitj\u00e0",
+                "minimal": "M\u00ednim"
             }
         }
     }

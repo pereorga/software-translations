@@ -13,8 +13,19 @@
                     "api_key": "Clau API"
                 }
             },
+            "reconfigure": {
+                "data": {
+                    "api_key": "Contrasenya d'aplicaci\u00f3 o clau API",
+                    "host": "Amfitri\u00f3",
+                    "location": "Ubicaci\u00f3",
+                    "port": "Port",
+                    "ssl": "Utilitza un certificat SSL",
+                    "verify_ssl": "Verifica el certificat SSL"
+                }
+            },
             "user": {
                 "data": {
+                    "api_key": "Contrasenya d'aplicaci\u00f3 o clau API",
                     "host": "Amfitri\u00f3",
                     "location": "Ubicaci\u00f3",
                     "port": "Port",
@@ -32,6 +43,7 @@
         },
         "sensor": {
             "ads_blocked": {
+                "name": "Anuncis bloquejats",
                 "unit_of_measurement": "anuncis"
             },
             "ads_blocked_today": {
@@ -55,6 +67,9 @@
             "domains_being_blocked": {
                 "name": "Dominis bloquejats",
                 "unit_of_measurement": "dominis"
+            },
+            "percent_ads_blocked": {
+                "name": "Percentatge d'anuncis bloquejats"
             },
             "queries_cached": {
                 "name": "Consultes DNS desades a mem\u00f2ria cau",
@@ -85,10 +100,26 @@
             }
         }
     },
+    "exceptions": {
+        "disable_failed": {
+            "message": "No s'ha pogut desactivar Pi-hole: {error}"
+        },
+        "enable_failed": {
+            "message": "No s'ha pogut activar Pi-hole: {error}"
+        }
+    },
+    "issues": {
+        "v5_to_v6_migration": {
+            "description": "Probablement has actualitzat Pi-hole de l'API v5 a la v6. Alguns sensors han canviat a la nova API, s'han eliminat els sensors diaris i el token d'API antic ja no \u00e9s v\u00e0lid. Proporciona la nova contrasenya d'aplicaci\u00f3 tornant-te a autenticar a les reparacions o a **Configuraci\u00f3 -> Dispositius i serveis -> Pi-hole**.",
+            "title": "Migraci\u00f3 recent de l'API v5 a la v6 de Pi-hole"
+        }
+    },
     "services": {
         "disable": {
+            "description": "Desactiva els Pi-hole configurats durant un per\u00edode de temps.",
             "fields": {
                 "duration": {
+                    "description": "Temps durant el qual s'ha de desactivar el Pi-hole.",
                     "name": "Durada"
                 }
             },

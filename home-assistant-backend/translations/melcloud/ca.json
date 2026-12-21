@@ -16,12 +16,18 @@
                     "password": "Contrasenya",
                     "username": "Correu electr\u00f2nic"
                 },
+                "description": "La integraci\u00f3 MELCloud ha de tornar a autenticar les dades de connexi\u00f3",
                 "title": "L'autenticaci\u00f3 de {name} ha caducat"
             },
             "reconfigure": {
                 "data": {
                     "password": "Contrasenya"
-                }
+                },
+                "data_description": {
+                    "password": "Introdueix la contrasenya (nova) de MELCloud."
+                },
+                "description": "Reconfigura l'entrada per obtenir un token nou per al teu compte: `{username}`.",
+                "title": "Reconfigura el teu MELCloud"
             },
             "user": {
                 "data": {
@@ -34,12 +40,86 @@
         }
     },
     "entity": {
+        "binary_sensor": {
+            "boiler_status": {
+                "name": "Caldera"
+            },
+            "booster_heater_status": {
+                "name": "Escalfador de refor\u00e7 {number}"
+            },
+            "immersion_heater_status": {
+                "name": "Escalfador d'immersi\u00f3"
+            },
+            "valve_2way_status": {
+                "name": "V\u00e0lvula de 2 vies"
+            },
+            "valve_3way_status": {
+                "name": "V\u00e0lvula de 3 vies"
+            },
+            "water_pump_status": {
+                "name": "Bomba d'aigua {number}"
+            }
+        },
+        "number": {
+            "flow_temperature": {
+                "name": "Temperatura del flux"
+            }
+        },
+        "select": {
+            "operation_mode": {
+                "name": "Mode de funcionament",
+                "state": {
+                    "curve": "Corba",
+                    "flow": "Flux",
+                    "room": "Ambient"
+                }
+            }
+        },
         "sensor": {
+            "condensing_temperature": {
+                "name": "Temperatura de condensaci\u00f3"
+            },
+            "daily_cooling_energy_consumed": {
+                "name": "Energia de refrigeraci\u00f3 consumida di\u00e0ria"
+            },
+            "daily_cooling_energy_produced": {
+                "name": "Energia de refrigeraci\u00f3 produ\u00efda di\u00e0ria"
+            },
+            "daily_heating_energy_consumed": {
+                "name": "Energia de calefacci\u00f3 consumida di\u00e0ria"
+            },
+            "daily_heating_energy_produced": {
+                "name": "Energia de calefacci\u00f3 produ\u00efda di\u00e0ria"
+            },
+            "daily_hot_water_energy_consumed": {
+                "name": "Energia d'aigua calenta consumida di\u00e0ria"
+            },
+            "daily_hot_water_energy_produced": {
+                "name": "Energia d'aigua calenta produ\u00efda di\u00e0ria"
+            },
+            "demand_percentage": {
+                "name": "Percentatge de demanda"
+            },
+            "energy_produced": {
+                "name": "Energia produ\u00efda"
+            },
+            "fan_frequency": {
+                "name": "Freq\u00fc\u00e8ncia de la bomba de calor"
+            },
             "flow_temperature": {
                 "name": "Temperatura del flux"
             },
+            "flow_temperature_boiler": {
+                "name": "Temperatura del flux de la caldera"
+            },
+            "mixing_tank_temperature": {
+                "name": "Temperatura del dip\u00f2sit de mescla"
+            },
             "outside_temperature": {
                 "name": "Temperatura exterior"
+            },
+            "return_temperature_boiler": {
+                "name": "Temperatura del flux de retorn de la caldera"
             },
             "room_temperature": {
                 "name": "Temperatura ambient"
@@ -49,11 +129,26 @@
             }
         }
     },
+    "exceptions": {
+        "cannot_connect": {
+            "message": "Error en comunicar-se amb MELCloud: {error}"
+        },
+        "device_rate_limit_exceeded": {
+            "message": "S'ha superat el l\u00edmit de peticions de MELCloud per a {device}. \u00c9s possible que el teu compte s'hagi bloquejat temporalment."
+        },
+        "rate_limit_exceeded": {
+            "message": "S'ha superat el l\u00edmit de peticions de MELCloud. \u00c9s possible que el teu compte s'hagi bloquejat temporalment."
+        },
+        "set_number_failed": {
+            "message": "No s'ha pogut enviar el valor al dispositiu."
+        }
+    },
     "services": {
         "set_vane_horizontal": {
             "description": "Configura la posici\u00f3 horitzontal de la paleta.",
             "fields": {
                 "position": {
+                    "description": "Posici\u00f3 horitzontal de la paleta. Les opcions possibles es troben a l'atribut d'estat vane_horizontal_positions.",
                     "name": "Posici\u00f3"
                 }
             },
@@ -63,6 +158,7 @@
             "description": "Configura la posici\u00f3 vertical de la paleta.",
             "fields": {
                 "position": {
+                    "description": "Posici\u00f3 vertical de la paleta. Les opcions possibles es troben a l'atribut d'estat vane_vertical_positions.",
                     "name": "Posici\u00f3"
                 }
             },

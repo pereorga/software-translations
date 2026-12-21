@@ -2,7 +2,8 @@
     "config": {
         "abort": {
             "already_configured": "El dispositiu ja est\u00e0 configurat",
-            "cannot_connect": "Ha fallat la connexi\u00f3"
+            "cannot_connect": "Ha fallat la connexi\u00f3",
+            "unsupported_device": "Aquest adaptador Daikin no t\u00e9 API de control local. Els BRP069C4x/C8x necessiten el microprogramari 2.8.0 o posterior, mentre que els adaptadors integrats, com ara l'Stylish FTXA20C2V1BW, no tenen cap API local (la 2.6.3 \u00e9s la darrera versi\u00f3 del microprogramari). Controla el dispositiu amb l'aplicaci\u00f3 Daikin cloud/Onecta."
         },
         "error": {
             "api_password": "Autenticaci\u00f3 inv\u00e0lida, utilitza la clau API o la contrasenya.",
@@ -43,6 +44,73 @@
             "toggle": {
                 "name": "Energia"
             }
+        }
+    },
+    "exceptions": {
+        "demand_control_invalid_device": {
+            "message": "No s'ha trobat cap entrada de configuraci\u00f3 de Daikin per al dispositiu indicat."
+        },
+        "demand_control_unsupported": {
+            "message": "Aquest dispositiu Daikin no admet el control de demanda."
+        },
+        "error_communicating": {
+            "message": "Error en comunicar-se amb el dispositiu Daikin: {error}"
+        },
+        "unsupported_device": {
+            "message": "Aquest adaptador Daikin no t\u00e9 API de control local. Controla el dispositiu amb l'aplicaci\u00f3 Daikin cloud/Onecta."
+        },
+        "zone_hvac_mode_unsupported": {
+            "message": "La temperatura de la zona nom\u00e9s es pot canviar quan el mode de climatitzaci\u00f3 principal \u00e9s \u00abEscalfa\u00bb o \u00abRefreda\u00bb."
+        },
+        "zone_hvac_read_only": {
+            "message": "El mode HVAC de la zona el controla l'entitat de climatitzaci\u00f3 principal."
+        },
+        "zone_inactive": {
+            "message": "La zona {zone_id} no est\u00e0 activa. Primer activa la zona al dispositiu Daikin."
+        },
+        "zone_missing": {
+            "message": "La zona {zone_id} no existeix. Les zones disponibles s\u00f3n 0-{max_zone}."
+        },
+        "zone_parameters_unavailable": {
+            "message": "Aquest dispositiu no exposa els par\u00e0metres de temperatura de zona necessaris."
+        },
+        "zone_set_failed": {
+            "message": "No s'ha pogut establir la temperatura de la zona. \u00c9s possible que el dispositiu no admeti aquesta operaci\u00f3."
+        },
+        "zone_temperature_missing": {
+            "message": "Proporciona un valor de temperatura quan ajustis una zona."
+        }
+    },
+    "selector": {
+        "demand_control_mode": {
+            "options": {
+                "auto": "Auto",
+                "manual": "Manual"
+            }
+        }
+    },
+    "services": {
+        "set_demand_control": {
+            "description": "Limita la pot\u00e8ncia m\u00e0xima de la unitat Daikin com a percentatge de la seva pot\u00e8ncia nominal, per exemple, durant els per\u00edodes de preu el\u00e8ctric m\u00e9s alt.",
+            "fields": {
+                "device_id": {
+                    "description": "El dispositiu Daikin que s'ha de limitar.",
+                    "name": "Dispositiu"
+                },
+                "en_demand": {
+                    "description": "Si s'ha d'activar el control de demanda.",
+                    "name": "Activa"
+                },
+                "max_pow": {
+                    "description": "Pot\u00e8ncia m\u00e0xima com a percentatge de la pot\u00e8ncia nominal de la unitat. Nom\u00e9s s'utilitza en activar el control de demanda.",
+                    "name": "Pot\u00e8ncia m\u00e0xima"
+                },
+                "mode": {
+                    "description": "Mode de control de demanda: manual o autom\u00e0tic.",
+                    "name": "Mode"
+                }
+            },
+            "name": "Configura el control de demanda"
         }
     }
 }

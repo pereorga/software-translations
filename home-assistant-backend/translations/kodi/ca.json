@@ -24,11 +24,22 @@
                 "description": "Vols afegir Kodi (`{name}`) a Home Assistant?",
                 "title": "Kodi descobert"
             },
+            "reauth_confirm": {
+                "data": {
+                    "password": "Contrasenya",
+                    "username": "Nom d'usuari"
+                },
+                "description": "Les credencials de Kodi a {host} ja no s\u00f3n v\u00e0lides. Introdueix el teu nom d'usuari i contrasenya de Kodi. Els pots trobar a Sistema/Configuraci\u00f3/Xarxa/Serveis.",
+                "title": "L'autenticaci\u00f3 de {name} ha caducat"
+            },
             "user": {
                 "data": {
                     "host": "Amfitri\u00f3",
                     "port": "Port",
                     "ssl": "Utilitza un certificat SSL"
+                },
+                "data_description": {
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP del sistema que allotja el teu servidor Kodi."
                 },
                 "description": "Informaci\u00f3 de connexi\u00f3 de Kodi. Assegura't d'activar \"Permet el control de Kodi via HTTP\" a Sistema/Configuraci\u00f3/Xarxa/Serveis."
             },
@@ -57,10 +68,42 @@
             }
         }
     },
+    "exceptions": {
+        "login_failed": {
+            "message": "Ha fallat l'inici de sessi\u00f3 a {host}"
+        },
+        "notify_failed": {
+            "message": "No s'ha pogut enviar la notificaci\u00f3 a Kodi. Kodi est\u00e0 en l\u00ednia?"
+        }
+    },
     "services": {
+        "add_to_playlist": {
+            "description": "Afegeix m\u00fasica a la llista de reproducci\u00f3 per defecte (\u00e9s a dir, playlistid=0).",
+            "fields": {
+                "artist_name": {
+                    "description": "Nom d'artista opcional per filtrar el contingut multim\u00e8dia.",
+                    "name": "Nom de l'artista"
+                },
+                "media_id": {
+                    "description": "Identificador \u00fanic de l'element multim\u00e8dia que s'ha d'afegir (`songid` o albumid`). Si no es defineix, calen el Nom del contingut multim\u00e8dia i el Nom de l'artista per cercar a la biblioteca de m\u00fasica de Kodi.",
+                    "name": "ID del contingut multim\u00e8dia"
+                },
+                "media_name": {
+                    "description": "Nom opcional del contingut multim\u00e8dia per filtrar. Pot ser 'ALL' quan el Tipus de contingut multim\u00e8dia \u00e9s 'ALBUM' i s'ha especificat el Nom de l'artista, per afegir totes les can\u00e7ons d'un artista.",
+                    "name": "Nom del contingut multim\u00e8dia"
+                },
+                "media_type": {
+                    "description": "Identificador del tipus de contingut multim\u00e8dia. Ha de ser 'SONG' o 'ALBUM'.",
+                    "name": "Tipus de contingut multim\u00e8dia"
+                }
+            },
+            "name": "Afegeix a la llista de reproducci\u00f3"
+        },
         "call_method": {
+            "description": "Crida un m\u00e8tode de l'API JSONRPC de Kodi amb par\u00e0metres opcionals. Els resultats de la crida a l'API de Kodi es redirigiran a un esdeveniment de Home Assistant: `kodi_call_method_result`.",
             "fields": {
                 "method": {
+                    "description": "Nom del m\u00e8tode de l'API JSONRPC de Kodi que s'ha de cridar.",
                     "name": "M\u00e8tode"
                 }
             },

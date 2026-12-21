@@ -25,17 +25,52 @@
                 "state_attributes": {
                     "event_type": {
                         "state": {
-                            "closed": "Tancat"
+                            "clicked": "Clicat",
+                            "closed": "Tancat",
+                            "received": "Rebut"
                         }
                     }
                 }
             }
         }
     },
+    "exceptions": {
+        "channel_expired": {
+            "message": "El canal de notificacions de {target} ha caducat"
+        },
+        "connection_error": {
+            "message": "No s'ha pogut enviar la notificaci\u00f3 a {target} a causa d'un error de connexi\u00f3"
+        },
+        "request_error": {
+            "message": "No s'ha pogut enviar la notificaci\u00f3 a {target} a causa d'un error de la sol\u00b7licitud"
+        }
+    },
+    "issues": {
+        "deprecated_event_bus": {
+            "description": "S'han detectat **{listeners}** oients de l'esdeveniment `{event}`.\n\nL'activaci\u00f3 d'esdeveniments al bus d'esdeveniments per part de la integraci\u00f3 HTML5 Push Notifications est\u00e0 obsoleta i aquesta funcionalitat s'eliminar\u00e0 en una versi\u00f3 futura.\n\nActualitza les automatitzacions i els scripts perqu\u00e8 utilitzin les entitats d'esdeveniment.\n\n## Exemple d'automatitzaci\u00f3:\n\n{example_yaml}",
+            "title": "S'ha detectat l'\u00fas de l'esdeveniment obsolet {event}"
+        }
+    },
     "selector": {
+        "actions": {
+            "fields": {
+                "action": {
+                    "description": "Identificador de l'acci\u00f3. S'enviar\u00e0 de tornada a Home Assistant quan l'usuari faci clic al bot\u00f3.",
+                    "name": "Identificador de l'acci\u00f3"
+                },
+                "icon": {
+                    "description": "URL d'una imatge que es mostra com a icona d'aquest bot\u00f3."
+                },
+                "title": {
+                    "description": "Etiqueta del bot\u00f3 que es mostra a l'usuari."
+                }
+            }
+        },
         "dir": {
             "options": {
-                "auto": "Auto"
+                "auto": "Auto",
+                "ltr": "D'esquerra a dreta",
+                "rtl": "De dreta a esquerra"
             }
         },
         "urgency": {
@@ -43,6 +78,79 @@
                 "high": "Alt/a",
                 "low": "Baix/a",
                 "normal": "Normal"
+            }
+        }
+    },
+    "services": {
+        "dismiss_message": {
+            "description": "Descarta una o m\u00e9s notificacions HTML5.",
+            "fields": {
+                "tag": {
+                    "description": "Etiqueta de les notificacions que s'han de descartar. Si no s'especifica, es descartaran totes les notificacions."
+                }
+            },
+            "name": "Descarta el missatge"
+        },
+        "send_message": {
+            "description": "Envia un missatge mitjan\u00e7ant les notificacions push d'HTML5",
+            "fields": {
+                "actions": {
+                    "description": "Afegeix botons d'acci\u00f3 a la notificaci\u00f3. Quan l'usuari fa clic a un bot\u00f3, s'envia un esdeveniment de tornada a Home Assistant. El nombre d'accions admeses pot variar segons la plataforma.",
+                    "name": "Botons d'acci\u00f3"
+                },
+                "badge": {
+                    "description": "URL o cam\u00ed relatiu d'una imatge petita que substitueix la icona del navegador a les plataformes m\u00f2bils. La mida m\u00e0xima \u00e9s de 96px per 96px",
+                    "name": "Ins\u00edgnia"
+                },
+                "data": {
+                    "description": "Parells clau-valor personalitzats addicionals que s'inclouen a la c\u00e0rrega \u00fatil del missatge push. Es poden utilitzar per incloure informaci\u00f3 addicional accessible des dels esdeveniments de notificaci\u00f3.",
+                    "name": "Dades addicionals"
+                },
+                "dir": {
+                    "description": "Direcci\u00f3 del text de la notificaci\u00f3. Per defecte, adopta el comportament de la configuraci\u00f3 d'idioma del navegador.",
+                    "name": "Direcci\u00f3 del text"
+                },
+                "icon": {
+                    "description": "URL o cam\u00ed relatiu d'una imatge que es mostra com a icona principal de la notificaci\u00f3. La mida m\u00e0xima \u00e9s de 320px per 320px."
+                },
+                "image": {
+                    "description": "URL o cam\u00ed relatiu d'una imatge m\u00e9s gran que es mostra al cos principal de la notificaci\u00f3. Compatibilitat experimental; \u00e9s possible que no es mostri a totes les plataformes."
+                },
+                "lang": {
+                    "description": "Idioma del contingut de la notificaci\u00f3."
+                },
+                "message": {
+                    "description": "Cos del missatge de la notificaci\u00f3."
+                },
+                "renotify": {
+                    "description": "Si est\u00e0 activat, s'avisar\u00e0 de nou l'usuari (so/vibraci\u00f3) quan una notificaci\u00f3 amb la mateixa etiqueta en substitueixi una d'anterior.",
+                    "name": "Torna a notificar"
+                },
+                "require_interaction": {
+                    "description": "Si est\u00e0 activat, la notificaci\u00f3 romandr\u00e0 activa fins que l'usuari hi faci clic o la descarti, en lloc de tancar-se autom\u00e0ticament al cap d'uns segons. Aix\u00ed el comportament a l'ordinador \u00e9s el mateix que a les plataformes m\u00f2bils.",
+                    "name": "Requereix interacci\u00f3"
+                },
+                "silent": {
+                    "description": "Si est\u00e0 activat, la notificaci\u00f3 no reproduir\u00e0 cap so ni activar\u00e0 la vibraci\u00f3, independentment de la configuraci\u00f3 de notificacions del dispositiu."
+                },
+                "tag": {
+                    "description": "Identificador de la notificaci\u00f3. Si s'envia una notificaci\u00f3 nova amb la mateixa etiqueta, substituir\u00e0 l'existent. Si no s'especifica, es generar\u00e0 una etiqueta \u00fanica per a cada notificaci\u00f3."
+                },
+                "timestamp": {
+                    "description": "Marca de temps de la notificaci\u00f3. Per defecte, s'utilitza l'hora en qu\u00e8 s'envia la notificaci\u00f3."
+                },
+                "ttl": {
+                    "description": "Especifica quant de temps ha de conservar el missatge el servei push si el navegador o el dispositiu de l'usuari est\u00e0 fora de l\u00ednia. Passat aquest per\u00edode, la notificaci\u00f3 caduca. Un valor de 0 vol dir que la notificaci\u00f3 es descarta immediatament si el destinatari no est\u00e0 connectat. El valor per defecte \u00e9s 1 dia.",
+                    "name": "Temps de vida"
+                },
+                "urgency": {
+                    "description": "Indica si el servei push ha d'intentar lliurar la notificaci\u00f3 immediatament o ajornar-la d'acord amb les prefer\u00e8ncies d'estalvi d'energia de l'usuari.",
+                    "name": "Urg\u00e8ncia"
+                },
+                "vibrate": {
+                    "description": "Patr\u00f3 de vibraci\u00f3 que s'executa amb la notificaci\u00f3. \u00c9s una llista d'enters que representen per\u00edodes alterns de vibraci\u00f3 i silenci en mil\u00b7lisegons. Per exemple, [200, 100, 200] vibraria durant 200ms, faria una pausa de 100ms i tornaria a vibrar durant 200ms m\u00e9s.",
+                    "name": "Patr\u00f3 de vibraci\u00f3"
+                }
             }
         }
     }

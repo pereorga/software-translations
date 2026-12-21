@@ -1,15 +1,32 @@
 {
     "config": {
         "abort": {
-            "missing_configuration": "El component no est\u00e0 configurat. Mira'n la documentaci\u00f3."
+            "missing_configuration": "El component no est\u00e0 configurat. Mira'n la documentaci\u00f3.",
+            "reauth_account_mismatch": "El compte amb qu\u00e8 t'has tornat a autenticar no coincideix amb el compte original"
         },
         "create_entry": {
             "default": "Autenticaci\u00f3 exitosa amb Tesla."
         },
         "error": {
-            "cannot_connect": "Ha fallat la connexi\u00f3"
+            "cannot_connect": "Ha fallat la connexi\u00f3",
+            "invalid_domain": "El format del domini no \u00e9s v\u00e0lid. Introdueix un nom de domini v\u00e0lid.",
+            "invalid_response": "Tesla ha rebutjat el registre",
+            "precondition_failed": "El domini no coincideix amb els or\u00edgens permesos de l'aplicaci\u00f3.",
+            "public_key_mismatch": "La clau p\u00fablica allotjada al teu domini no coincideix amb la clau esperada. Assegura't que la clau p\u00fablica correcta est\u00e0 allotjada a la ubicaci\u00f3 indicada.",
+            "public_key_not_found": "No s'ha trobat la clau p\u00fablica."
         },
         "step": {
+            "domain_input": {
+                "data_description": {
+                    "domain": "El domini que allotja la teva clau p\u00fablica per a l'autenticaci\u00f3 de l'API de Tesla Fleet."
+                },
+                "description": "Introdueix el domini que allotjar\u00e0 la teva clau p\u00fablica. Normalment \u00e9s el domini de l'origen que vas indicar durant el registre a {dashboard}.",
+                "title": "Registre del domini de Tesla Fleet"
+            },
+            "domain_registration": {
+                "description": "Has d'allotjar la clau p\u00fablica a:\n\n{public_key_url}\n\n```\n{pem}\n```",
+                "title": "Registre de la clau p\u00fablica"
+            },
             "pick_implementation": {
                 "data": {
                     "implementation": "Credencials d'aplicaci\u00f3"
@@ -21,11 +38,30 @@
             },
             "reauth_confirm": {
                 "title": "L'autenticaci\u00f3 de {name} ha caducat"
+            },
+            "region": {
+                "data": {
+                    "region": "Regi\u00f3"
+                },
+                "data_description": {
+                    "region": "La regi\u00f3 on es registrar\u00e0 la teva aplicaci\u00f3. Per defecte \u00e9s la regi\u00f3 detectada a partir del teu compte de Tesla i nom\u00e9s cal canviar-la si els teus vehicles o instal\u00b7lacions d'energia s\u00f3n en una altra regi\u00f3."
+                },
+                "title": "Selecciona la regi\u00f3"
+            },
+            "registration_complete": {
+                "data_description": {
+                    "qr_code": "Escaneja aquest codi QR amb el tel\u00e8fon per configurar la clau virtual."
+                },
+                "description": "Per activar la signatura d'ordres, obre l'aplicaci\u00f3 de Tesla, selecciona el teu vehicle i, despr\u00e9s, visita l'URL seg\u00fcent per configurar una clau virtual. Has de repetir aquest proc\u00e9s per a cada vehicle.\n\n{virtual_key_url}\n\nSi m\u00e9s endavant actives permisos addicionals de l'API de Tesla, torna a autenticar la integraci\u00f3 per actualitzar els \u00e0mbits concedits.",
+                "title": "Signatura d'ordres"
             }
         }
     },
     "entity": {
         "binary_sensor": {
+            "backup_capable": {
+                "name": "Compatible amb el suport"
+            },
             "charge_state_battery_heater_on": {
                 "name": "Escalfador de bateria"
             },
@@ -41,17 +77,53 @@
             "charge_state_scheduled_charging_pending": {
                 "name": "C\u00e0rrega programada pendent"
             },
+            "charge_state_trip_charging": {
+                "name": "C\u00e0rrega de viatge"
+            },
+            "climate_state_cabin_overheat_protection_actively_cooling": {
+                "name": "Refrigeraci\u00f3 activa de la protecci\u00f3 contra sobreescalfament de l'habitacle"
+            },
+            "components_grid_services_enabled": {
+                "name": "Serveis de xarxa activats"
+            },
             "state": {
                 "name": "Estat"
             },
+            "storm_mode_active": {
+                "name": "Alerta de tempestes activa"
+            },
+            "vehicle_state_dashcam_state": {
+                "name": "C\u00e0mera de bord"
+            },
+            "vehicle_state_df": {
+                "name": "Porta davantera del conductor"
+            },
+            "vehicle_state_dr": {
+                "name": "Porta posterior del conductor"
+            },
+            "vehicle_state_fd_window": {
+                "name": "Finestra davantera del conductor"
+            },
             "vehicle_state_fp_window": {
                 "name": "Finestra del passatger davanter"
+            },
+            "vehicle_state_is_user_present": {
+                "name": "Usuari present"
             },
             "vehicle_state_pf": {
                 "name": "Porta del passatger davanter"
             },
             "vehicle_state_pr": {
                 "name": "Porta del passatger posterior"
+            },
+            "vehicle_state_rd_window": {
+                "name": "Finestra posterior del conductor"
+            },
+            "vehicle_state_tpms_soft_warning_fl": {
+                "name": "Alerta de pressi\u00f3 del pneum\u00e0tic davanter esquerre"
+            },
+            "vehicle_state_tpms_soft_warning_fr": {
+                "name": "Alerta de pressi\u00f3 del pneum\u00e0tic davanter dret"
             },
             "vehicle_state_tpms_soft_warning_rl": {
                 "name": "Alerta de pressi\u00f3 del pneum\u00e0tic posterior esquerra"
@@ -75,14 +147,23 @@
             },
             "honk": {
                 "name": "Toca el cl\u00e0xon"
+            },
+            "wake": {
+                "name": "Desperta"
             }
         },
         "climate": {
+            "climate_state_cabin_overheat_protection": {
+                "name": "Protecci\u00f3 contra sobreescalfament de l'habitacle"
+            },
             "driver_temp": {
                 "name": "Climatitzaci\u00f3",
                 "state_attributes": {
                     "preset_mode": {
                         "state": {
+                            "camp": "Mode d'acampada",
+                            "dog": "Mode de mascotes",
+                            "keep": "Mode de manteniment de la climatitzaci\u00f3",
                             "off": "Normal"
                         }
                     }
@@ -133,10 +214,14 @@
             },
             "charge_state_charge_limit_soc": {
                 "name": "L\u00edmit de c\u00e0rrega"
+            },
+            "off_grid_vehicle_charging_reserve_percent": {
+                "name": "Reserva sense xarxa"
             }
         },
         "select": {
             "climate_state_seat_heater_left": {
+                "name": "Escalfador del seient de l'esquerra de davant",
                 "state": {
                     "high": "Alt/a",
                     "low": "Baix/a",
@@ -169,6 +254,7 @@
                 }
             },
             "climate_state_seat_heater_right": {
+                "name": "Escalfador del seient de la dreta de davant",
                 "state": {
                     "high": "Alt/a",
                     "low": "Baix/a",
@@ -177,6 +263,7 @@
                 }
             },
             "climate_state_seat_heater_third_row_left": {
+                "name": "Escalfador del seient de l'esquerra de la tercera fila",
                 "state": {
                     "high": "Alt/a",
                     "low": "Baix/a",
@@ -185,6 +272,7 @@
                 }
             },
             "climate_state_seat_heater_third_row_right": {
+                "name": "Escalfador del seient de la dreta de la tercera fila",
                 "state": {
                     "high": "Alt/a",
                     "low": "Baix/a",
@@ -214,6 +302,18 @@
             }
         },
         "sensor": {
+            "battery_energy_exported": {
+                "name": "Energia exportada per la bateria"
+            },
+            "battery_energy_imported_from_generator": {
+                "name": "Energia del generador importada a la bateria"
+            },
+            "battery_energy_imported_from_grid": {
+                "name": "Energia de la xarxa importada a la bateria"
+            },
+            "battery_energy_imported_from_solar": {
+                "name": "Energia solar importada a la bateria"
+            },
             "battery_power": {
                 "name": "Pot\u00e8ncia de bateria"
             },
@@ -279,6 +379,18 @@
             "climate_state_passenger_temp_setting": {
                 "name": "Configuraci\u00f3 de temperatura de passatger"
             },
+            "consumer_energy_imported_from_battery": {
+                "name": "Energia de la bateria importada al consum"
+            },
+            "consumer_energy_imported_from_generator": {
+                "name": "Energia del generador importada al consum"
+            },
+            "consumer_energy_imported_from_grid": {
+                "name": "Energia de la xarxa importada al consum"
+            },
+            "consumer_energy_imported_from_solar": {
+                "name": "Energia solar importada al consum"
+            },
             "drive_state_active_route_destination": {
                 "name": "Destinaci\u00f3"
             },
@@ -312,8 +424,17 @@
             "energy_left": {
                 "name": "Energia restant"
             },
+            "generator_energy_exported": {
+                "name": "Energia exportada pel generador"
+            },
             "generator_power": {
                 "name": "Pot\u00e8ncia del generador"
+            },
+            "grid_energy_exported_from_battery": {
+                "name": "Energia de la bateria exportada a la xarxa"
+            },
+            "grid_energy_exported_from_generator": {
+                "name": "Energia del generador exportada a la xarxa"
             },
             "grid_power": {
                 "name": "Pot\u00e8ncia de xarxa"
@@ -322,6 +443,8 @@
                 "state": {
                     "island_status_unknown": "Desconegut",
                     "off_grid": "Desconnectat",
+                    "off_grid_intentional": "Desconnectat intencionadament",
+                    "off_grid_unintentional": "Desconnectat involunt\u00e0riament",
                     "on_grid": "Connectat"
                 }
             },
@@ -333,6 +456,12 @@
             },
             "solar_power": {
                 "name": "Pot\u00e8ncia solar"
+            },
+            "storm_mode_active": {
+                "name": "Alerta de tempestes activa"
+            },
+            "total_battery_charge": {
+                "name": "Energia carregada a la bateria"
             },
             "total_pack_energy": {
                 "name": "Energia total de la bateria"
@@ -355,6 +484,9 @@
             "vin": {
                 "name": "Vehicle"
             },
+            "vpp_backup_reserve_percent": {
+                "name": "Reserva de suport de la VPP"
+            },
             "wall_connector_fault_state": {
                 "name": "Codi d'error"
             },
@@ -369,8 +501,26 @@
             "charge_state_charging_state": {
                 "name": "Carrega"
             },
+            "climate_state_auto_seat_climate_left": {
+                "name": "Climatitzaci\u00f3 autom\u00e0tica del seient esquerre"
+            },
+            "climate_state_auto_seat_climate_right": {
+                "name": "Climatitzaci\u00f3 autom\u00e0tica del seient dret"
+            },
+            "climate_state_auto_steering_wheel_heat": {
+                "name": "Escalfador autom\u00e0tic del volant"
+            },
+            "climate_state_defrost_mode": {
+                "name": "Desgla\u00e7"
+            },
             "components_disallow_charge_from_grid_with_solar_installed": {
                 "name": "Permet recarregar des de la xarxa"
+            },
+            "vehicle_state_sentry_mode": {
+                "name": "Mode sentinella"
+            },
+            "vehicle_state_valet_mode": {
+                "name": "Mode aparcacotxes"
             }
         },
         "update": {
@@ -380,8 +530,104 @@
         }
     },
     "exceptions": {
+        "command_error": {
+            "message": "L'ordre ha retornat un error: {error}"
+        },
+        "command_failed": {
+            "message": "Ha fallat l'ordre: {message}"
+        },
+        "command_no_reason": {
+            "message": "L'ordre no s'ha executat correctament, per\u00f2 no n'ha indicat el motiu."
+        },
+        "command_no_response": {
+            "message": "L'ordre no ha obtingut resposta"
+        },
+        "command_reason": {
+            "message": "L'ordre no s'ha executat correctament: {reason}"
+        },
+        "homelink_no_location": {
+            "message": "La ubicaci\u00f3 del vehicle no est\u00e0 disponible. Assegura't que el vehicle est\u00e0 despert i que s'ha concedit l'\u00e0mbit d'ubicaci\u00f3."
+        },
+        "invalid_cop_temp": {
+            "message": "La protecci\u00f3 contra sobreescalfament de l'habitacle no admet aquesta temperatura."
+        },
+        "invalid_data": {
+            "message": "S'han rebut dades no v\u00e0lides"
+        },
+        "missing_scope_energy_cmds": {
+            "message": "Falta l'\u00e0mbit de les ordres d'energia."
+        },
+        "missing_scope_vehicle_charging_cmds": {
+            "message": "Falta l'\u00e0mbit de les ordres de c\u00e0rrega del vehicle."
+        },
+        "missing_scope_vehicle_cmds": {
+            "message": "Falta l'\u00e0mbit de les ordres del vehicle."
+        },
+        "missing_temperature": {
+            "message": "Aquesta acci\u00f3 requereix la temperatura."
+        },
         "no_cable": {
             "message": "El cable de c\u00e0rrega es bloquejar\u00e0 autom\u00e0ticament quan es connecti"
+        },
+        "no_vehicle_data_for_device": {
+            "message": "No hi ha dades del vehicle per a l'ID de dispositiu: {device_id}"
+        },
+        "update_failed": {
+            "message": "Ha fallat la sol\u00b7licitud de dades de {endpoint}: {message}"
+        },
+        "wake_up_failed": {
+            "message": "No s'ha pogut despertar el vehicle"
+        },
+        "wake_up_timeout": {
+            "message": "No s'ha aconseguit despertar el vehicle"
+        }
+    },
+    "selector": {
+        "region": {
+            "options": {
+                "eu": "Europa, Orient Mitj\u00e0 i \u00c0frica",
+                "na": "Am\u00e8rica del Nord i \u00c0sia-Pac\u00edfic"
+            }
+        }
+    },
+    "services": {
+        "navigate_to_coordinates": {
+            "description": "Estableix la navegaci\u00f3 del vehicle cap a les coordenades de latitud i longitud indicades.",
+            "fields": {
+                "device_id": {
+                    "description": "Vehicle al qual s'envia la destinaci\u00f3.",
+                    "name": "Vehicle"
+                },
+                "gps": {
+                    "description": "Ubicaci\u00f3 cap a la qual navegar.",
+                    "name": "Ubicaci\u00f3"
+                }
+            },
+            "name": "Navega a unes coordenades"
+        },
+        "navigate_to_destination": {
+            "description": "Estableix la navegaci\u00f3 del vehicle cap a la destinaci\u00f3 indicada, que pot ser una adre\u00e7a, el nom d'un lloc o un enlla\u00e7 de mapa.",
+            "fields": {
+                "destination": {
+                    "description": "Adre\u00e7a, nom d'un lloc o enlla\u00e7 de mapa cap on navegar.",
+                    "name": "Destinaci\u00f3"
+                }
+            },
+            "name": "Navega a una destinaci\u00f3"
+        },
+        "navigate_to_waypoints": {
+            "description": "Estableix la navegaci\u00f3 del vehicle a una llista ordenada d'ID de lloc de Google. L'\u00faltim lloc \u00e9s la destinaci\u00f3 final.",
+            "fields": {
+                "device_id": {
+                    "description": "Vehicle al qual s'envia el trajecte.",
+                    "name": "Vehicle"
+                },
+                "place_ids": {
+                    "description": "ID de lloc de Google en l'ordre del recorregut, sense el prefix refId:. L'\u00faltim ID \u00e9s la destinaci\u00f3 final.",
+                    "name": "ID de lloc"
+                }
+            },
+            "name": "Navega per punts de pas"
         }
     }
 }

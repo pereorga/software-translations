@@ -12,6 +12,8 @@
             "invalid_url": "URL inv\u00e0lid",
             "login_attempts_exceeded": "Nombre m\u00e0xim d'intents d'inici de sessi\u00f3 superat, torna-ho a provar m\u00e9s tard",
             "response_error": "S'ha produ\u00eft un error desconegut del dispositiu",
+            "ssl_error_try_plain": "Error d'HTTPS, prova amb una URL HTTP simple",
+            "ssl_error_try_unverified": "Error d'HTTPS, prova de desactivar la verificaci\u00f3 del certificat o d'utilitzar una URL HTTP simple",
             "unknown": "Error inesperat"
         },
         "flow_title": "{name}",
@@ -20,6 +22,10 @@
                 "data": {
                     "password": "Contrasenya",
                     "username": "Nom d'usuari"
+                },
+                "data_description": {
+                    "password": "Contrasenya per accedir a l'API de l'encaminador. Normalment, \u00e9s la mateixa que la de la interf\u00edcie web de l'encaminador.",
+                    "username": "Nom d'usuari per accedir a l'API de l'encaminador. Normalment, \u00e9s el mateix que el de la interf\u00edcie web de l'encaminador. Sol ser `admin` o es deixa buit (recomanat si funciona)."
                 },
                 "description": "Introdueix les credencials d'acc\u00e9s del dispositiu.",
                 "title": "L'autenticaci\u00f3 de {name} ha caducat"
@@ -30,6 +36,12 @@
                     "url": "URL",
                     "username": "Nom d'usuari",
                     "verify_ssl": "Verifica el certificat SSL"
+                },
+                "data_description": {
+                    "password": "Contrasenya per accedir a l'API de l'encaminador. Normalment, \u00e9s la mateixa que la de la interf\u00edcie web de l'encaminador.",
+                    "url": "URL base de l'API de l'encaminador. Normalment, \u00e9s semblant a `{sample_ip}`. \u00c9s el comen\u00e7ament de l'adre\u00e7a que es mostra al navegador quan accedeixes a la interf\u00edcie web de l'encaminador.",
+                    "username": "Nom d'usuari per accedir a l'API de l'encaminador. Normalment, \u00e9s el mateix que el de la interf\u00edcie web de l'encaminador. Sol ser `admin` o es deixa buit (recomanat si funciona).",
+                    "verify_ssl": "Si s'ha de verificar el certificat SSL de l'encaminador en accedir-hi. Nom\u00e9s s'aplica si s'hi accedeix per HTTPS."
                 },
                 "description": "Introdueix les dades d'acc\u00e9s del dispositiu.",
                 "title": "Configuraci\u00f3 de Huawei LTE"
@@ -46,6 +58,11 @@
             },
             "wifi_status": {
                 "name": "Estat del Wi-Fi"
+            }
+        },
+        "button": {
+            "clear_traffic_statistics": {
+                "name": "Esborra les estad\u00edstiques de tr\u00e0nsit"
             }
         },
         "select": {
@@ -123,6 +140,9 @@
             "enodeb_id": {
                 "name": "ID eNodeB"
             },
+            "ims": {
+                "name": "IMS"
+            },
             "lac": {
                 "name": "LAC"
             },
@@ -131,6 +151,54 @@
             },
             "lte_uplink_frequency": {
                 "name": "Freq\u00fc\u00e8ncia LTE de l'enlla\u00e7 ascendent"
+            },
+            "max_download_rate": {
+                "name": "Velocitat m\u00e0xima de baixada"
+            },
+            "max_upload_rate": {
+                "name": "Velocitat m\u00e0xima de pujada"
+            },
+            "nei_cellid": {
+                "name": "ID de cel\u00b7la ve\u00efna"
+            },
+            "nrbler": {
+                "name": "Taxa d'errors de bloc 5G"
+            },
+            "nrcqi0": {
+                "name": "CQI 0 5G"
+            },
+            "nrcqi1": {
+                "name": "CQI 1 5G"
+            },
+            "nrdlbandwidth": {
+                "name": "Amplada de banda de l'enlla\u00e7 descendent 5G"
+            },
+            "nrdlmcs": {
+                "name": "MCS de l'enlla\u00e7 descendent 5G"
+            },
+            "nrearfcn": {
+                "name": "EARFCN 5G"
+            },
+            "nrrank": {
+                "name": "Rang 5G"
+            },
+            "nrrsrp": {
+                "name": "RSRP 5G"
+            },
+            "nrrsrq": {
+                "name": "RSRQ 5G"
+            },
+            "nrsinr": {
+                "name": "SINR 5G"
+            },
+            "nrtxpower": {
+                "name": "Pot\u00e8ncia de transmissi\u00f3 5G"
+            },
+            "nrulbandwidth": {
+                "name": "Amplada de banda de l'enlla\u00e7 ascendent 5G"
+            },
+            "nrulmcs": {
+                "name": "MCS de l'enlla\u00e7 ascendent 5G"
             },
             "operator_code": {
                 "name": "Codi d'operador"
@@ -187,6 +255,12 @@
             "rssi": {
                 "name": "RSSI"
             },
+            "rxlev": {
+                "name": "Nivell del senyal rebut"
+            },
+            "sc": {
+                "name": "Codi d'aleatoritzaci\u00f3"
+            },
             "secondary_dns_server": {
                 "name": "Servidor DNS secundari"
             },
@@ -219,6 +293,9 @@
             },
             "sms_messages_sim": {
                 "name": "Missatges SMS (SIM)"
+            },
+            "sms_new": {
+                "name": "SMS nous"
             },
             "sms_outbox_device": {
                 "name": "B\u00fastia de sortida SMS (dispositiu)"
@@ -274,6 +351,9 @@
             "wan_ipv6_address": {
                 "name": "Adre\u00e7a IPv6 WAN"
             },
+            "wdlfreq": {
+                "name": "Freq\u00fc\u00e8ncia WCDMA de l'enlla\u00e7 descendent"
+            },
             "wifi_clients_connected": {
                 "name": "Clients connectats al WiFi"
             }
@@ -287,6 +367,17 @@
             }
         }
     },
+    "exceptions": {
+        "send_message_failed": {
+            "message": "No s'ha pogut enviar l'SMS a {targets}: {error}"
+        },
+        "serial_number_not_found": {
+            "message": "No s'ha pogut determinar el n\u00famero de s\u00e8rie que s'ha d'utilitzar com a ID \u00fanic de l'encaminador a {url}"
+        },
+        "serial_number_not_found_unauthenticated": {
+            "message": "No s'ha pogut determinar el n\u00famero de s\u00e8rie que s'ha d'utilitzar com a ID \u00fanic de l'encaminador a {url}. Prova de configurar les credencials de l'encaminador durant un inici; despr\u00e9s pots activar el mode no autenticat a la configuraci\u00f3 de la integraci\u00f3"
+        }
+    },
     "options": {
         "step": {
             "init": {
@@ -295,24 +386,36 @@
                     "recipient": "Destinataris de notificacions SMS",
                     "track_wired_clients": "Segueix els clients connectats a la xarxa per cable",
                     "unauthenticated_mode": "Mode no autenticat (canviar requereix tornar a carregar)"
+                },
+                "data_description": {
+                    "name": "S'utilitza per distingir els serveis de notificaci\u00f3 si hi ha diversos dispositius Huawei LTE configurats. Els canvis en aquesta opci\u00f3 s'apliquen despr\u00e9s de reiniciar Home Assistant.",
+                    "recipient": "Llista separada per comes dels n\u00fameros de tel\u00e8fon dels destinataris d'SMS per defecte del servei de notificaci\u00f3, que s'utilitza si el remitent de la notificaci\u00f3 no n'especifica cap.",
+                    "track_wired_clients": "Si les entitats de seguiment de dispositius tamb\u00e9 han de seguir els clients connectats a la xarxa Ethernet per cable de l'encaminador, a m\u00e9s dels clients sense fil.",
+                    "unauthenticated_mode": "Si s'ha d'executar en mode no autenticat. El mode no autenticat ofereix un conjunt limitat de funcionalitats, per\u00f2 pot ajudar si hi ha problemes per accedir a la interf\u00edcie web de l'encaminador des d'un navegador mentre la integraci\u00f3 est\u00e0 activa. Els canvis en aquesta opci\u00f3 s'apliquen despr\u00e9s de tornar a carregar la integraci\u00f3."
                 }
             }
         }
     },
     "services": {
         "resume_integration": {
+            "description": "Repr\u00e8n la integraci\u00f3 suspesa.",
             "fields": {
                 "url": {
+                    "description": "URL de l'encaminador per al qual es repr\u00e8n la integraci\u00f3; \u00e9s opcional si nom\u00e9s n'hi ha un de configurat.",
                     "name": "URL"
                 }
-            }
+            },
+            "name": "Repr\u00e8n la integraci\u00f3"
         },
         "suspend_integration": {
+            "description": "Susp\u00e8n la integraci\u00f3. En suspendre-la, la integraci\u00f3 tanca la sessi\u00f3 a l'encaminador i hi deixa d'accedir. \u00c9s \u00fatil, per exemple, si cal accedir temporalment a la interf\u00edcie web de l'encaminador des d'una altra font, com ara un navegador web. Executa l'acci\u00f3 \u00abRepr\u00e8n la integraci\u00f3\u00bb per reprendre-la.",
             "fields": {
                 "url": {
+                    "description": "URL de l'encaminador per al qual se susp\u00e8n la integraci\u00f3; \u00e9s opcional si nom\u00e9s n'hi ha un de configurat.",
                     "name": "URL"
                 }
-            }
+            },
+            "name": "Susp\u00e8n la integraci\u00f3"
         }
     }
 }

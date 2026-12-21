@@ -4,14 +4,21 @@
             "user": {
                 "data": {
                     "device_class": "Classe de dispositiu",
+                    "dry_tolerance": "Toler\u00e0ncia a la sequedat",
                     "min_cycle_duration": "Durada m\u00ednima del cicle",
                     "name": "Nom",
-                    "target_sensor": "Sensor d'humitat"
+                    "target_sensor": "Sensor d'humitat",
+                    "wet_tolerance": "Toler\u00e0ncia a la humitat"
                 },
                 "data_description": {
+                    "dry_tolerance": "Difer\u00e8ncia m\u00ednima entre la humitat llegida pel sensor especificat a l'opci\u00f3 de sensor objectiu i la humitat objectiu que s'ha de produir abans que s'engegui.",
                     "humidifier": "Interruptor d'humidificador o deshumidificador; ha de ser un dispositiu de commutaci\u00f3.",
-                    "min_cycle_duration": "Estableix una durada m\u00ednima durant la qual l'interruptor indicat ha de romandre en l'estat actual abans que es pugui activar o desactivar."
-                }
+                    "min_cycle_duration": "Estableix una durada m\u00ednima durant la qual l'interruptor indicat ha de romandre en l'estat actual abans que es pugui activar o desactivar.",
+                    "target_sensor": "Sensor amb la humitat actual.",
+                    "wet_tolerance": "Difer\u00e8ncia m\u00ednima entre la humitat llegida pel sensor especificat a l'opci\u00f3 de sensor objectiu i la humitat objectiu que s'ha de produir abans que s'apagui."
+                },
+                "description": "Crea una entitat d'humidificador que controla la humitat mitjan\u00e7ant un interruptor i un sensor.",
+                "title": "Crea un higr\u00f2stat gen\u00e8ric"
             }
         }
     },
@@ -20,14 +27,20 @@
             "init": {
                 "data": {
                     "device_class": "Classe de dispositiu",
+                    "dry_tolerance": "Toler\u00e0ncia a la sequedat",
                     "min_cycle_duration": "Durada m\u00ednima del cicle",
-                    "target_sensor": "Sensor d'humitat"
+                    "target_sensor": "Sensor d'humitat",
+                    "wet_tolerance": "Toler\u00e0ncia a la humitat"
                 },
                 "data_description": {
+                    "dry_tolerance": "Difer\u00e8ncia m\u00ednima entre la humitat llegida pel sensor especificat a l'opci\u00f3 de sensor objectiu i la humitat objectiu que s'ha de produir abans que s'engegui.",
                     "humidifier": "Interruptor d'humidificador o deshumidificador; ha de ser un dispositiu de commutaci\u00f3.",
-                    "min_cycle_duration": "Estableix una durada m\u00ednima durant la qual l'interruptor indicat ha de romandre en l'estat actual abans que es pugui activar o desactivar."
+                    "min_cycle_duration": "Estableix una durada m\u00ednima durant la qual l'interruptor indicat ha de romandre en l'estat actual abans que es pugui activar o desactivar.",
+                    "target_sensor": "Sensor amb la humitat actual.",
+                    "wet_tolerance": "Difer\u00e8ncia m\u00ednima entre la humitat llegida pel sensor especificat a l'opci\u00f3 de sensor objectiu i la humitat objectiu que s'ha de produir abans que s'apagui."
                 }
             }
         }
-    }
+    },
+    "title": "Higr\u00f2stat gen\u00e8ric"
 }

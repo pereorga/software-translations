@@ -2,8 +2,10 @@
     "config": {
         "abort": {
             "already_configured": "El dispositiu ja est\u00e0 configurat",
+            "no_devices_found": "No s'han trobat dispositius a la xarxa",
             "no_ip_control": "El control IP del teu televisor est\u00e0 desactivat o aquest no \u00e9s compatible.",
-            "not_bravia_device": "El dispositiu no \u00e9s un televisor Bravia."
+            "not_bravia_device": "El dispositiu no \u00e9s un televisor Bravia.",
+            "unique_id_mismatch": "L'amfitri\u00f3 que has introdu\u00eft pertany a un altre televisor Bravia."
         },
         "error": {
             "cannot_connect": "Ha fallat la connexi\u00f3",
@@ -14,7 +16,12 @@
         "step": {
             "authorize": {
                 "data": {
-                    "use_psk": "Utilitza autenticaci\u00f3 PSK"
+                    "use_psk": "Utilitza autenticaci\u00f3 PSK",
+                    "use_ssl": "Utilitza una connexi\u00f3 SSL"
+                },
+                "data_description": {
+                    "use_psk": "Autentica't amb una clau precompartida (PSK) en lloc d'un codi PIN. Es recomana l'autenticaci\u00f3 PSK perqu\u00e8 \u00e9s m\u00e9s estable.",
+                    "use_ssl": "Connecta't al televisor amb una connexi\u00f3 SSL xifrada. Utilitza-ho nom\u00e9s si el televisor admet aquest tipus de connexi\u00f3."
                 },
                 "title": "Autoritzaci\u00f3 del televisor Sony Bravia"
             },
@@ -25,6 +32,9 @@
                 "data": {
                     "pin": "Codi PIN"
                 },
+                "data_description": {
+                    "pin": "El codi PIN que es mostra a la pantalla del televisor."
+                },
                 "description": "Introdu\u00efu el codi PIN que es mostra a la TV Sony Bravia.\n\nSi el codi PIN no es mostra, haureu d'eliminar el registre del Home Assistant del vostre aparell de TV; aneu a: Configuraci\u00f3 -> Xarxa -> Par\u00e0metres del dispositiu remot -> Elimina el registre del dispositiu remot.",
                 "title": "Autoritzaci\u00f3 del televisor Sony Bravia"
             },
@@ -32,8 +42,20 @@
                 "data": {
                     "pin": "PSK"
                 },
+                "data_description": {
+                    "pin": "La clau precompartida definida a la configuraci\u00f3 de Control IP del televisor."
+                },
                 "description": "Per tal d'establir la PSK a la vostra TV, aneu a: Configuraci\u00f3 -> Xarxa -> Configuraci\u00f3 de la Xarxa Local -> Control de la IP. Establiu l'\u00abAutenticaci\u00f3\u00bb a \u00abNormal i Clau Pre-Compartida\u00ab o b\u00e9 \u00abClau Pre-Compartida\u00bb i definiu la vostra Clau (p.ex.: sony)",
                 "title": "Autoritzaci\u00f3 del televisor Sony Bravia"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Amfitri\u00f3"
+                },
+                "data_description": {
+                    "host": "Nom d'amfitri\u00f3 o adre\u00e7a IP del televisor Sony Bravia a controlar."
+                },
+                "description": "Actualitza el nom d'amfitri\u00f3 o l'adre\u00e7a IP del teu televisor Sony Bravia. L'autoritzaci\u00f3 existent es mant\u00e9, aix\u00ed que assegura't que el televisor estigui engegat."
             },
             "user": {
                 "data": {
@@ -62,6 +84,18 @@
         },
         "command_error_offline": {
             "message": "Error a l'enviar el comandament a {device}: la TV est\u00e0 apagada"
+        },
+        "invalid_media_type": {
+            "message": "Tipus de contingut multim\u00e8dia {media_type} inv\u00e0lid per a {device}. Nom\u00e9s s'admeten aplicacions i canals"
+        },
+        "media_not_found": {
+            "message": "No s'ha trobat el contingut multim\u00e8dia {media_content_type} / {media_content_id} a {device}"
+        },
+        "source_not_found": {
+            "message": "No s'ha trobat {source_type} \u00ab{query}\u00bb a {device}"
+        },
+        "unsupported_command": {
+            "message": "Ordre {command} no compatible per a {device}"
         },
         "update_error": {
             "message": "Error actualitzant dades per a {device}: {error}"

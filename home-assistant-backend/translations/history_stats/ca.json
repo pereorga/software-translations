@@ -3,6 +3,9 @@
         "abort": {
             "already_configured": "El compte ja est\u00e0 configurat"
         },
+        "error": {
+            "only_two_keys_allowed": "La configuraci\u00f3 del sensor ha de proporcionar dos dels camps 'Inici', 'Final' i 'Durada'"
+        },
         "step": {
             "options": {
                 "data": {
@@ -15,9 +18,25 @@
                     "type": "Tipus"
                 },
                 "data_description": {
+                    "duration": "Durada de la mesura. Per a una finestra m\u00f2bil, la llargada de la finestra que acaba ara.",
+                    "end": "Quan s'ha d'aturar la mesura (marca de temps o data i hora). Pot ser una plantilla.",
                     "entity_id": "Entitat de la qual obtenir les estad\u00edstiques.",
+                    "start": "Quan s'ha d'iniciar la mesura (marca de temps o data i hora). Pot ser una plantilla.",
                     "state": "Estats de l'entitat als quals fer el seguiment.",
+                    "state_class": "Classe d'estat per al c\u00e0lcul de les estad\u00edstiques.",
                     "type": "Tipus de sensor, 'temps', 'r\u00e0tio' o 'comptador'"
+                },
+                "description": "Llegeix la documentaci\u00f3 per a m\u00e9s detalls sobre com configurar el sensor d'estad\u00edstiques hist\u00f2riques amb aquestes opcions.",
+                "sections": {
+                    "additional_settings": {
+                        "data": {
+                            "min_state_duration": "Durada m\u00ednima de l'estat"
+                        },
+                        "data_description": {
+                            "min_state_duration": "Durada m\u00ednima de l'estat perqu\u00e8 es tingui en compte a les estad\u00edstiques. El valor per defecte \u00e9s 0 segons."
+                        },
+                        "name": "Configuraci\u00f3 avan\u00e7ada"
+                    }
                 }
             },
             "state": {
@@ -50,6 +69,9 @@
         "abort": {
             "already_configured": "El compte ja est\u00e0 configurat"
         },
+        "error": {
+            "only_two_keys_allowed": "La configuraci\u00f3 del sensor ha de proporcionar dos dels camps 'Inici', 'Final' i 'Durada'"
+        },
         "step": {
             "init": {
                 "data": {
@@ -62,9 +84,25 @@
                     "type": "Tipus"
                 },
                 "data_description": {
+                    "duration": "Durada de la mesura. Per a una finestra m\u00f2bil, la llargada de la finestra que acaba ara.",
+                    "end": "Quan s'ha d'aturar la mesura (marca de temps o data i hora). Pot ser una plantilla.",
                     "entity_id": "Entitat de la qual obtenir les estad\u00edstiques.",
+                    "start": "Quan s'ha d'iniciar la mesura (marca de temps o data i hora). Pot ser una plantilla.",
                     "state": "Estats de l'entitat als quals fer el seguiment.",
+                    "state_class": "Classe d'estat per al c\u00e0lcul de les estad\u00edstiques. Si canvies la classe d'estat, caldr\u00e0 restablir les estad\u00edstiques.",
                     "type": "Tipus de sensor, 'temps', 'r\u00e0tio' o 'comptador'"
+                },
+                "description": "Llegeix la documentaci\u00f3 per a m\u00e9s detalls sobre com configurar el sensor d'estad\u00edstiques hist\u00f2riques amb aquestes opcions.",
+                "sections": {
+                    "additional_settings": {
+                        "data": {
+                            "min_state_duration": "Durada m\u00ednima de l'estat"
+                        },
+                        "data_description": {
+                            "min_state_duration": "Durada m\u00ednima de l'estat perqu\u00e8 es tingui en compte a les estad\u00edstiques. El valor per defecte \u00e9s 0 segons."
+                        },
+                        "name": "Configuraci\u00f3 avan\u00e7ada"
+                    }
                 }
             }
         }
