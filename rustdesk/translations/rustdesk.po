@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:40+0000\n"
+"POT-Creation-Date: 2026-12-28 18:21+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -216,6 +216,10 @@ msgstr "ID del servidor"
 #: .ID/Relay+Server
 msgid "ID/Relay server"
 msgstr "ID/Repetidor del Servidor"
+
+#: .IP+Whitelisting
+msgid "IP whitelisting"
+msgstr "Adreces IP admeses"
 
 #: .Ignore+Battery+Optimizations
 msgid "Ignore battery optimizations"
@@ -985,6 +989,10 @@ msgstr ""
 msgid "must start with http:// or https://"
 msgstr "ha de començar amb http:// o https://"
 
+#: .ip_blacklist_tip
+msgid "Blocked IPs and CIDR subnets are denied even if whitelisted."
+msgstr ""
+
 #: .keep-awake-during-incoming-sessions-label
 msgid "Keep screen awake during incoming sessions"
 msgstr "Mantén la pantalla activa durant les sessions entrants"
@@ -1004,6 +1012,13 @@ msgstr ""
 #: .logout_tip
 msgid "Are you sure you want to log out?"
 msgstr "Segur que voleu desconnectar?"
+
+#: .mcp-server-tip
+msgid ""
+"Let MCP clients such as Claude control remote computers through RustDesk. "
+"The client starts RustDesk with --mcp; no network port is opened. Every "
+"connection and control request needs your approval."
+msgstr ""
 
 #: .network_error_tip
 msgid "Please check your network connection, then click retry."
@@ -1514,8 +1529,8 @@ msgid "When using WebSocket, only relay connections are supported."
 msgstr "En utilitzar WebSocket, només s'admeten connexions per repetidor."
 
 #: .whitelist_cidr_tip
-msgid "CIDR notation is supported, e.g. 192.168.1.0/24"
-msgstr "S'admet la notació CIDR, per exemple 192.168.1.0/24"
+msgid "CIDR notation is supported, e.g. 203.0.113.0/24"
+msgstr "S'admet la notació CIDR, per exemple 203.0.113.0/24"
 
 #: .whitelist_sep
 msgid "Separated by comma, semicolon, spaces or new line"
